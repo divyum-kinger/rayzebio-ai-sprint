@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Secrets: never commit real env files (.env.example IS committed) ---
+.env
+.env.*
+!.env.example
+
+# --- Testing and coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Build outputs (rebuilt from data by the service; do not commit) ---
+**/indexes/
+*.faiss
+*.pkl
+*.npy
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Editors ---
+.vscode/
+.idea/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
