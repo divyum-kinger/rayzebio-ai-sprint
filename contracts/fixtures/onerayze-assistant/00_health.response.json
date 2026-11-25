@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "data": {
+    "status": "ok"
+  },
+  "error": null,
+  "meta": {
+    "request_id": "0b1f6c1e-4a52-4d0e-9a67-3f2d8c7e5a01",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 1
+  }
+}

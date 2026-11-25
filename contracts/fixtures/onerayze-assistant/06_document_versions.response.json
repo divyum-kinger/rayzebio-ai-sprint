@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "data": {
+    "doc_id": "SOP-MFG-014",
+    "versions": [
+      {
+        "doc_id": "SOP-MFG-014",
+        "title": "Cleanroom Gowning for Grade B Areas",
+        "version": "3.0",
+        "status": "EFFECTIVE",
+        "effective_date": "2026-07-01",
+        "classification": "GMP_RESTRICTED",
+        "owner_department": "Manufacturing"
+      },
+      {
+        "doc_id": "SOP-MFG-014",
+        "title": "Cleanroom Gowning for Grade B Areas",
+        "version": "2.0",
+        "status": "SUPERSEDED",
+        "effective_date": "2025-03-01",
+        "classification": "GMP_RESTRICTED",
+        "owner_department": "Manufacturing"
+      }
+    ]
+  },
+  "error": null,
+  "meta": {
+    "request_id": "9a6c2f18-3b7d-4e40-a1d5-6c8e0f4b2d37",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "data": {
+    "status": "NOT_FOUND",
+    "answer": "Not found in documents you can access.",
+    "citations": [],
+    "conflict": false,
+    "mode": "BASELINE"
+  },
+  "error": null,
+  "meta": {
+    "request_id": "c4e81b07-92d3-4a5f-b6c8-0e7a3d5f2b94",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 96
+  }
+}

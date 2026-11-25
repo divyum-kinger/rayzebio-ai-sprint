@@ -1,0 +1,470 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/divyum-kinger/rayzebio-ai-sprint/main/contracts/onerayze.schema.json",
+  "title": "OneRayze assistant contract",
+  "description": "Contract for the Team C OneRayze SOP knowledge assistant (/api/v1/ai/onerayze-assistant). The root validates the shared API response envelope; each endpoint has request and response definitions under $defs (see x-endpoints). Requests carry 'Authorization: Bearer <JWT>' (see JwtClaims) and an optional 'X-Request-ID' header that is echoed in meta.request_id. DRAFT: items marked 'proposed' are Team C assumptions waiting on the platform developers. Every definition carries x-status (confirmed | proposed) so settled requirements stay distinguishable from open decisions. Changing this contract after Wednesday 25 Nov needs a written note in the team channel, agreement from the affected team's lead, and a version bump in x-schema-version.",
+  "x-schema-version": "1.0.0-draft.1",
+  "x-status-legend": {
+    "confirmed": "Stated by the PM sprint brief or by a PM decision (25 Nov).",
+    "proposed": "Team C design choice or assumption; the brief does not define it and the platform developers have not confirmed it."
+  },
+  "x-endpoints": [
+    {
+      "id": "health",
+      "method": "GET",
+      "path": "/api/v1/ai/onerayze-assistant/health",
+      "auth": "none (proposed)",
+      "request": { "in": "none" },
+      "response": "#/$defs/HealthResponse",
+      "success_http": 200
+    },
+    {
+      "id": "ask",
+      "method": "POST",
+      "path": "/api/v1/ai/onerayze-assistant/ask",
+      "auth": "any known role",
+      "request": { "in": "body", "schema": "#/$defs/AskRequest" },
+      "response": "#/$defs/AskResponse",
+      "success_http": 200
+    },
+    {
+      "id": "list_documents",
+      "method": "GET",
+      "path": "/api/v1/ai/onerayze-assistant/documents",
+      "auth": "any known role; results filtered to what the caller may read",
+      "request": { "in": "query", "schema": "#/$defs/DocumentsQuery" },
+      "response": "#/$defs/DocumentsListResponse",
+      "success_http": 200
+    },
+    {
+      "id": "list_document_versions",
+      "method": "GET",
+      "path": "/api/v1/ai/onerayze-assistant/documents/{doc_id}/versions",
+      "auth": "any known role; non-QA callers see only EFFECTIVE versions they may read",
+      "request": { "in": "path", "schema": "#/$defs/DocumentPath" },
+      "response": "#/$defs/DocumentVersionsResponse",
+      "success_http": 200
+    },
+    {
+      "id": "ingest_document",
+      "method": "POST",
+      "path": "/api/v1/ai/onerayze-assistant/documents",
+      "auth": "QA only",
+      "request": { "in": "body", "schema": "#/$defs/IngestRequest" },
+      "response": "#/$defs/DocumentIngestResponse",
+      "success_http": 201
+    }
+  ],
+  "x-error-model": {
+    "rule": "A question the caller cannot answer from documents they may read, including one about a document they may not open, is a successful HTTP 200 response with success:true and data.status NOT_FOUND. It is never an error and never names a document. API errors (success:false) mean the request itself failed. Errors never contain a stack trace.",
+    "check_order": ["401", "403", "422", "404 / 409 / domain result"],
+    "api_errors": [
+      {
+        "http": 401,
+        "code": "UNAUTHORIZED",
+        "when": "Missing, malformed, expired or badly signed JWT.",
+        "x-status": "confirmed"
+      },
+      {
+        "http": 403,
+        "code": "FORBIDDEN",
+        "when": "Valid JWT but the roles are not permitted: no recognised role; POST /documents without QA; include_history true on POST /ask without QA; a status filter other than EFFECTIVE on GET /documents without QA.",
+        "x-status": "confirmed (403 required by brief); the listed cases are proposed"
+      },
+      {
+        "http": 422,
+        "code": "VALIDATION_ERROR",
+        "when": "Malformed request: missing or mistyped field, question empty or over 1000 characters, page or page_size out of range, unknown sort or filter value, content without a numbered section, missing reason.",
+        "x-status": "confirmed (422 required by brief); code name proposed"
+      },
+      {
+        "http": 404,
+        "code": "NOT_FOUND",
+        "when": "GET /documents/{doc_id}/versions for an unknown doc_id, or for a document the caller may not read. Both cases look identical so existence is not revealed.",
+        "x-status": "proposed"
+      },
+      {
+        "http": 409,
+        "code": "CONFLICT",
+        "when": "POST /documents with a doc_id and version that already exist.",
+        "x-status": "proposed"
+      },
+      {
+        "http": 500,
+        "code": "INTERNAL_ERROR",
+        "when": "Unexpected failure. Never includes a stack trace.",
+        "x-status": "proposed"
+      }
+    ],
+    "x-status": "proposed"
+  },
+  "$ref": "#/$defs/ApiResponse",
+  "$defs": {
+    "DocId": {
+      "description": "Document identifier, shared by all versions of one document. Examples: SOP-MFG-014, POL-HR-001.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$",
+      "x-status": "confirmed"
+    },
+    "DocVersion": {
+      "description": "Version of a document, a string such as \"3.0\".",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "x-status": "confirmed"
+    },
+    "SectionNumber": {
+      "description": "Numbered section of a document, such as \"4\" or \"4.2\".",
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)*$",
+      "x-status": "proposed"
+    },
+    "Status": {
+      "description": "Lifecycle state of a document version. Only EFFECTIVE is used by default; SUPERSEDED and DRAFT are visible only to QA, and only when explicitly requested.",
+      "enum": ["EFFECTIVE", "SUPERSEDED", "DRAFT"],
+      "x-status": "confirmed"
+    },
+    "IngestStatus": {
+      "description": "Status a QA user may set when ingesting. SUPERSEDED is never set by the caller: it is set by the service when a newer version is ingested.",
+      "enum": ["EFFECTIVE", "DRAFT"],
+      "x-status": "proposed"
+    },
+    "Classification": {
+      "enum": ["GENERAL", "GMP_RESTRICTED", "CLINICAL_CONFIDENTIAL"],
+      "x-status": "confirmed"
+    },
+    "ErrorCode": {
+      "description": "Codes for success:false responses. A subset of Team A's list plus CONFLICT; the shared list still needs agreeing with Teams A and B.",
+      "enum": [
+        "UNAUTHORIZED",
+        "FORBIDDEN",
+        "NOT_FOUND",
+        "VALIDATION_ERROR",
+        "CONFLICT",
+        "INTERNAL_ERROR"
+      ],
+      "x-status": "proposed"
+    },
+    "Meta": {
+      "type": "object",
+      "required": ["request_id", "model_version", "latency_ms"],
+      "properties": {
+        "request_id": { "type": "string", "minLength": 1 },
+        "model_version": { "type": "string", "minLength": 1 },
+        "latency_ms": { "type": "number", "minimum": 0 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "$ref": "#/$defs/ErrorCode" },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain text. Never a stack trace, and never the name or content of a document the caller may not read."
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "ApiResponse": {
+      "description": "Shared response envelope. success:true requires an object in data and a null error; success:false requires a null data and an ErrorDetail.",
+      "type": "object",
+      "required": ["success", "data", "error", "meta"],
+      "properties": {
+        "success": { "type": "boolean" },
+        "data": {},
+        "error": {},
+        "meta": { "$ref": "#/$defs/Meta" }
+      },
+      "if": {
+        "properties": { "success": { "const": true } },
+        "required": ["success"]
+      },
+      "then": {
+        "properties": {
+          "data": { "type": "object" },
+          "error": { "type": "null" }
+        }
+      },
+      "else": {
+        "properties": {
+          "data": { "type": "null" },
+          "error": { "$ref": "#/$defs/ErrorDetail" }
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "JwtClaims": {
+      "description": "Claims the service reads from the JWT (HS256, dev secret from .env.example). 'roles' is a list; a token with only a single 'role' claim counts as a list of one, and 'roles' wins if both are present. Unknown role names grant nothing, and a token with no recognised role gets 403 on every endpoint except /health. Other claims are ignored.",
+      "type": "object",
+      "required": ["sub", "exp"],
+      "properties": {
+        "sub": { "type": "string", "minLength": 1, "description": "Caller identifier. Written to the audit trail only; never written to logs (the brief bans personal identifiers in logs)." },
+        "roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Role names. Known: EMPLOYEE, MANUFACTURING, CLINICAL, QA."
+        },
+        "role": { "type": "string", "description": "Single role, accepted when 'roles' is absent." },
+        "exp": { "type": "integer", "description": "Expiry, seconds since the epoch." }
+      },
+      "anyOf": [{ "required": ["roles"] }, { "required": ["role"] }],
+      "x-status": "proposed",
+      "x-note": "PM decision (25 Nov, confirmed): multiple roles are supported and access is the union of the roles' classifications. The remaining claims (sub, exp, HS256) are Team C's assumption (Q5)."
+    },
+    "Document": {
+      "description": "Metadata of one document version. Document text is never returned by the documents endpoints; it appears only in citations.",
+      "type": "object",
+      "required": ["doc_id", "title", "version", "status", "effective_date", "classification", "owner_department"],
+      "properties": {
+        "doc_id": { "$ref": "#/$defs/DocId" },
+        "title": { "type": "string", "minLength": 1 },
+        "version": { "$ref": "#/$defs/DocVersion" },
+        "status": { "$ref": "#/$defs/Status" },
+        "effective_date": { "type": "string", "format": "date" },
+        "classification": { "$ref": "#/$defs/Classification" },
+        "owner_department": { "type": "string", "minLength": 1 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "SupersededDocument": {
+      "description": "A Document whose status is SUPERSEDED.",
+      "$ref": "#/$defs/Document",
+      "properties": { "status": { "const": "SUPERSEDED" } },
+      "x-status": "proposed"
+    },
+    "AskRequest": {
+      "description": "Body of POST /ask.",
+      "type": "object",
+      "required": ["question"],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S",
+          "description": "The employee's question. Must contain at least one non-blank character."
+        },
+        "include_history": {
+          "type": "boolean",
+          "default": false,
+          "description": "QA only (Q2): true also searches SUPERSEDED and DRAFT versions. A caller without QA among their roles who sends true gets 403."
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief requires 'question' and an optional 'include_history'. The length limits and the 403 rule are proposed."
+    },
+    "Citation": {
+      "description": "One cited section. 'text' is the section word for word as stored. In default mode status is always EFFECTIVE.",
+      "type": "object",
+      "required": ["doc_id", "version", "section", "display", "section_title", "status", "text", "score"],
+      "properties": {
+        "doc_id": { "$ref": "#/$defs/DocId" },
+        "version": { "$ref": "#/$defs/DocVersion" },
+        "section": { "$ref": "#/$defs/SectionNumber" },
+        "display": {
+          "type": "string",
+          "pattern": "^\\S+ v\\S+ §\\S+$",
+          "description": "Human-readable citation, for example \"SOP-MFG-014 v3.0 §4.2\"."
+        },
+        "section_title": { "type": "string", "minLength": 1 },
+        "status": { "$ref": "#/$defs/Status" },
+        "text": { "type": "string", "minLength": 1 },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Combined keyword plus embedding relevance score of the section."
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief requires doc_id, version and section for every claim. The display string, title, status, text and score are proposed (Q6)."
+    },
+    "AskResult": {
+      "description": "Data of POST /ask. ANSWERED needs at least one citation. NOT_FOUND has no citations, no document identifiers anywhere, and the fixed answer text; it is used both when the documents do not contain the answer and when the only matching documents are ones the caller may not read (Q1). 'conflict' is true when two EFFECTIVE documents disagree; both are then cited (Q7). 'mode' is BASELINE when the answer is built from the cited sections without an LLM and LLM when an LLM wrote it from those sections only (Q3); NOT_FOUND is always produced without an LLM call.",
+      "type": "object",
+      "required": ["status", "answer", "citations", "conflict", "mode"],
+      "properties": {
+        "status": { "enum": ["ANSWERED", "NOT_FOUND"] },
+        "answer": { "type": "string", "minLength": 1 },
+        "citations": { "type": "array", "items": { "$ref": "#/$defs/Citation" } },
+        "conflict": { "type": "boolean" },
+        "mode": { "enum": ["BASELINE", "LLM"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "NOT_FOUND" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "answer": { "const": "Not found in documents you can access." },
+              "citations": { "maxItems": 0 },
+              "conflict": { "const": false },
+              "mode": { "const": "BASELINE" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "ANSWERED" } }, "required": ["status"] },
+          "then": { "properties": { "citations": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "conflict": { "const": true } }, "required": ["conflict"] },
+          "then": { "properties": { "citations": { "minItems": 2 } } }
+        }
+      ],
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "Not expressible in the schema and stated here instead: in default mode every citation has status EFFECTIVE, and every citation comes from a document the caller may read; the service filters before searching, so neither is checked afterwards."
+    },
+    "DocumentsQuery": {
+      "description": "Query parameters of GET /documents (already parsed to their types). Results are always limited to documents the caller may read. A classification filter the caller may not read returns an empty page, not an error.",
+      "type": "object",
+      "properties": {
+        "page": { "type": "integer", "minimum": 1, "default": 1, "description": "1-based page number. A page beyond the last page returns empty items, not an error.", "x-status": "proposed" },
+        "page_size": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20, "x-status": "confirmed", "x-note": "The maximum of 100 is required by the brief. The default of 20 matches Team A and is proposed." },
+        "sort": {
+          "description": "Sort field. A leading '-' means descending. Ties are broken by doc_id ascending, then version descending.",
+          "enum": ["doc_id", "-doc_id", "title", "-title", "effective_date", "-effective_date"],
+          "default": "doc_id",
+          "x-status": "proposed"
+        },
+        "classification": { "$ref": "#/$defs/Classification", "x-status": "proposed" },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "EFFECTIVE",
+          "description": "Defaults to EFFECTIVE for every caller, QA included. SUPERSEDED or DRAFT needs QA among the caller's roles; otherwise 403.",
+          "x-status": "proposed"
+        },
+        "owner_department": { "type": "string", "minLength": 1, "x-status": "proposed" }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief requires page, page_size (max 100), sort and filters but defines no field names. Confirmed: the page_size maximum of 100. Everything else is proposed."
+    },
+    "DocumentsPage": {
+      "description": "Data of GET /documents. total_items and total_pages count only documents the caller may read, so the numbers never hint at hidden documents. Same five fields as Team A's page.",
+      "type": "object",
+      "required": ["items", "page", "page_size", "total_items", "total_pages"],
+      "properties": {
+        "items": { "type": "array", "items": { "$ref": "#/$defs/Document" }, "maxItems": 100 },
+        "page": { "type": "integer", "minimum": 1 },
+        "page_size": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "total_items": { "type": "integer", "minimum": 0 },
+        "total_pages": { "type": "integer", "minimum": 0, "description": "ceil(total_items / page_size). 0 when total_items is 0." }
+      },
+      "if": { "properties": { "total_items": { "const": 0 } }, "required": ["total_items"] },
+      "then": { "properties": { "items": { "maxItems": 0 }, "total_pages": { "const": 0 } } },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "DocumentPath": {
+      "description": "Path parameters of GET /documents/{doc_id}/versions.",
+      "type": "object",
+      "required": ["doc_id"],
+      "properties": { "doc_id": { "$ref": "#/$defs/DocId" } },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "DocumentVersions": {
+      "description": "Data of GET /documents/{doc_id}/versions. 'versions' is ordered newest first (effective_date descending, then version descending). A QA caller gets every version; any other caller gets only the EFFECTIVE versions they may read. A document the caller may not read, or that does not exist, is a 404, never an empty list.",
+      "type": "object",
+      "required": ["doc_id", "versions"],
+      "properties": {
+        "doc_id": { "$ref": "#/$defs/DocId" },
+        "versions": { "type": "array", "items": { "$ref": "#/$defs/Document" }, "minItems": 1 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "IngestRequest": {
+      "description": "Body of POST /documents (QA only): the document metadata plus its Markdown content. Ingesting a newer version of an existing doc_id marks the previous EFFECTIVE version SUPERSEDED (Q8). Every ingest writes an audit entry (who, what, when, old value, new value, reason) that is never updated or deleted.",
+      "type": "object",
+      "required": ["doc_id", "title", "version", "status", "effective_date", "classification", "owner_department", "content", "reason"],
+      "properties": {
+        "doc_id": { "$ref": "#/$defs/DocId" },
+        "title": { "type": "string", "minLength": 1 },
+        "version": { "$ref": "#/$defs/DocVersion" },
+        "status": { "$ref": "#/$defs/IngestStatus" },
+        "effective_date": { "type": "string", "format": "date" },
+        "classification": { "$ref": "#/$defs/Classification" },
+        "owner_department": { "type": "string", "minLength": 1 },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "(^|\\n)#{2,3} [0-9]+(\\.[0-9]+)*\\.? ",
+          "description": "Markdown with at least one numbered section heading such as '## 4. Gowning' or '### 4.2 Sequence'. Each numbered section becomes one citable chunk."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Why the document is being ingested. Required for the audit trail."
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief requires an ingest endpoint for QA and an audit entry with a reason. The body shape is proposed."
+    },
+    "IngestResult": {
+      "description": "Data of POST /documents. 'superseded' is the previous version that was marked SUPERSEDED by this ingest, or null when there was none. 'audit_id' identifies the audit entry written for this ingest.",
+      "type": "object",
+      "required": ["document", "superseded", "audit_id"],
+      "properties": {
+        "document": { "$ref": "#/$defs/Document" },
+        "superseded": { "oneOf": [{ "$ref": "#/$defs/SupersededDocument" }, { "type": "null" }] },
+        "audit_id": { "type": "string", "minLength": 1 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "HealthResult": {
+      "description": "Data of GET /health. No authentication (proposed).",
+      "type": "object",
+      "required": ["status"],
+      "properties": { "status": { "const": "ok" } },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "HealthResponse": {
+      "description": "Response of GET /health.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/HealthResult" } } },
+      "x-status": "proposed"
+    },
+    "AskResponse": {
+      "description": "Response of POST /ask.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/AskResult" } } },
+      "x-status": "proposed"
+    },
+    "DocumentsListResponse": {
+      "description": "Response of GET /documents.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/DocumentsPage" } } },
+      "x-status": "proposed"
+    },
+    "DocumentVersionsResponse": {
+      "description": "Response of GET /documents/{doc_id}/versions.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/DocumentVersions" } } },
+      "x-status": "proposed"
+    },
+    "DocumentIngestResponse": {
+      "description": "Response of POST /documents.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/IngestResult" } } },
+      "x-status": "proposed"
+    }
+  }
+}

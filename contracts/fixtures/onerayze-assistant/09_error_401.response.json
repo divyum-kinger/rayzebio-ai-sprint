@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Missing or invalid token."
+  },
+  "meta": {
+    "request_id": "3c8f1a40-5e92-4d7b-b0a6-9e2d4f6c8a15",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 1
+  }
+}
