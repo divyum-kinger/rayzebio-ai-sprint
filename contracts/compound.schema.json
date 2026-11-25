@@ -1,0 +1,643 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/divyum-kinger/rayzebio-ai-sprint/main/contracts/compound.schema.json",
+  "title": "Compound Registrar contract",
+  "description": "Contract for the Team A Compound Registrar service (/api/v1/ai/compound-registrar). The root validates the shared API response envelope; each endpoint has request and response definitions under $defs (see x-endpoints). DRAFT: pending Kauseyo approvals and Aatish chemistry answers. Every definition carries x-status (confirmed | proposed | provisional) so settled requirements stay distinguishable from open decisions.",
+  "x-schema-version": "1.0.0-draft.1",
+  "x-status-legend": {
+    "confirmed": "Stated by the PM sprint brief, agreed Team A design decisions, or Aatish's chemistry clarifications.",
+    "proposed": "Team A design choice that needs Kauseyo's approval; the brief does not define it.",
+    "provisional": "Chemistry rule not yet resolved with Aatish; do not rely on it."
+  },
+  "x-endpoints": [
+    {
+      "id": "validate",
+      "method": "POST",
+      "path": "/api/v1/ai/compound-registrar/validate",
+      "request": { "in": "body", "schema": "#/$defs/ValidateRequest" },
+      "response": "#/$defs/ValidateResponse"
+    },
+    {
+      "id": "register",
+      "method": "POST",
+      "path": "/api/v1/ai/compound-registrar/register",
+      "request": { "in": "body", "schema": "#/$defs/RegisterRequest" },
+      "response": "#/$defs/RegisterResponse"
+    },
+    {
+      "id": "similarity_search",
+      "method": "POST",
+      "path": "/api/v1/ai/compound-registrar/search/similarity",
+      "request": { "in": "body", "schema": "#/$defs/SimilaritySearchRequest" },
+      "response": "#/$defs/SimilaritySearchResponse"
+    },
+    {
+      "id": "get_compound",
+      "method": "GET",
+      "path": "/api/v1/ai/compound-registrar/compounds/{registration_id}",
+      "request": { "in": "path", "schema": "#/$defs/CompoundPath" },
+      "response": "#/$defs/CompoundResponse"
+    },
+    {
+      "id": "list_compounds",
+      "method": "GET",
+      "path": "/api/v1/ai/compound-registrar/compounds",
+      "request": { "in": "query", "schema": "#/$defs/ListCompoundsQuery" },
+      "response": "#/$defs/CompoundListResponse"
+    }
+  ],
+  "x-error-model": {
+    "rule": "A domain-level REJECTED decision (POST /register) or valid:false (POST /validate) is a successful HTTP 200 response with success:true. API errors (success:false) mean the request itself failed. A well-formed request containing a chemically invalid structure never returns 422 on /validate or /register.",
+    "check_order": ["401", "403", "422", "domain decision"],
+    "api_errors": [
+      { "http": 401, "code": "UNAUTHORIZED", "when": "Missing or invalid JWT.", "x-status": "confirmed" },
+      { "http": 403, "code": "FORBIDDEN", "when": "Valid JWT but the role claim is not permitted for the endpoint (including an override attempt by a non-REGISTRAR_ADMIN).", "x-status": "confirmed" },
+      { "http": 422, "code": "VALIDATION_ERROR", "when": "Malformed request: missing or mistyped field, top_k / page / page_size out of range, malformed registration_id.", "x-status": "confirmed (422 required by brief); code name proposed" },
+      { "http": 422, "code": "INVALID_STRUCTURE", "when": "POST /search/similarity only: the query structure cannot be standardised.", "x-status": "proposed" },
+      { "http": 404, "code": "NOT_FOUND", "when": "GET /compounds/{registration_id} for an unknown ID.", "x-status": "proposed" },
+      { "http": 500, "code": "INTERNAL_ERROR", "when": "Unexpected failure. Never includes a stack trace.", "x-status": "proposed" }
+    ],
+    "x-status": "proposed"
+  },
+  "$ref": "#/$defs/ApiResponse",
+  "$defs": {
+    "RegistrationId": {
+      "description": "Parent registration ID. Issued only when a submission is accepted and never changes.",
+      "type": "string",
+      "pattern": "^RZ-[0-9]{6}$",
+      "x-status": "confirmed"
+    },
+    "FormId": {
+      "description": "Opaque identifier of a form record. Consumers must not parse it. The same form identity always resolves to the same form_id. Generating it as a UUID is a proposal.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "x-status": "confirmed"
+    },
+    "Smiles": {
+      "type": "string",
+      "minLength": 1,
+      "x-status": "confirmed"
+    },
+    "Decision": {
+      "description": "Registration decisions from the PM brief.",
+      "enum": ["NEW_PARENT", "DUPLICATE", "NEW_SALT_FORM", "NEW_LABELLED_FORM", "REJECTED"],
+      "x-status": "confirmed"
+    },
+    "FormType": {
+      "description": "Label for how a form differs from its parent. Not part of form identity. A cold natural-metal standard is mapped to LABELLED / NEW_LABELLED_FORM (proposed from Aatish's clarification; the brief's decision list has no other fit).",
+      "enum": ["BASE", "SALT", "LABELLED"],
+      "x-status": "confirmed"
+    },
+    "CounterionCode": {
+      "description": "Approved counterion codes for this sprint (Aatish). Neutral and ionic drawings of a counterion map to the same code through a service configuration file. Listing the codes here, so that changing them needs a schema version bump, is proposed.",
+      "enum": ["TFA", "ACETATE", "FORMATE", "CHLORIDE", "SODIUM"],
+      "x-status": "confirmed"
+    },
+    "MetalElement": {
+      "description": "Supported metals: only Lu and Ac (Aatish).",
+      "enum": ["Lu", "Ac"],
+      "x-status": "confirmed"
+    },
+    "ErrorCode": {
+      "description": "Codes for success:false responses. The list needs agreeing with Teams B and C.",
+      "enum": ["UNAUTHORIZED", "FORBIDDEN", "VALIDATION_ERROR", "INVALID_STRUCTURE", "NOT_FOUND", "INTERNAL_ERROR"],
+      "x-status": "proposed"
+    },
+    "RejectionReasonCode": {
+      "description": "Machine-readable reason for a domain-level rejection (not an API error). INVALID_STRUCTURE: confirmed by the brief (bad valence, unparseable). UNKNOWN_FRAGMENT and UNSUPPORTED_METAL: the rejections are confirmed by Aatish, the code names are proposed. UNSUPPORTED_REPRESENTATION (for example a metal bonded to the ligand) is provisional pending Aatish.",
+      "enum": ["INVALID_STRUCTURE", "UNKNOWN_FRAGMENT", "UNSUPPORTED_METAL", "UNSUPPORTED_REPRESENTATION"],
+      "x-status": "proposed"
+    },
+
+    "Meta": {
+      "type": "object",
+      "required": ["request_id", "model_version", "latency_ms"],
+      "properties": {
+        "request_id": { "type": "string", "minLength": 1 },
+        "model_version": { "type": "string", "minLength": 1 },
+        "latency_ms": { "type": "number", "minimum": 0 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "$ref": "#/$defs/ErrorCode" },
+        "message": { "type": "string", "minLength": 1, "description": "Plain text. Never a stack trace." }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "ApiResponse": {
+      "description": "Shared response envelope. success:true requires an object in data and a null error; success:false requires a null data and an ErrorDetail.",
+      "type": "object",
+      "required": ["success", "data", "error", "meta"],
+      "properties": {
+        "success": { "type": "boolean" },
+        "data": {},
+        "error": {},
+        "meta": { "$ref": "#/$defs/Meta" }
+      },
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "type": "object" }, "error": { "type": "null" } } },
+      "else": { "properties": { "data": { "type": "null" }, "error": { "$ref": "#/$defs/ErrorDetail" } } },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+
+    "Stereocentre": {
+      "type": "object",
+      "required": ["atom_index", "label"],
+      "properties": {
+        "atom_index": { "type": "integer", "minimum": 0 },
+        "label": { "enum": ["R", "S", "UNDEFINED"] }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "DoubleBondStereo": {
+      "type": "object",
+      "required": ["atom_indices", "label"],
+      "properties": {
+        "atom_indices": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "label": { "enum": ["E", "Z", "UNDEFINED"] }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "Stereochemistry": {
+      "description": "Explicit R/S stereocentres and E/Z double bonds of the parent. Atom indices are 0-based positions of atoms in the order they appear in the stored parent canonical_smiles; they stay stable only while that stored string is never regenerated (RDKit upgrades can change canonical strings, so pin RDKit and treat an upgrade as a re-keying migration). UNDEFINED marks a stereo element that is present but unspecified.",
+      "type": "object",
+      "required": ["stereocentres", "double_bonds"],
+      "properties": {
+        "stereocentres": { "type": "array", "items": { "$ref": "#/$defs/Stereocentre" } },
+        "double_bonds": { "type": "array", "items": { "$ref": "#/$defs/DoubleBondStereo" } }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "R/S, E/Z and keeping stereochemistry are confirmed. Index basis, UNDEFINED, and the CIP algorithm (newer RDKit CIP labeller) are proposed or provisional. Stereochemistry is held at parent level only; forms have no stereochemistry of their own (approved counterions are achiral; isotope-created stereocentres such as CHD are an open chemistry question)."
+    },
+
+    "ParentStructureFields": {
+      "description": "Neutral parent: the plain neutral ligand-chelator conjugate with no counterions, metals or isotope labels. Derived automatically: strip counterions, metals and isotope labels, neutralise the main molecule, canonicalise. Stereochemistry is retained.",
+      "type": "object",
+      "required": ["canonical_smiles", "stereochemistry", "molecular_formula", "molecular_weight", "heavy_atom_count"],
+      "properties": {
+        "canonical_smiles": { "$ref": "#/$defs/Smiles", "description": "Canonical isomeric SMILES of the neutral parent. This is the parent identity key." },
+        "stereochemistry": { "$ref": "#/$defs/Stereochemistry" },
+        "molecular_formula": { "type": "string", "minLength": 1, "description": "Formula of the parent, as produced by RDKit." },
+        "molecular_weight": { "type": "number", "exclusiveMinimum": 0, "description": "Average molecular weight of the parent in g/mol. Rounding is not yet agreed; fixtures use 3 decimal places." },
+        "heavy_atom_count": { "type": "integer", "minimum": 1 }
+      },
+      "x-status": "confirmed",
+      "x-note": "Neutralisation method (RDKit Uncharger) and tautomer handling (not standardised this sprint) are provisional."
+    },
+    "ParentStructure": {
+      "description": "Parent structure returned by POST /validate.",
+      "type": "object",
+      "$ref": "#/$defs/ParentStructureFields",
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+
+    "Metal": {
+      "description": "Radiometal or cold metal standard, stored separately from the ligand as a charged ion with no metal-chelator bonds (e.g. [177Lu+3]). mass_number is required and nullable: null means natural isotopic abundance (cold natural Lu), never an invented mass number.",
+      "type": "object",
+      "required": ["element", "mass_number"],
+      "properties": {
+        "element": { "$ref": "#/$defs/MetalElement" },
+        "mass_number": { "type": ["integer", "null"], "minimum": 1 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed",
+      "x-note": "Which mass numbers are allowed per element (Lu: 177 or natural; Ac: 225) is provisional pending Aatish and is not enforced by this schema. The radiometal representation as a whole is provisional per the team decision."
+    },
+    "Counterions": {
+      "description": "Normalised counterions: approved code to count. {} when there are none. One acetate and two acetates are different forms.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/CounterionCode" },
+      "additionalProperties": { "type": "integer", "minimum": 1 },
+      "x-status": "confirmed"
+    },
+    "IsotopeLabel": {
+      "description": "Isotope label on the ligand itself (e.g. 2H).",
+      "type": "object",
+      "required": ["element", "mass_number", "count"],
+      "properties": {
+        "element": { "type": "string", "pattern": "^[A-Z][a-z]?$" },
+        "mass_number": { "type": "integer", "minimum": 1 },
+        "count": { "type": "integer", "minimum": 1 },
+        "atom_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional. Index of the (heavy) atom carrying the label, in the parent canonical_smiles. Whether label position is part of form identity is provisional.",
+          "x-status": "provisional"
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed",
+      "x-note": "Isotope labels as an identity component are confirmed; the position rule (atom_index) is provisional pending Aatish."
+    },
+    "FormComponentsFields": {
+      "description": "Normalised components of a form, excluding the parent registration ID.",
+      "type": "object",
+      "required": ["metal", "counterions", "isotope_labels"],
+      "properties": {
+        "metal": { "anyOf": [{ "$ref": "#/$defs/Metal" }, { "type": "null" }] },
+        "counterions": { "$ref": "#/$defs/Counterions" },
+        "isotope_labels": { "type": "array", "items": { "$ref": "#/$defs/IsotopeLabel" }, "uniqueItems": true }
+      },
+      "x-status": "confirmed"
+    },
+    "FormComponents": {
+      "description": "Normalised form components returned by POST /validate, where no parent has been resolved.",
+      "type": "object",
+      "$ref": "#/$defs/FormComponentsFields",
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "FormIdentity": {
+      "description": "The form identity key: parent registration ID plus normalised components. The submitted structure is retained for display only and is never part of identity. Re-registering the same identity returns the existing record.",
+      "type": "object",
+      "$ref": "#/$defs/FormComponentsFields",
+      "required": ["registration_id"],
+      "properties": {
+        "registration_id": { "$ref": "#/$defs/RegistrationId" }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "CompoundForm": {
+      "description": "A BASE, SALT or LABELLED form of a parent. submitted_smiles is the structure as originally submitted, kept for display and never changed; it is null only for a BASE derived from another form, in which case derived_from_form_id names the form it was derived from. A BASE is never fabricated.",
+      "type": "object",
+      "required": ["form_id", "form_type", "identity", "submitted_smiles", "derived_from_form_id"],
+      "properties": {
+        "form_id": { "$ref": "#/$defs/FormId" },
+        "form_type": { "$ref": "#/$defs/FormType" },
+        "identity": { "$ref": "#/$defs/FormIdentity" },
+        "submitted_smiles": { "type": ["string", "null"], "minLength": 1 },
+        "derived_from_form_id": { "anyOf": [{ "$ref": "#/$defs/FormId" }, { "type": "null" }] }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            { "properties": { "submitted_smiles": { "type": "string" }, "derived_from_form_id": { "type": "null" } } },
+            { "properties": { "form_type": { "const": "BASE" }, "submitted_smiles": { "type": "null" }, "derived_from_form_id": { "type": "string" } } }
+          ]
+        },
+        {
+          "if": { "properties": { "form_type": { "const": "BASE" } }, "required": ["form_type"] },
+          "then": {
+            "properties": {
+              "identity": {
+                "properties": {
+                  "metal": { "type": "null" },
+                  "counterions": { "maxProperties": 0 },
+                  "isotope_labels": { "maxItems": 0 }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "form_type": { "const": "SALT" } }, "required": ["form_type"] },
+          "then": {
+            "properties": {
+              "identity": {
+                "properties": {
+                  "metal": { "type": "null" },
+                  "counterions": { "minProperties": 1 },
+                  "isotope_labels": { "maxItems": 0 }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "form_type": { "const": "LABELLED" } }, "required": ["form_type"] },
+          "then": {
+            "properties": {
+              "identity": {
+                "anyOf": [
+                  { "required": ["metal"], "properties": { "metal": { "type": "object" } } },
+                  { "required": ["isotope_labels"], "properties": { "isotope_labels": { "minItems": 1 } } }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "Form types and the identity components are confirmed. The per-type rules (BASE has no components, SALT has counterions only, LABELLED has a metal or isotope labels) are proposed. A labelled salt is classified LABELLED with counterions allowed (provisional pending Aatish). Not expressible in JSON Schema, so enforced by the service and fixture validation: identity.registration_id equals the enclosing Compound.registration_id; identities are unique within a compound; derived_from_form_id points to another form of the same compound."
+    },
+    "Compound": {
+      "description": "A registered parent with its forms. Every parent has exactly one BASE form.",
+      "type": "object",
+      "$ref": "#/$defs/ParentStructureFields",
+      "required": ["registration_id", "stereo_relative_of", "forms"],
+      "properties": {
+        "registration_id": { "$ref": "#/$defs/RegistrationId" },
+        "stereo_relative_of": {
+          "description": "Other parents that differ only in stereochemistry. Stereoisomers are always separate parents and are never merged. Whether this is stored or computed at read time is proposed (computed at read time, so no stored record changes).",
+          "x-status": "proposed",
+          "type": "array",
+          "items": { "$ref": "#/$defs/RegistrationId" },
+          "uniqueItems": true
+        },
+        "forms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/CompoundForm" },
+          "contains": { "properties": { "form_type": { "const": "BASE" } }, "required": ["form_type"] },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed",
+      "x-note": "Separate Compound / CompoundForm / RegistrationResult structures, the single BASE per parent, and molecular properties on the parent are confirmed. stereo_relative_of as a field is the proposed carrier of the brief's 'stereo relative of RZ-...' flag."
+    },
+
+    "ValidateRequest": {
+      "type": "object",
+      "required": ["smiles"],
+      "properties": { "smiles": { "$ref": "#/$defs/Smiles" } },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief defines the endpoint, not the field names."
+    },
+    "RegisterRequest": {
+      "type": "object",
+      "required": ["smiles"],
+      "properties": {
+        "smiles": { "$ref": "#/$defs/Smiles" },
+        "override": {
+          "description": "Administrative override of a duplicate decision. REGISTRAR_ADMIN only; reason is mandatory. A non-admin sending this field gets 403.",
+          "x-status": "proposed",
+          "type": "object",
+          "required": ["reason"],
+          "properties": { "reason": { "type": "string", "minLength": 1 } },
+          "unevaluatedProperties": false
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief requires a REGISTRAR_ADMIN override with a reason but does not define how it is requested; carrying it as an optional field on /register is proposed (Kauseyo)."
+    },
+    "SimilaritySearchRequest": {
+      "type": "object",
+      "required": ["smiles"],
+      "properties": {
+        "smiles": { "$ref": "#/$defs/Smiles" },
+        "top_k": { "type": "integer", "minimum": 1, "maximum": 100, "default": 10 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief says top 10 nearest with a structure and top_k. The 1-100 range and default of 10 are proposed."
+    },
+    "CompoundPath": {
+      "description": "Path parameters of GET /compounds/{registration_id}.",
+      "type": "object",
+      "required": ["registration_id"],
+      "properties": { "registration_id": { "$ref": "#/$defs/RegistrationId" } },
+      "unevaluatedProperties": false,
+      "x-status": "confirmed"
+    },
+    "ListCompoundsQuery": {
+      "description": "Query parameters of GET /compounds (already parsed to their types). A compound matches a form filter when any of its forms matches.",
+      "type": "object",
+      "properties": {
+        "page": {
+          "description": "1-based page number. A page beyond the last page returns empty items, not an error.",
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "x-status": "proposed"
+        },
+        "page_size": {
+          "description": "Items per page, from 1 to 100.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20,
+          "x-status": "confirmed",
+          "x-note": "The maximum of 100 is required by the brief. The default of 20 is proposed."
+        },
+        "sort": {
+          "description": "Sort field. A leading '-' means descending. Ties are broken by registration_id ascending. Only two sortable fields are offered.",
+          "enum": ["registration_id", "-registration_id", "molecular_weight", "-molecular_weight"],
+          "default": "registration_id",
+          "x-status": "proposed"
+        },
+        "form_type": { "$ref": "#/$defs/FormType", "x-status": "proposed" },
+        "metal_element": { "$ref": "#/$defs/MetalElement", "x-status": "proposed" },
+        "counterion": { "$ref": "#/$defs/CounterionCode", "x-status": "proposed" }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief requires page, page_size (max 100), sort and filters but defines no field names. Confirmed: the page_size maximum of 100. Proposed: the default page size, the two sortable fields, the three filters, empty-page behaviour and the tie-break."
+    },
+
+    "ValidationIssue": {
+      "type": "object",
+      "required": ["code", "message", "offending_fragments"],
+      "properties": {
+        "code": { "$ref": "#/$defs/RejectionReasonCode" },
+        "message": { "type": "string", "minLength": 1 },
+        "offending_fragments": { "type": "array", "items": { "$ref": "#/$defs/Smiles" } }
+      },
+      "if": {
+        "properties": { "code": { "enum": ["UNKNOWN_FRAGMENT", "UNSUPPORTED_METAL"] } },
+        "required": ["code"]
+      },
+      "then": { "properties": { "offending_fragments": { "minItems": 1 } } },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "ValidationResult": {
+      "description": "Data of POST /validate: the standardised structure, warnings and errors. Does not register. valid:false is a successful response, not an API error.",
+      "type": "object",
+      "required": ["valid", "submitted_smiles", "parent", "form_components", "warnings", "errors"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "submitted_smiles": { "$ref": "#/$defs/Smiles" },
+        "parent": { "anyOf": [{ "$ref": "#/$defs/ParentStructure" }, { "type": "null" }] },
+        "form_components": { "anyOf": [{ "$ref": "#/$defs/FormComponents" }, { "type": "null" }] },
+        "warnings": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/ValidationIssue" } }
+      },
+      "if": { "properties": { "valid": { "const": true } }, "required": ["valid"] },
+      "then": {
+        "properties": {
+          "parent": { "type": "object" },
+          "form_components": { "type": "object" },
+          "errors": { "maxItems": 0 }
+        }
+      },
+      "else": {
+        "properties": {
+          "parent": { "type": "null" },
+          "form_components": { "type": "null" },
+          "errors": { "minItems": 1 }
+        }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "RegistrationResult": {
+      "description": "Data of POST /register. A REJECTED decision is a successful response (success:true) and issues no ID. For every other decision, registration_id and form_id identify the form the submission resolved to: the new form for NEW_*, the existing matching form for DUPLICATE.",
+      "type": "object",
+      "required": ["decision", "submitted_smiles", "registration_id", "form_id", "reason", "reason_code", "offending_fragments", "warnings", "compound"],
+      "properties": {
+        "decision": { "$ref": "#/$defs/Decision" },
+        "submitted_smiles": { "$ref": "#/$defs/Smiles", "description": "The structure exactly as submitted in this request. For DUPLICATE it can differ from the submitted_smiles stored on the matching form.", "x-status": "proposed" },
+        "registration_id": { "type": ["string", "null"], "pattern": "^RZ-[0-9]{6}$" },
+        "form_id": { "type": ["string", "null"], "minLength": 1, "maxLength": 64 },
+        "reason": { "type": "string", "minLength": 1 },
+        "reason_code": { "anyOf": [{ "$ref": "#/$defs/RejectionReasonCode" }, { "type": "null" }], "x-status": "proposed" },
+        "offending_fragments": {
+          "description": "SMILES of each fragment that caused a rejection. Empty unless REJECTED for UNKNOWN_FRAGMENT or UNSUPPORTED_METAL (then at least one).",
+          "x-status": "proposed",
+          "type": "array",
+          "items": { "$ref": "#/$defs/Smiles" }
+        },
+        "warnings": {
+          "description": "Transformations worth reporting, for example a metal or counterion removed to derive the parent. A metal is never removed silently.",
+          "x-status": "proposed",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "compound": { "anyOf": [{ "$ref": "#/$defs/Compound" }, { "type": "null" }], "x-status": "proposed" },
+        "override": {
+          "description": "Present only when an administrative override was applied. The resulting decision and identity handling of an overridden duplicate are not defined by the brief.",
+          "type": "object",
+          "required": ["reason"],
+          "properties": { "reason": { "type": "string", "minLength": 1 } },
+          "unevaluatedProperties": false,
+          "x-status": "proposed"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "decision": { "const": "REJECTED" } }, "required": ["decision"] },
+          "then": {
+            "properties": {
+              "registration_id": { "type": "null" },
+              "form_id": { "type": "null" },
+              "reason_code": { "$ref": "#/$defs/RejectionReasonCode" },
+              "compound": { "type": "null" }
+            }
+          },
+          "else": {
+            "properties": {
+              "registration_id": { "type": "string" },
+              "form_id": { "type": "string" },
+              "reason_code": { "type": "null" },
+              "offending_fragments": { "maxItems": 0 },
+              "compound": { "type": "object" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "reason_code": { "enum": ["UNKNOWN_FRAGMENT", "UNSUPPORTED_METAL"] } },
+            "required": ["reason_code"]
+          },
+          "then": { "properties": { "offending_fragments": { "minItems": 1 } } }
+        }
+      ],
+      "unevaluatedProperties": false,
+      "x-status": "confirmed",
+      "x-note": "The five decisions, the ID and the reason are confirmed by the brief. reason_code, offending_fragments (naming the fragment, per Aatish), warnings, the embedded compound and the override echo are proposed (marked on each property). Every registration and every admin override also writes an internal audit entry (brief); audit records are not part of this contract. See docs/compound-registrar/audit-requirements.md."
+    },
+    "SimilarityHit": {
+      "type": "object",
+      "required": ["rank", "registration_id", "canonical_smiles", "tanimoto"],
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1 },
+        "registration_id": { "$ref": "#/$defs/RegistrationId" },
+        "canonical_smiles": { "$ref": "#/$defs/Smiles", "description": "Canonical SMILES of the registered parent." },
+        "tanimoto": { "type": "number", "minimum": 0, "maximum": 1, "description": "Tanimoto similarity of Morgan fingerprints." }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "SimilarityResult": {
+      "description": "Data of POST /search/similarity: nearest registered parents, highest Tanimoto first, at most top_k.",
+      "type": "object",
+      "required": ["hits"],
+      "properties": {
+        "hits": { "type": "array", "items": { "$ref": "#/$defs/SimilarityHit" }, "maxItems": 100 }
+      },
+      "unevaluatedProperties": false,
+      "x-status": "proposed"
+    },
+    "CompoundPage": {
+      "description": "Data of GET /compounds. Items are full Compound records (proposed; summaries are an alternative).",
+      "type": "object",
+      "required": ["items", "page", "page_size", "total_items", "total_pages"],
+      "properties": {
+        "items": {
+          "description": "The compounds on this page: at most page_size, and never more than 100.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/Compound" },
+          "maxItems": 100
+        },
+        "page": { "description": "The page number returned, 1-based.", "type": "integer", "minimum": 1 },
+        "page_size": { "description": "The page size used, from 1 to 100.", "type": "integer", "minimum": 1, "maximum": 100 },
+        "total_items": { "description": "Number of compounds matching the filters across all pages.", "type": "integer", "minimum": 0 },
+        "total_pages": { "description": "ceil(total_items / page_size). 0 when total_items is 0.", "type": "integer", "minimum": 0 }
+      },
+      "if": { "properties": { "total_items": { "const": 0 } }, "required": ["total_items"] },
+      "then": { "properties": { "items": { "maxItems": 0 }, "total_pages": { "const": 0 } } },
+      "unevaluatedProperties": false,
+      "x-status": "proposed",
+      "x-note": "The brief requires pagination but not its response shape. The five fields and their meaning are proposed, and the shape should be shared with Teams B and C. The limit of 100 items per page is confirmed."
+    },
+
+    "ValidateResponse": {
+      "description": "Response of POST /validate.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/ValidationResult" } } },
+      "x-status": "proposed"
+    },
+    "RegisterResponse": {
+      "description": "Response of POST /register.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/RegistrationResult" } } },
+      "x-status": "proposed"
+    },
+    "SimilaritySearchResponse": {
+      "description": "Response of POST /search/similarity.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/SimilarityResult" } } },
+      "x-status": "proposed"
+    },
+    "CompoundResponse": {
+      "description": "Response of GET /compounds/{registration_id}.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/Compound" } } },
+      "x-status": "proposed"
+    },
+    "CompoundListResponse": {
+      "description": "Response of GET /compounds.",
+      "$ref": "#/$defs/ApiResponse",
+      "if": { "properties": { "success": { "const": true } }, "required": ["success"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/CompoundPage" } } },
+      "x-status": "proposed"
+    }
+  }
+}

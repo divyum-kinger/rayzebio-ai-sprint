@@ -1,0 +1,485 @@
+{
+  "scenario_id": "T3",
+  "title": "Two differently protonated Lu-177 DOTATATE drawings resolve to the same form",
+  "status": "proposed",
+  "status_note": "Scenario file format and location are proposed (pending Kauseyo). Radiometal representation is provisional. Canonical strings were produced with RDKit 2025.09.2; regenerate under the team's pinned Python 3.11 / RDKit environment before the contract is frozen.",
+  "description": "Aatish: add a test case where two DOTATATE drawings with different protonation land on the same form. Both drawings carry Lu-177 as a separate [177Lu+3] ion with no metal-chelator bonds. Drawing B is a drawing variant for identity testing, not a claim about the real coordination state.",
+  "source_structure": {
+    "name": "DOTATATE (oxodotreotide), neutral",
+    "source": "PubChem",
+    "pubchem_cid": 11170867,
+    "inchikey": "QVFLVLMYXXNJDT-CSBVGUNJSA-N",
+    "smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O",
+    "note": "Public structure; this is not RYZ101 (Ac-225) data. Both drawings below were derived from it with RDKit, not typed by hand."
+  },
+  "drawings": {
+    "A": {
+      "smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O.[177Lu+3]",
+      "protonation": "three DOTA-arm carboxylates deprotonated, [177Lu+3] added"
+    },
+    "B": {
+      "smiles": "[177Lu+3].C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)O)CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)[O-]",
+      "protonation": "two DOTA-arm carboxylates and the C-terminal carboxylate deprotonated, [177Lu+3] added"
+    }
+  },
+  "preconditions": {
+    "registry": "Registry as left by fixtures 01-03: RZ-000002 (DOTATATE) has a derived BASE form, an ACETATE form and a TFA form, and no Lu-177 form.",
+    "role": "CHEMIST or REGISTRAR_ADMIN"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "Register drawing A",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/ai/compound-registrar/register",
+        "body": {
+          "smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O.[177Lu+3]"
+        }
+      },
+      "expected_response_schema": "#/$defs/RegisterResponse",
+      "expected_response": {
+        "success": true,
+        "data": {
+          "decision": "NEW_LABELLED_FORM",
+          "submitted_smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O.[177Lu+3]",
+          "registration_id": "RZ-000002",
+          "form_id": "1170ffb1-2d27-5187-9228-73216de5413e",
+          "reason": "Parent matches RZ-000002; metal Lu-177 is not yet registered for this parent. Registered as a new labelled form.",
+          "reason_code": null,
+          "offending_fragments": [],
+          "warnings": [
+            "Metal Lu-177 removed to derive the parent; the form keeps it.",
+            "Radiometal is represented as a separate charged ion with no metal-chelator bonds; coordination is not modelled (provisional)."
+          ],
+          "compound": {
+            "registration_id": "RZ-000002",
+            "canonical_smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O",
+            "stereochemistry": {
+              "stereocentres": [
+                {
+                  "atom_index": 1,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 3,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 7,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 12,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 16,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 55,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 67,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 81,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 90,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 91,
+                  "label": "R"
+                }
+              ],
+              "double_bonds": []
+            },
+            "molecular_formula": "C65H90N14O19S2",
+            "molecular_weight": 1435.648,
+            "heavy_atom_count": 100,
+            "stereo_relative_of": [],
+            "forms": [
+              {
+                "form_id": "8c09a08e-3967-5488-b053-bc4ca54286ce",
+                "form_type": "BASE",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": null,
+                  "counterions": {},
+                  "isotope_labels": []
+                },
+                "submitted_smiles": null,
+                "derived_from_form_id": "dd672bf0-46ee-57fc-978d-8dc4a1603f58"
+              },
+              {
+                "form_id": "dd672bf0-46ee-57fc-978d-8dc4a1603f58",
+                "form_type": "SALT",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": null,
+                  "counterions": {
+                    "ACETATE": 1
+                  },
+                  "isotope_labels": []
+                },
+                "submitted_smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O.CC(=O)O",
+                "derived_from_form_id": null
+              },
+              {
+                "form_id": "032f4e19-4bed-55f3-b3cc-b4a1282fbca9",
+                "form_type": "SALT",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": null,
+                  "counterions": {
+                    "TFA": 1
+                  },
+                  "isotope_labels": []
+                },
+                "submitted_smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O.OC(=O)C(F)(F)F",
+                "derived_from_form_id": null
+              },
+              {
+                "form_id": "1170ffb1-2d27-5187-9228-73216de5413e",
+                "form_type": "LABELLED",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": {
+                    "element": "Lu",
+                    "mass_number": 177
+                  },
+                  "counterions": {},
+                  "isotope_labels": []
+                },
+                "submitted_smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O.[177Lu+3]",
+                "derived_from_form_id": null
+              }
+            ]
+          }
+        },
+        "error": null,
+        "meta": {
+          "request_id": "f1932ebd-5537-5b8f-8224-be1988f95361",
+          "model_version": "compound-registrar-0.1.0+rdkit-2025.09.2",
+          "latency_ms": 47
+        }
+      }
+    },
+    {
+      "step": 2,
+      "name": "Register drawing B",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/ai/compound-registrar/register",
+        "body": {
+          "smiles": "[177Lu+3].C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)O)CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)[O-]"
+        }
+      },
+      "expected_response_schema": "#/$defs/RegisterResponse",
+      "expected_response": {
+        "success": true,
+        "data": {
+          "decision": "DUPLICATE",
+          "submitted_smiles": "[177Lu+3].C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)O)CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)[O-]",
+          "registration_id": "RZ-000002",
+          "form_id": "1170ffb1-2d27-5187-9228-73216de5413e",
+          "reason": "Matches an existing form of RZ-000002 (metal Lu-177) on normalised components. The submitted SMILES differs from the stored one but is not used for identity. Existing record returned.",
+          "reason_code": null,
+          "offending_fragments": [],
+          "warnings": [
+            "Metal Lu-177 removed to derive the parent; the form keeps it.",
+            "Radiometal is represented as a separate charged ion with no metal-chelator bonds; coordination is not modelled (provisional)."
+          ],
+          "compound": {
+            "registration_id": "RZ-000002",
+            "canonical_smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O",
+            "stereochemistry": {
+              "stereocentres": [
+                {
+                  "atom_index": 1,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 3,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 7,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 12,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 16,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 55,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 67,
+                  "label": "R"
+                },
+                {
+                  "atom_index": 81,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 90,
+                  "label": "S"
+                },
+                {
+                  "atom_index": 91,
+                  "label": "R"
+                }
+              ],
+              "double_bonds": []
+            },
+            "molecular_formula": "C65H90N14O19S2",
+            "molecular_weight": 1435.648,
+            "heavy_atom_count": 100,
+            "stereo_relative_of": [],
+            "forms": [
+              {
+                "form_id": "8c09a08e-3967-5488-b053-bc4ca54286ce",
+                "form_type": "BASE",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": null,
+                  "counterions": {},
+                  "isotope_labels": []
+                },
+                "submitted_smiles": null,
+                "derived_from_form_id": "dd672bf0-46ee-57fc-978d-8dc4a1603f58"
+              },
+              {
+                "form_id": "dd672bf0-46ee-57fc-978d-8dc4a1603f58",
+                "form_type": "SALT",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": null,
+                  "counterions": {
+                    "ACETATE": 1
+                  },
+                  "isotope_labels": []
+                },
+                "submitted_smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O.CC(=O)O",
+                "derived_from_form_id": null
+              },
+              {
+                "form_id": "032f4e19-4bed-55f3-b3cc-b4a1282fbca9",
+                "form_type": "SALT",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": null,
+                  "counterions": {
+                    "TFA": 1
+                  },
+                  "isotope_labels": []
+                },
+                "submitted_smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O.OC(=O)C(F)(F)F",
+                "derived_from_form_id": null
+              },
+              {
+                "form_id": "1170ffb1-2d27-5187-9228-73216de5413e",
+                "form_type": "LABELLED",
+                "identity": {
+                  "registration_id": "RZ-000002",
+                  "metal": {
+                    "element": "Lu",
+                    "mass_number": 177
+                  },
+                  "counterions": {},
+                  "isotope_labels": []
+                },
+                "submitted_smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O.[177Lu+3]",
+                "derived_from_form_id": null
+              }
+            ]
+          }
+        },
+        "error": null,
+        "meta": {
+          "request_id": "6f1b1ded-8af4-513d-a45b-b5d371874671",
+          "model_version": "compound-registrar-0.1.0+rdkit-2025.09.2",
+          "latency_ms": 45
+        }
+      }
+    },
+    {
+      "step": 3,
+      "name": "Read back the compound",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/ai/compound-registrar/compounds/RZ-000002"
+      },
+      "expected_response_schema": "#/$defs/CompoundResponse",
+      "expected_response": {
+        "success": true,
+        "data": {
+          "registration_id": "RZ-000002",
+          "canonical_smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O",
+          "stereochemistry": {
+            "stereocentres": [
+              {
+                "atom_index": 1,
+                "label": "R"
+              },
+              {
+                "atom_index": 3,
+                "label": "S"
+              },
+              {
+                "atom_index": 7,
+                "label": "R"
+              },
+              {
+                "atom_index": 12,
+                "label": "R"
+              },
+              {
+                "atom_index": 16,
+                "label": "R"
+              },
+              {
+                "atom_index": 55,
+                "label": "S"
+              },
+              {
+                "atom_index": 67,
+                "label": "R"
+              },
+              {
+                "atom_index": 81,
+                "label": "S"
+              },
+              {
+                "atom_index": 90,
+                "label": "S"
+              },
+              {
+                "atom_index": 91,
+                "label": "R"
+              }
+            ],
+            "double_bonds": []
+          },
+          "molecular_formula": "C65H90N14O19S2",
+          "molecular_weight": 1435.648,
+          "heavy_atom_count": 100,
+          "stereo_relative_of": [],
+          "forms": [
+            {
+              "form_id": "8c09a08e-3967-5488-b053-bc4ca54286ce",
+              "form_type": "BASE",
+              "identity": {
+                "registration_id": "RZ-000002",
+                "metal": null,
+                "counterions": {},
+                "isotope_labels": []
+              },
+              "submitted_smiles": null,
+              "derived_from_form_id": "dd672bf0-46ee-57fc-978d-8dc4a1603f58"
+            },
+            {
+              "form_id": "dd672bf0-46ee-57fc-978d-8dc4a1603f58",
+              "form_type": "SALT",
+              "identity": {
+                "registration_id": "RZ-000002",
+                "metal": null,
+                "counterions": {
+                  "ACETATE": 1
+                },
+                "isotope_labels": []
+              },
+              "submitted_smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O.CC(=O)O",
+              "derived_from_form_id": null
+            },
+            {
+              "form_id": "032f4e19-4bed-55f3-b3cc-b4a1282fbca9",
+              "form_type": "SALT",
+              "identity": {
+                "registration_id": "RZ-000002",
+                "metal": null,
+                "counterions": {
+                  "TFA": 1
+                },
+                "isotope_labels": []
+              },
+              "submitted_smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O.OC(=O)C(F)(F)F",
+              "derived_from_form_id": null
+            },
+            {
+              "form_id": "1170ffb1-2d27-5187-9228-73216de5413e",
+              "form_type": "LABELLED",
+              "identity": {
+                "registration_id": "RZ-000002",
+                "metal": {
+                  "element": "Lu",
+                  "mass_number": 177
+                },
+                "counterions": {},
+                "isotope_labels": []
+              },
+              "submitted_smiles": "C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H]([C@@H](C)O)C(=O)N1)C(=O)O.[177Lu+3]",
+              "derived_from_form_id": null
+            }
+          ]
+        },
+        "error": null,
+        "meta": {
+          "request_id": "3d1153e7-ca13-5a50-a30b-15dc66f9fa3a",
+          "model_version": "compound-registrar-0.1.0+rdkit-2025.09.2",
+          "latency_ms": 12
+        }
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "T3.1",
+      "text": "Step 1 returns NEW_LABELLED_FORM for the parent RZ-000002 with a new form_id."
+    },
+    {
+      "id": "T3.2",
+      "text": "Step 2 (drawing B) returns DUPLICATE."
+    },
+    {
+      "id": "T3.3",
+      "text": "Both registrations return the same parent registration_id."
+    },
+    {
+      "id": "T3.4",
+      "text": "Both forms' normalised components are identical: metal {Lu, 177}, counterions {}, isotope_labels []."
+    },
+    {
+      "id": "T3.5",
+      "text": "Both registrations return the same form_id."
+    },
+    {
+      "id": "T3.6",
+      "text": "Each response echoes its own submitted_smiles exactly (A and B differ as strings)."
+    },
+    {
+      "id": "T3.7",
+      "text": "The first stored submission is unchanged: the form's stored submitted_smiles is still drawing A after step 2 and in the step 3 read-back."
+    },
+    {
+      "id": "T3.8",
+      "text": "Step 2 adds no form: RZ-000002 has the same forms before and after it."
+    },
+    {
+      "id": "T3.9",
+      "text": "The parent canonical_smiles is unchanged by step 2 and equals the neutral parent derived independently from each drawing."
+    }
+  ]
+}
