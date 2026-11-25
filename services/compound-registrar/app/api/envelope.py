@@ -1,0 +1,58 @@
+"""The shared response envelope: {success, data, error, meta}.
+
+Every endpoint and every error handler builds its response through these two
+functions, so the shape is defined in exactly one place.
+"""
+
+import time
+from enum import StrEnum
+from typing import Any
+
+from fastapi import Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
+
+
+class ErrorCode(StrEnum):
+    """Codes for success:false responses (contract: #/$defs/ErrorCode)."""
+
+    UNAUTHORIZED = "UNAUTHORIZED"
+    FORBIDDEN = "FORBIDDEN"
+    VALIDATION_ERROR = "VALIDATION_ERROR"
+    INVALID_STRUCTURE = "INVALID_STRUCTURE"
+    NOT_FOUND = "NOT_FOUND"
+    INTERNAL_ERROR = "INTERNAL_ERROR"
+
+
+def build_meta(request: Request) -> dict[str, Any]:
+    """meta block: request ID, model version and time spent so far."""
+    start = getattr(request.state, "start_time", None)
+    latency_ms = 0.0 if start is None else (time.perf_counter() - start) * 1000
+    return {
+        "request_id": getattr(request.state, "request_id", None) or "unknown",
+        "model_version": request.app.state.settings.model_version,
+        "latency_ms": round(latency_ms, 2),
+    }
+
+
+def success_response(request: Request, data: Any, status_code: int = 200) -> JSONResponse:
+    """success:true, data filled, error null."""
+    body = {"success": True, "data": jsonable_encoder(data), "error": None, "meta": build_meta(request)}
+    return JSONResponse(body, status_code=status_code)
+
+
+def error_response(
+    request: Request,
+    status_code: int,
+    code: ErrorCode,
+    message: str,
+    headers: dict[str, str] | None = None,
+) -> JSONResponse:
+    """success:false, data null, error {code, message}. The message must never be a stack trace."""
+    body = {
+        "success": False,
+        "data": None,
+        "error": {"code": code.value, "message": message},
+        "meta": build_meta(request),
+    }
+    return JSONResponse(body, status_code=status_code, headers=headers)
