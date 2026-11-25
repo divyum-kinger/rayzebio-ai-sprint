@@ -11,6 +11,10 @@ from typing import Any
 # builds the app at import time and refuses to start without a secret).
 TEST_JWT_SECRET = "test-only-secret-not-used-anywhere-else-0123456789"
 os.environ["REGISTRAR_JWT_SECRET"] = TEST_JWT_SECRET
+# The import-time app (app.main.app) gets a throwaway database, never ./registrar.db.
+import tempfile  # noqa: E402
+
+os.environ["REGISTRAR_DATABASE_URL"] = "sqlite:///" + os.path.join(tempfile.mkdtemp(), "import-time.db")
 
 import jwt  # noqa: E402
 import pytest  # noqa: E402
@@ -21,6 +25,7 @@ from jsonschema import Draft202012Validator  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 from app.api.envelope import success_response  # noqa: E402
+from app.config import Settings, get_settings  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 BASE = "/api/v1/ai/compound-registrar"
@@ -82,8 +87,14 @@ def assert_matches_def(contract_schema: dict[str, Any]) -> Callable[[dict[str, A
 
 
 @pytest.fixture
-def app() -> FastAPI:
-    return create_app()
+def settings(tmp_path: Path) -> Settings:
+    """Settings with a fresh, empty SQLite database for this test only."""
+    return get_settings().model_copy(update={"database_url": f"sqlite:///{tmp_path / 'test.db'}"})
+
+
+@pytest.fixture
+def app(settings: Settings) -> FastAPI:
+    return create_app(settings=settings)
 
 
 @pytest.fixture

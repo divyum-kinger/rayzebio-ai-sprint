@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from typing import Literal
+from uuid import UUID
 
 from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -28,6 +29,12 @@ class Settings(BaseSettings):
     jwt_algorithm: Literal["HS256", "HS384", "HS512"] = "HS256"  # assumption: confirm with platform
     jwt_require_exp: bool = True  # tokens must expire; set false only if platform dev tokens have no exp
     jwt_leeway_seconds: int = 10  # tolerance for small clock differences
+
+    # --- Persistence -----------------------------------------------------------------
+    database_url: str = "sqlite:///./registrar.db"
+    # UUIDv5 namespace for form IDs. PROPOSED value: must be replaced by the namespace
+    # used for the contract fixtures once Ansh confirms it, before any real data exists.
+    form_id_namespace: UUID = UUID("6f1c2a5e-8d3b-5f4a-9c7e-2b1d0a9e8f7c")
 
 
 @lru_cache

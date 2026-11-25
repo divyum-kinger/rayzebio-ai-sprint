@@ -4,11 +4,12 @@ An endpoint asks for what it needs, e.g. `engine: ChemistryEngine = Depends(get_
 and FastAPI supplies it. Tests can swap the real object for a fake one.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Annotated
 
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.orm import Session
 
 from app.api.envelope import ErrorCode
 from app.api.errors import ApiError
@@ -24,6 +25,15 @@ _bearer = HTTPBearer(auto_error=False, description="JWT with `sub` and `role` cl
 def get_engine(request: Request) -> ChemistryEngine:
     """The chemistry engine chosen at startup (see create_app)."""
     return request.app.state.engine  # type: ignore[no-any-return]
+
+
+def get_session(request: Request) -> Iterator[Session]:
+    """A database session for one request, always closed afterwards (the `yield` pattern)."""
+    session = request.app.state.session_factory()
+    try:
+        yield session
+    finally:
+        session.close()
 
 
 def get_principal(

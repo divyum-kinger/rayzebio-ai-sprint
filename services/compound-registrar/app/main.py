@@ -6,6 +6,7 @@ from app.api.routes import health, validate
 from app.chemistry.interface import ChemistryEngine
 from app.chemistry.mock_engine import MockChemistryEngine
 from app.config import Settings, get_settings
+from app.db.database import init_database, make_engine, make_session_factory
 from app.logging_setup import setup_logging
 
 API_PREFIX = "/api/v1/ai/compound-registrar"
@@ -40,6 +41,11 @@ def create_app(settings: Settings | None = None, engine: ChemistryEngine | None 
     )
     app.state.settings = settings
     app.state.engine = engine
+
+    db_engine = make_engine(settings.database_url)
+    init_database(db_engine)  # creates tables + immutability triggers if missing
+    app.state.db_engine = db_engine
+    app.state.session_factory = make_session_factory(db_engine)
     # e.g. compound-registrar-0.1.0+rdkit-2025.09.2 (shown in every response's meta)
     app.state.model_version = f"{settings.service_name}-{settings.service_version}+{engine.version}"
 

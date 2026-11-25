@@ -1,0 +1,5 @@
+# Local SQLite databases (rebuilt by the service; never commit registry data)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
