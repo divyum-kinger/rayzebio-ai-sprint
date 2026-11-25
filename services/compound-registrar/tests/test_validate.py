@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from app.chemistry.interface import ChemistryAnalysis
 from app.main import create_app
 from app.schemas.results import ValidationIssue
-from tests.conftest import BASE
+from tests.conftest import BASE, auth
 from tests.test_contract_models import FIXTURES, load
 
 URL = f"{BASE}/validate"
@@ -41,7 +41,7 @@ INVALID = ChemistryAnalysis(
 def test_valid_fixture_structure_end_to_end(client: TestClient, assert_envelope, assert_matches_def) -> None:
     fixture = load(FIXTURES / "03_register_new_salt_form.response.json")["data"]
 
-    response = client.post(URL, json={"smiles": fixture["submitted_smiles"]})
+    response = client.post(URL, json={"smiles": fixture["submitted_smiles"]}, headers=auth())
 
     assert response.status_code == 200
     body = response.json()
@@ -57,7 +57,7 @@ def test_valid_fixture_structure_end_to_end(client: TestClient, assert_envelope,
 
 
 def test_invalid_structure_is_200_with_valid_false(client: TestClient, assert_envelope, assert_matches_def) -> None:
-    response = client.post(URL, json={"smiles": "C(C)(C)(C)(C)C"})
+    response = client.post(URL, json={"smiles": "C(C)(C)(C)(C)C"}, headers=auth())
 
     assert response.status_code == 200  # a chemistry rejection is NOT an API error
     body = response.json()
@@ -70,7 +70,7 @@ def test_invalid_structure_is_200_with_valid_false(client: TestClient, assert_en
 
 
 def test_model_version_reports_engine_version(client: TestClient) -> None:
-    response = client.post(URL, json={"smiles": "C(C)(C)(C)(C)C"})
+    response = client.post(URL, json={"smiles": "C(C)(C)(C)(C)C"}, headers=auth())
     assert response.json()["meta"]["model_version"] == "compound-registrar-0.1.0+mock"
 
 
@@ -81,7 +81,7 @@ def test_submitted_smiles_passed_to_engine_unchanged() -> None:
     engine = RecordingEngine(INVALID)
     client = TestClient(create_app(engine=engine))
 
-    client.post(URL, json={"smiles": "  C(C)(C)(C)(C)C "})
+    client.post(URL, json={"smiles": "  C(C)(C)(C)(C)C "}, headers=auth())
 
     assert engine.calls == ["  C(C)(C)(C)(C)C "]  # the API never edits the structure
 
@@ -95,7 +95,7 @@ def test_malformed_request_is_422_and_engine_not_called(body: dict, assert_envel
     engine = RecordingEngine(INVALID)
     client = TestClient(create_app(engine=engine))
 
-    response = client.post(URL, json=body)
+    response = client.post(URL, json=body, headers=auth())
 
     assert response.status_code == 422
     assert_envelope(response.json())
@@ -107,7 +107,7 @@ def test_structure_is_not_logged(caplog: pytest.LogCaptureFixture) -> None:
     caplog.set_level(logging.INFO)
     client = TestClient(create_app(engine=RecordingEngine(INVALID)))
 
-    client.post(URL, json={"smiles": "C(C)(C)(C)(C)C"})
+    client.post(URL, json={"smiles": "C(C)(C)(C)(C)C"}, headers=auth())
 
     assert any(r.getMessage() == "structure validated" for r in caplog.records)
     assert all("C(C)(C)(C)(C)C" not in (r.getMessage() + str(getattr(r, "fields", ""))) for r in caplog.records)
@@ -122,7 +122,7 @@ def test_engine_crash_is_500_without_details(assert_envelope) -> None:
 
     client = TestClient(create_app(engine=BrokenEngine()))
 
-    response = client.post(URL, json={"smiles": "C"})
+    response = client.post(URL, json={"smiles": "C"}, headers=auth())
 
     assert response.status_code == 500
     assert_envelope(response.json())

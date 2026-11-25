@@ -4,11 +4,56 @@ An endpoint asks for what it needs, e.g. `engine: ChemistryEngine = Depends(get_
 and FastAPI supplies it. Tests can swap the real object for a fake one.
 """
 
-from fastapi import Request
+from collections.abc import Callable
+from typing import Annotated
 
+from fastapi import Depends, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from app.api.envelope import ErrorCode
+from app.api.errors import ApiError
+from app.auth.rbac import Permission, Principal
+from app.auth.tokens import AuthenticationError, decode_token
 from app.chemistry.interface import ChemistryEngine
+
+# auto_error=False: we raise our own enveloped 401 instead of FastAPI's default 403.
+# HTTPBearer also adds the "Authorize" button to Swagger UI.
+_bearer = HTTPBearer(auto_error=False, description="JWT with `sub` and `role` claims")
 
 
 def get_engine(request: Request) -> ChemistryEngine:
     """The chemistry engine chosen at startup (see create_app)."""
     return request.app.state.engine  # type: ignore[no-any-return]
+
+
+def get_principal(
+    request: Request,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
+) -> Principal:
+    """401 unless the request carries a valid `Authorization: Bearer <JWT>` header."""
+    if credentials is None:
+        raise _unauthorised("Missing bearer token.")
+    try:
+        principal = decode_token(credentials.credentials, request.app.state.settings)
+    except AuthenticationError as exc:
+        raise _unauthorised(str(exc)) from exc
+    request.state.principal = principal  # lets the access log record the role
+    return principal
+
+
+def require_permission(permission: Permission) -> Callable[..., Principal]:
+    """Build a dependency that allows only roles holding `permission` (else 403).
+
+    Usage: principal: Principal = Depends(require_permission(Permission.VALIDATE))
+    """
+
+    def _check(principal: Annotated[Principal, Depends(get_principal)]) -> Principal:
+        if not principal.can(permission):
+            raise ApiError(403, ErrorCode.FORBIDDEN, f"Your role is not permitted to {permission.value}.")
+        return principal
+
+    return _check
+
+
+def _unauthorised(message: str) -> ApiError:
+    return ApiError(401, ErrorCode.UNAUTHORIZED, message, headers={"WWW-Authenticate": "Bearer"})

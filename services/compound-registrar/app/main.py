@@ -25,6 +25,11 @@ def create_app(settings: Settings | None = None, engine: ChemistryEngine | None 
     """
     settings = settings or get_settings()
     setup_logging(settings.log_level)
+    if settings.jwt_secret is None or not settings.jwt_secret.get_secret_value():
+        # Fail fast: never run with authentication silently broken or a made-up secret.
+        raise RuntimeError(
+            "JWT secret not configured. Set REGISTRAR_JWT_SECRET (the dev secret from the platform's .env.example)."
+        )
     engine = engine or build_engine(settings)
 
     app = FastAPI(

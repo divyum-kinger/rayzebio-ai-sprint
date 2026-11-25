@@ -49,7 +49,8 @@ def register_request_middleware(app: FastAPI) -> None:
 
             response.headers[REQUEST_ID_HEADER] = request_id
             latency_ms = (time.perf_counter() - request.state.start_time) * 1000
-            # Only metadata: no body, no query string, no headers (Authorization!).
+            principal = getattr(request.state, "principal", None)  # set by get_principal
+            # Only metadata: no body, no query string, no headers (Authorization!), no token.
             access_logger.info(
                 "request completed",
                 extra={
@@ -58,6 +59,7 @@ def register_request_middleware(app: FastAPI) -> None:
                         "path": request.url.path,
                         "status_code": response.status_code,
                         "latency_ms": round(latency_ms, 2),
+                        "role": principal.role.value if principal and principal.role else None,
                     }
                 },
             )
