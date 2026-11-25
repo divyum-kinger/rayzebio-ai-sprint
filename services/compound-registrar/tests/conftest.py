@@ -38,6 +38,18 @@ def assert_envelope(contract_schema: dict[str, Any]) -> Callable[[dict[str, Any]
     return _check
 
 
+@pytest.fixture(scope="session")
+def assert_matches_def(contract_schema: dict[str, Any]) -> Callable[[dict[str, Any], str], None]:
+    """Check a JSON value against one contract definition, e.g. "RegistrationResult"."""
+
+    def _check(value: dict[str, Any], definition: str) -> None:
+        schema = {**contract_schema, "$ref": f"#/$defs/{definition}"}
+        errors = sorted(Draft202012Validator(schema).iter_errors(value), key=str)
+        assert not errors, f"Value violates #/$defs/{definition}:\n" + "\n".join(e.message for e in errors)
+
+    return _check
+
+
 @pytest.fixture
 def app() -> FastAPI:
     return create_app()
