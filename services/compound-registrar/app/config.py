@@ -1,6 +1,7 @@
 """Service configuration, read from environment variables (prefix REGISTRAR_) or a local .env file."""
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
@@ -17,6 +18,8 @@ class Settings(BaseSettings):
     service_version: str = "0.1.0"
     # Which chemistry engine to use. Only "mock" exists until Ansh's RDKit engine is added.
     chemistry_engine: Literal["mock"] = "mock"
+    # Where the mock engine reads the contract fixtures; None = search above the code.
+    mock_fixtures_dir: Path | None = None
     log_level: str = "INFO"
 
     # --- JWT ---------------------------------------------------------------------

@@ -19,7 +19,22 @@ from app.schemas.results import RegistrationResult, ValidationIssue
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_FIXTURES_DIR = Path(__file__).resolve().parents[4] / "contracts" / "fixtures" / "compound-registrar"
+_FIXTURES_SUBPATH = Path("contracts") / "fixtures" / "compound-registrar"
+
+
+def find_fixtures_dir() -> Path | None:
+    """Find contracts/fixtures/compound-registrar in any folder above this file.
+
+    Works both in the repository (…/rayzebio-ai-sprint/contracts) and in the Docker
+    image (/app/contracts), whose folder depths differ.
+    """
+    for folder in Path(__file__).resolve().parents:
+        candidate = folder / _FIXTURES_SUBPATH
+        if candidate.is_dir():
+            return candidate
+    return None
+
+
 UNKNOWN_MESSAGE = "Mock chemistry engine: this structure is not in the mock table (real engine not connected yet)."
 
 
@@ -31,9 +46,10 @@ def _crude_stereo_key(canonical_smiles: str) -> str:
 class MockChemistryEngine:
     version = "mock"
 
-    def __init__(self, fixtures_dir: Path = DEFAULT_FIXTURES_DIR) -> None:
+    def __init__(self, fixtures_dir: Path | None = None) -> None:
         self._known: dict[str, ChemistryAnalysis] = {}
-        if not fixtures_dir.is_dir():
+        fixtures_dir = fixtures_dir or find_fixtures_dir()
+        if fixtures_dir is None or not fixtures_dir.is_dir():
             logger.warning("Mock chemistry engine: fixtures folder not found; every structure will be unknown")
             return
         for path in sorted(fixtures_dir.glob("0[1-5]_register_*.response.json")):

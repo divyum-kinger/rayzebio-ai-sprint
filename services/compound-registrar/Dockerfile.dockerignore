@@ -1,0 +1,12 @@
+# Used automatically (BuildKit) when building with services/compound-registrar/Dockerfile.
+# The build context is the repository root, so ignore EVERYTHING and let back in
+# only what the image needs. This keeps .env secrets, .venv, local databases,
+# .git and the other teams' services out of the image.
+*
+!services/compound-registrar/requirements.txt
+!services/compound-registrar/app/
+!services/compound-registrar/scripts/
+!contracts/fixtures/compound-registrar/
+
+**/__pycache__
+**/*.pyc

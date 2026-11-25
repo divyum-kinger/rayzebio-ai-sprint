@@ -22,7 +22,7 @@ logger = logging.getLogger("compound_registrar")
 def build_engine(settings: Settings) -> ChemistryEngine:
     """Pick the chemistry engine named in settings."""
     if settings.chemistry_engine == "mock":
-        return MockChemistryEngine()
+        return MockChemistryEngine(settings.mock_fixtures_dir)
     raise ValueError(f"Unknown chemistry engine: {settings.chemistry_engine}")
 
 

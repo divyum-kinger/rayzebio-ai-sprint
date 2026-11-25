@@ -2,9 +2,39 @@
 
 Team A service for the RayzeBio AI/ML sprint. Validates submitted structures, decides whether a molecule is new or already registered, and finds similar registered compounds. Base path: `/api/v1/ai/compound-registrar`.
 
-> Work in progress. Live endpoints: `GET /health`, `POST /validate` (mock chemistry engine). Full README (Docker, all endpoints, examples) comes with the remaining endpoints.
+> Status: all six endpoints are live. Chemistry and similarity currently use **mock** implementations that only know the contract-fixture structures, until the RDKit engine is plugged in (see `docs/compound-registrar/chemistry-engine-interface.md`).
 
-## Run locally (Windows PowerShell)
+## Run with Docker (one command)
+
+Create `services/compound-registrar/.env` containing `REGISTRAR_JWT_SECRET=...` (see below). Then, from `services/compound-registrar/`:
+
+```powershell
+docker compose up --build
+```
+
+- Swagger UI: http://127.0.0.1:8001/docs. Host port 8001 is the default; change it with `REGISTRAR_HOST_PORT`.
+- Get a token from inside the container: `docker compose exec compound-registrar python -m scripts.make_dev_token --role CHEMIST`.
+- The registry is stored in the `registrar-data` volume and survives restarts. `docker compose down -v` wipes it.
+- The image is built from the **repository root**, because it also needs `contracts/fixtures`. `Dockerfile.dockerignore` keeps `.env`, `.venv`, local databases and the other services out of the image.
+
+### Running with the other services (repo-root `docker-compose.yml`, owned by Team B)
+
+```yaml
+  compound-registrar:
+    build:
+      context: .
+      dockerfile: services/compound-registrar/Dockerfile
+    environment:
+      REGISTRAR_JWT_SECRET: ${JWT_SECRET}        # dev secret from the shared .env.example
+    ports:
+      - "8001:8000"
+    volumes:
+      - registrar-data:/data
+```
+
+The container listens on port 8000. Its health check is `GET /api/v1/ai/compound-registrar/health`.
+
+## Run locally without Docker (Windows PowerShell)
 
 ```powershell
 cd services\compound-registrar
@@ -51,6 +81,9 @@ Tests set their own throwaway secret, so they need no `.env`.
 | `REGISTRAR_JWT_ALGORITHM` | `HS256` | Only this algorithm is accepted |
 | `REGISTRAR_JWT_REQUIRE_EXP` | `true` | Reject tokens without an expiry |
 | `REGISTRAR_CHEMISTRY_ENGINE` | `mock` | Chemistry engine (`rdkit` once Ansh's engine is added) |
+| `REGISTRAR_DATABASE_URL` | `sqlite:///./registrar.db` (Docker: `/data/registrar.db`) | Registry database |
+| `REGISTRAR_FORM_ID_NAMESPACE` | proposed UUID | UUIDv5 namespace for form IDs; must match the contract fixtures (pending Ansh) |
+| `REGISTRAR_MOCK_FIXTURES_DIR` | auto-detected | Where the mock engine reads `contracts/fixtures/compound-registrar` |
 | `REGISTRAR_LOG_LEVEL` | `INFO` | Log level (logs are JSON on stdout) |
 
 ## Auth rules
