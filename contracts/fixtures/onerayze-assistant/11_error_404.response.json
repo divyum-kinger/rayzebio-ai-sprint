@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Document not found."
+  },
+  "meta": {
+    "request_id": "f1a53c86-2d07-4e94-a3b8-5c0e7d2f9a61",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 3
+  }
+}

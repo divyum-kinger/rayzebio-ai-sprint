@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "doc_id": "SOP-TRN-002",
+        "title": "GMP Onboarding Training",
+        "version": "1.0",
+        "status": "EFFECTIVE",
+        "effective_date": "2026-07-01",
+        "classification": "GENERAL",
+        "owner_department": "Training"
+      },
+      {
+        "doc_id": "SOP-TRN-001",
+        "title": "Training Records Management",
+        "version": "1.0",
+        "status": "EFFECTIVE",
+        "effective_date": "2026-07-01",
+        "classification": "GENERAL",
+        "owner_department": "Training"
+      },
+      {
+        "doc_id": "SOP-SCM-002",
+        "title": "Temperature Excursion Handling",
+        "version": "1.0",
+        "status": "EFFECTIVE",
+        "effective_date": "2026-07-01",
+        "classification": "GMP_RESTRICTED",
+        "owner_department": "Supply Chain"
+      },
+      {
+        "doc_id": "SOP-SCM-001",
+        "title": "Dose Shipment Packaging and Cold Chain",
+        "version": "2.0",
+        "status": "EFFECTIVE",
+        "effective_date": "2026-07-01",
+        "classification": "GMP_RESTRICTED",
+        "owner_department": "Supply Chain"
+      },
+      {
+        "doc_id": "SOP-RAD-005",
+        "title": "Radioactive Spill Response",
+        "version": "1.0",
+        "status": "EFFECTIVE",
+        "effective_date": "2026-07-01",
+        "classification": "GMP_RESTRICTED",
+        "owner_department": "Radiation Safety"
+      }
+    ],
+    "page": 1,
+    "page_size": 5,
+    "total_items": 32,
+    "total_pages": 7
+  },
+  "error": null,
+  "meta": {
+    "request_id": "2e9b4d61-7a05-4c38-91f6-8d3c5a0b7e12",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 8
+  }
+}

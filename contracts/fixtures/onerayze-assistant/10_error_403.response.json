@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Your role is not permitted to perform this action."
+  },
+  "meta": {
+    "request_id": "8b4e2d75-0a31-4c96-8f5d-7a1c3e9b6d48",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 1
+  }
+}

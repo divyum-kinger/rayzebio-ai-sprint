@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "data": {
+    "status": "ANSWERED",
+    "answer": "Top matching sections from SOP-MFG-014 v3.0: section 4.1 (Gowning order) and section 4.3 (Gown inspection).",
+    "citations": [
+      {
+        "doc_id": "SOP-MFG-014",
+        "version": "3.0",
+        "section": "4.1",
+        "display": "SOP-MFG-014 v3.0 §4.1",
+        "section_title": "Gowning order",
+        "status": "EFFECTIVE",
+        "text": "Gown in this fixed order and do not skip a step:\n\n1. Hood\n2. Face mask\n3. Goggles\n4. Coverall\n5. Boots\n6. Two pairs of sterile gloves",
+        "score": 1.87
+      },
+      {
+        "doc_id": "SOP-MFG-014",
+        "version": "3.0",
+        "section": "4.3",
+        "display": "SOP-MFG-014 v3.0 §4.3",
+        "section_title": "Gown inspection",
+        "status": "EFFECTIVE",
+        "text": "A second gowned person checks each gown for tears, loose threads and exposed skin. The inspection takes no more than 2 minutes. Any defect means the operator removes the gown and regowns from step 1 of section 4.1.",
+        "score": 1.12
+      }
+    ],
+    "conflict": false,
+    "mode": "BASELINE"
+  },
+  "error": null,
+  "meta": {
+    "request_id": "7d3a9e52-1c84-4f6b-8e0a-5b2c4d9f1a73",
+    "model_version": "onerayze-assistant-0.1.0+baseline",
+    "latency_ms": 142
+  }
+}
