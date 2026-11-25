@@ -22,7 +22,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.auth.rbac import Principal
-from app.chemistry.interface import ChemistryAnalysis, ChemistryEngine
+from app.chemistry.interface import ChemistryAnalysis, ChemistryEngine, SimilarityIndex
 from app.db import repository as repo
 from app.db.ids import make_form_id, next_registration_id
 from app.db.models import FormRow
@@ -53,11 +53,16 @@ def describe_components(components: FormComponents) -> str:
 
 class RegistrationService:
     def __init__(
-        self, engine: ChemistryEngine, session_factory: sessionmaker[Session], form_id_namespace: uuid.UUID
+        self,
+        engine: ChemistryEngine,
+        session_factory: sessionmaker[Session],
+        form_id_namespace: uuid.UUID,
+        index: SimilarityIndex | None = None,
     ) -> None:
         self._engine = engine
         self._sessions = session_factory
         self._namespace = form_id_namespace
+        self._index = index
 
     def register(self, smiles: str, actor: Principal, request_id: str) -> RegistrationResult:
         analysis = self._engine.analyse(smiles)
@@ -69,14 +74,19 @@ class RegistrationService:
                 # One transaction: ID counter, parent, forms and audit entry are all
                 # saved together, or (on any error) none of them are.
                 with self._sessions.begin() as session:
-                    return self._register_valid(session, analysis, actor, request_id)
+                    result = self._register_valid(session, analysis, actor, request_id)
+                break
             except IntegrityError:
                 # Another request registered the same parent/form a moment earlier.
                 # Re-run against the now-updated registry; it becomes a DUPLICATE or a new form.
                 if attempt == _MAX_ATTEMPTS:
                     raise
                 logger.warning("registration conflict, retrying", extra={"fields": {"attempt": attempt}})
-        raise AssertionError("unreachable")
+
+        # Only after the commit succeeded: a rolled-back parent must never be searchable.
+        if result.decision == Decision.NEW_PARENT and result.compound is not None and self._index is not None:
+            self._index.add(result.compound.registration_id, result.compound.canonical_smiles)
+        return result
 
     # ----- decisions ------------------------------------------------------------------------
 

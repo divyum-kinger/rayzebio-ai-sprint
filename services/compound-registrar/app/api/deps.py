@@ -17,6 +17,7 @@ from app.auth.rbac import Permission, Principal
 from app.auth.tokens import AuthenticationError, decode_token
 from app.chemistry.interface import ChemistryEngine
 from app.services.registration import RegistrationService
+from app.services.similarity import SimilarityService
 
 # auto_error=False: we raise our own enveloped 401 instead of FastAPI's default 403.
 # HTTPBearer also adds the "Authorize" button to Swagger UI.
@@ -30,6 +31,10 @@ def get_engine(request: Request) -> ChemistryEngine:
 
 def get_registration_service(request: Request) -> RegistrationService:
     return request.app.state.registration_service  # type: ignore[no-any-return]
+
+
+def get_similarity_service(request: Request) -> SimilarityService:
+    return request.app.state.similarity_service  # type: ignore[no-any-return]
 
 
 def get_session(request: Request) -> Iterator[Session]:

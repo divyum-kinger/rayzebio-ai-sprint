@@ -31,8 +31,7 @@ ENDPOINTS = [
     Endpoint("POST", f"{BASE}/register", {"smiles": "C(C)(C)(C)(C)C"}, frozenset({"CHEMIST", "REGISTRAR_ADMIN"})),
     Endpoint("GET", f"{BASE}/compounds", None, frozenset(ALL_ROLES)),
     Endpoint("GET", f"{BASE}/compounds/RZ-000001", None, frozenset(ALL_ROLES)),  # 404 is fine: not 401/403
-    # Added when built:
-    # Endpoint("POST", f"{BASE}/search/similarity", ..., frozenset(ALL_ROLES)),
+    Endpoint("POST", f"{BASE}/search/similarity", {"smiles": "C(C)(C)(C)(C)C"}, frozenset(ALL_ROLES)),
 ]
 
 

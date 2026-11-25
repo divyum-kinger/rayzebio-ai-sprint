@@ -13,6 +13,8 @@ Rules for every engine implementation:
    in every response as part of meta.model_version.
 """
 
+from collections.abc import Iterable
+from dataclasses import dataclass
 from typing import Protocol, Self
 
 from pydantic import BaseModel, ConfigDict, model_validator
@@ -71,3 +73,34 @@ class ChemistryEngine(Protocol):
     def analyse(self, smiles: str) -> ChemistryAnalysis:
         """Parse, sanitise and standardise one submitted structure."""
         ...
+
+
+@dataclass(frozen=True)
+class Neighbour:
+    registration_id: str
+    canonical_smiles: str
+    tanimoto: float  # 0..1
+
+
+class SimilarityIndex(Protocol):
+    """In-memory fingerprint index of registered parents (brief: fingerprints + Tanimoto).
+
+    The API owns the data: it fills the index from the database at startup and adds
+    each new parent after its registration is committed. The index owns the chemistry
+    (fingerprint type, Tanimoto). Implementations must be safe to call from several
+    request threads at once.
+    """
+
+    version: str
+
+    def rebuild(self, entries: Iterable[tuple[str, str]]) -> None:
+        """Replace the contents with (registration_id, canonical_smiles) pairs."""
+        ...
+
+    def add(self, registration_id: str, canonical_smiles: str) -> None: ...
+
+    def search(self, canonical_smiles: str, top_k: int) -> list[Neighbour]:
+        """Up to top_k most similar parents, highest Tanimoto first, ties by registration_id."""
+        ...
+
+    def __len__(self) -> int: ...

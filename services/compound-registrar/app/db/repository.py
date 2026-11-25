@@ -56,6 +56,12 @@ def find_base_form(session: Session, registration_id: str) -> FormRow | None:
     ).first()
 
 
+def all_parent_keys(session: Session) -> list[tuple[str, str]]:
+    """(registration_id, canonical_smiles) of every parent, for building the similarity index."""
+    rows = session.execute(select(ParentRow.registration_id, ParentRow.canonical_smiles))
+    return [(reg_id, smiles) for reg_id, smiles in rows]
+
+
 def stereo_relatives(session: Session, parent: ParentRow) -> list[str]:
     """Other parents with the same structure apart from stereochemistry (computed at read time)."""
     return list(

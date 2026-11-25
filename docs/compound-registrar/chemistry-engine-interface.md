@@ -36,6 +36,23 @@ class ChemistryEngine(Protocol):
 3. **No structure in logs.**
 4. **`version`** appears in every response as `meta.model_version = compound-registrar-<service version>+<engine version>`.
 
+## Part 1b: `SimilarityIndex` (built, used by `POST /search/similarity`)
+
+```python
+class SimilarityIndex(Protocol):
+    version: str                                              # e.g. "morgan-r2-2048"
+    def rebuild(self, entries: Iterable[tuple[str, str]]) -> None   # (registration_id, canonical_smiles)
+    def add(self, registration_id: str, canonical_smiles: str) -> None
+    def search(self, canonical_smiles: str, top_k: int) -> list[Neighbour]   # Neighbour(registration_id, canonical_smiles, tanimoto)
+    def __len__(self) -> int
+```
+
+- The API fills the index from the database at startup and calls `add()` after each new parent's transaction commits. Rolled-back parents are never added.
+- The API standardises the query with `analyse()` first and searches on the **parent** canonical SMILES, so a salt or labelled query finds its parent.
+- `search` returns the highest Tanimoto first, ties by `registration_id`, Tanimoto rounded to 4 dp. It must be thread-safe.
+- An invalid query returns 422 `INVALID_STRUCTURE`. This is the contract's similarity-only API error.
+- **Mock until then:** `MockSimilarityIndex` compares SMILES text as character trigrams. It is **not** a chemical fingerprint. Its p95 is about 50 ms on 10,000 entries; Ansh's index needs to stay under 500 ms (`tests/test_similarity.py` has the latency test).
+
 ## Part 2: registry-aware pieces (to agree before Friday)
 
 These need registry data, which the API owns. Proposal: the API looks the data up and passes it to pure functions in Ansh's code, so the decision logic stays his.
@@ -44,7 +61,7 @@ These need registry data, which the API owns. Proposal: the API looks the data u
 |---|---|---|
 | Decision | `decide(analysis, parent_match, stereo_relatives, existing_forms) -> Decision + reason` | Or does the API derive it directly (parent exists? identity exists? → form_type)? |
 | `form_id` | UUIDv5 of the identity, as in the fixtures | Which namespace and which serialisation, so the service reproduces the fixture IDs? |
-| Similarity | `index.build(rows)`, `index.add(registration_id, canonical_smiles)`, `index.search(smiles, top_k) -> hits` | Fingerprint type and radius; in-memory index rebuilt from the DB at startup? |
+| Similarity | Built as Part 1b | Fingerprint type, radius and size (Ansh) |
 
 ## Plugging in the real engine
 
