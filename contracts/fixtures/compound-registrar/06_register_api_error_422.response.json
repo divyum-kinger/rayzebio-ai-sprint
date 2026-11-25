@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Request body is invalid: field 'smiles' is required."
+  },
+  "meta": {
+    "request_id": "45017c76-deb4-5c0c-8743-245dcd84b15d",
+    "model_version": "compound-registrar-0.1.0+rdkit-2025.09.2",
+    "latency_ms": 3
+  }
+}

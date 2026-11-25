@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "data": {
+    "decision": "REJECTED",
+    "submitted_smiles": "C(C)(C)(C)(C)C",
+    "registration_id": null,
+    "form_id": null,
+    "reason": "Structure failed sanitisation: Explicit valence for atom # 0 C, 5, is greater than permitted",
+    "reason_code": "INVALID_STRUCTURE",
+    "offending_fragments": [],
+    "warnings": [],
+    "compound": null
+  },
+  "error": null,
+  "meta": {
+    "request_id": "506b4415-d5c6-589e-8abb-92cac41f35f4",
+    "model_version": "compound-registrar-0.1.0+rdkit-2025.09.2",
+    "latency_ms": 6
+  }
+}

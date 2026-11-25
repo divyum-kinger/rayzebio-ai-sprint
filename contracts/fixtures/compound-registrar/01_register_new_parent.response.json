@@ -1,0 +1,55 @@
+{
+  "success": true,
+  "data": {
+    "decision": "NEW_PARENT",
+    "submitted_smiles": "CC/C(=C(/C1=CC=CC=C1)\\C2=CC=C(C=C2)OCCN(C)C)/C3=CC=CC=C3",
+    "registration_id": "RZ-000003",
+    "form_id": "2eceb124-b239-5c10-8416-3f2e219dd53b",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000001, so it is registered as a new parent flagged as a stereo relative of RZ-000001.",
+    "reason_code": null,
+    "offending_fragments": [],
+    "warnings": [],
+    "compound": {
+      "registration_id": "RZ-000003",
+      "canonical_smiles": "CC/C(=C(/c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+      "stereochemistry": {
+        "stereocentres": [],
+        "double_bonds": [
+          {
+            "atom_indices": [
+              2,
+              3
+            ],
+            "label": "E"
+          }
+        ]
+      },
+      "molecular_formula": "C26H29NO",
+      "molecular_weight": 371.524,
+      "heavy_atom_count": 28,
+      "stereo_relative_of": [
+        "RZ-000001"
+      ],
+      "forms": [
+        {
+          "form_id": "2eceb124-b239-5c10-8416-3f2e219dd53b",
+          "form_type": "BASE",
+          "identity": {
+            "registration_id": "RZ-000003",
+            "metal": null,
+            "counterions": {},
+            "isotope_labels": []
+          },
+          "submitted_smiles": "CC/C(=C(/C1=CC=CC=C1)\\C2=CC=C(C=C2)OCCN(C)C)/C3=CC=CC=C3",
+          "derived_from_form_id": null
+        }
+      ]
+    }
+  },
+  "error": null,
+  "meta": {
+    "request_id": "ef434703-ff71-56d4-815e-75242718e315",
+    "model_version": "compound-registrar-0.1.0+rdkit-2025.09.2",
+    "latency_ms": 38
+  }
+}

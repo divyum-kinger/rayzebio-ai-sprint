@@ -1,3 +1,4 @@
+# Python virtual environments
 # --- Python ---
 __pycache__/
 *.py[cod]
@@ -11,11 +12,26 @@ dist/
 venv/
 env/
 
+# Environment files (secrets). The committed template .env.example stays tracked.
 # --- Secrets: never commit real env files (.env.example IS committed) ---
 .env
 .env.*
 !.env.example
 
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
 # --- Testing and coverage ---
 .pytest_cache/
 .coverage
