@@ -11,6 +11,7 @@ from typing import Any
 from fastapi import Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 
 
 class ErrorCode(StrEnum):
@@ -30,13 +31,15 @@ def build_meta(request: Request) -> dict[str, Any]:
     latency_ms = 0.0 if start is None else (time.perf_counter() - start) * 1000
     return {
         "request_id": getattr(request.state, "request_id", None) or "unknown",
-        "model_version": request.app.state.settings.model_version,
+        "model_version": request.app.state.model_version,
         "latency_ms": round(latency_ms, 2),
     }
 
 
 def success_response(request: Request, data: Any, status_code: int = 200) -> JSONResponse:
     """success:true, data filled, error null."""
+    if isinstance(data, BaseModel):
+        data = data.model_dump(mode="json")  # applies our contract serialisation rules
     body = {"success": True, "data": jsonable_encoder(data), "error": None, "meta": build_meta(request)}
     return JSONResponse(body, status_code=status_code)
 
