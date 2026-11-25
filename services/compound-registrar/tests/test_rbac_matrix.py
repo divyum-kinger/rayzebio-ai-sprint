@@ -29,10 +29,10 @@ ENDPOINTS = [
     Endpoint("GET", f"{BASE}/health", None, frozenset(ALL_ROLES), open_without_token=True),
     Endpoint("POST", f"{BASE}/validate", {"smiles": "C(C)(C)(C)(C)C"}, frozenset({"CHEMIST", "REGISTRAR_ADMIN"})),
     Endpoint("POST", f"{BASE}/register", {"smiles": "C(C)(C)(C)(C)C"}, frozenset({"CHEMIST", "REGISTRAR_ADMIN"})),
-    # Added as each endpoint is built:
+    Endpoint("GET", f"{BASE}/compounds", None, frozenset(ALL_ROLES)),
+    Endpoint("GET", f"{BASE}/compounds/RZ-000001", None, frozenset(ALL_ROLES)),  # 404 is fine: not 401/403
+    # Added when built:
     # Endpoint("POST", f"{BASE}/search/similarity", ..., frozenset(ALL_ROLES)),
-    # Endpoint("GET", f"{BASE}/compounds", None, frozenset(ALL_ROLES)),
-    # Endpoint("GET", f"{BASE}/compounds/RZ-000001", None, frozenset(ALL_ROLES)),
 ]
 
 
@@ -84,3 +84,11 @@ def test_order_wrong_role_and_bad_body_gives_403(client: TestClient) -> None:
 
 def test_order_right_role_and_bad_body_gives_422(client: TestClient) -> None:
     assert client.post(f"{BASE}/validate", json={}, headers=auth("CHEMIST")).status_code == 422
+
+
+def test_order_for_malformed_path_and_query(client: TestClient) -> None:
+    bad_id, bad_query = f"{BASE}/compounds/RZ-1", f"{BASE}/compounds?page_size=500"
+    for url in (bad_id, bad_query):
+        assert client.get(url).status_code == 401
+        assert client.get(url, headers={"Authorization": f"Bearer {make_token(role='SUPERUSER')}"}).status_code == 403
+        assert client.get(url, headers=auth("VIEWER")).status_code == 422
