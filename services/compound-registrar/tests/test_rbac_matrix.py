@@ -28,8 +28,8 @@ ALL_ROLES = ("CHEMIST", "REGISTRAR_ADMIN", "VIEWER")
 ENDPOINTS = [
     Endpoint("GET", f"{BASE}/health", None, frozenset(ALL_ROLES), open_without_token=True),
     Endpoint("POST", f"{BASE}/validate", {"smiles": "C(C)(C)(C)(C)C"}, frozenset({"CHEMIST", "REGISTRAR_ADMIN"})),
+    Endpoint("POST", f"{BASE}/register", {"smiles": "C(C)(C)(C)(C)C"}, frozenset({"CHEMIST", "REGISTRAR_ADMIN"})),
     # Added as each endpoint is built:
-    # Endpoint("POST", f"{BASE}/register", ..., frozenset({"CHEMIST", "REGISTRAR_ADMIN"})),
     # Endpoint("POST", f"{BASE}/search/similarity", ..., frozenset(ALL_ROLES)),
     # Endpoint("GET", f"{BASE}/compounds", None, frozenset(ALL_ROLES)),
     # Endpoint("GET", f"{BASE}/compounds/RZ-000001", None, frozenset(ALL_ROLES)),

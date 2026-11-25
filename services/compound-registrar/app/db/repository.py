@@ -194,7 +194,10 @@ def _with_forms(statement: Select[tuple[ParentRow]]) -> Select[tuple[ParentRow]]
 
 
 def load_compound(session: Session, registration_id: str) -> Compound | None:
-    parent = session.scalars(_with_forms(select(ParentRow).where(ParentRow.registration_id == registration_id))).first()
+    statement = _with_forms(select(ParentRow).where(ParentRow.registration_id == registration_id))
+    # populate_existing: refresh objects already in this session, so forms added a
+    # moment ago in the same transaction are included.
+    parent = session.scalars(statement.execution_options(populate_existing=True)).first()
     return to_compound(session, parent) if parent else None
 
 
