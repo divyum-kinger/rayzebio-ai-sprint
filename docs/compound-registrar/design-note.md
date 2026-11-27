@@ -13,7 +13,7 @@ As a medicinal chemist, I want a submitted structure validated and checked again
 | Actor | Can |
 |---|---|
 | `CHEMIST` | validate, register, search, read |
-| `REGISTRAR_ADMIN` | everything a chemist can, plus override a duplicate decision with a reason (not yet built; see limitations) |
+| `REGISTRAR_ADMIN` | everything a chemist can, plus override a duplicate decision with a reason (acknowledged and audited; the duplicate stands) |
 | `VIEWER` | search and read only |
 
 Platform backends call the service over REST (`/api/v1/ai/compound-registrar`) with a JWT.
@@ -38,6 +38,8 @@ Decision rules, applied by the service to the engine's output and the registry s
 Identity is made of normalised components (parent ID, metal element and mass number, counterion codes and counts, isotope labels), never of the submitted text. Similarity is only a retrieval signal: it ranks candidates and **never** merges anything.
 
 Records are append-only (database triggers). The `RZ-NNNNNN` ID is issued inside the registration transaction, so a failed registration uses no number. Every accepted registration writes exactly one audit entry (who, what, when, old value, new value, reason, request ID) in the same transaction; if the audit write fails, the registration is rolled back.
+
+**Administrative override.** A `REGISTRAR_ADMIN` can send `override: {reason}` with `/register`. Because a second record for an identical structure would break the one-molecule-one-ID rule, an override of a `DUPLICATE` is an audited acknowledgement: the same IDs are returned with the override echoed, and an `OVERRIDE` audit entry records the result without the override (old value), the acknowledged result (new value) and the admin's reason. An override on any other decision is refused with 422, and the transaction is rolled back so nothing is stored or numbered.
 
 ## Assumptions
 

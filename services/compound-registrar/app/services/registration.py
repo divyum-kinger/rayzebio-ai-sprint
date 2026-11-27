@@ -12,6 +12,18 @@ Who decides what:
     parent known, new LABELLED identity       -> NEW_LABELLED_FORM
 
   Proposed; to be confirmed with Ansh (docs/compound-registrar/chemistry-engine-interface.md, part 2).
+
+Administrative override (REGISTRAR_ADMIN, reason mandatory; the role check is in the route):
+
+    would be DUPLICATE   -> DUPLICATE stands, same IDs, nothing new is created. The override
+                            is echoed in the result and written as one OVERRIDE audit entry
+                            (old value: the result without the override; new value: the
+                            acknowledged result; reason: the admin's reason).
+    any other decision   -> OverrideNotApplicable (HTTP 422). The transaction is rolled back,
+                            so nothing is stored, audited or numbered.
+
+  Parents and form identities are unique by design, so an override can never create a
+  second record for an identical structure (brief: never two IDs for one molecule).
 """
 
 import logging
@@ -28,12 +40,25 @@ from app.db.ids import make_form_id, next_registration_id
 from app.db.models import FormRow
 from app.schemas.common import Decision, FormType
 from app.schemas.compound import Compound, FormComponents
+from app.schemas.requests import OverrideRequest
 from app.schemas.results import RegistrationResult
 
 logger = logging.getLogger(__name__)
 
 AUDIT_ACTION_REGISTER = "REGISTER"
+AUDIT_ACTION_OVERRIDE = "OVERRIDE"
 _MAX_ATTEMPTS = 2
+
+
+class OverrideNotApplicable(Exception):
+    """An override was sent, but the submission is not a DUPLICATE (-> HTTP 422, nothing stored)."""
+
+    def __init__(self, decision: Decision) -> None:
+        self.decision = decision
+        super().__init__(
+            f"An override applies only to a DUPLICATE decision; this submission would be {decision.value}. "
+            "Nothing was registered. Resubmit without override."
+        )
 
 
 def describe_components(components: FormComponents) -> str:
@@ -64,9 +89,14 @@ class RegistrationService:
         self._namespace = form_id_namespace
         self._index = index
 
-    def register(self, smiles: str, actor: Principal, request_id: str) -> RegistrationResult:
+    def register(
+        self, smiles: str, actor: Principal, request_id: str, override: OverrideRequest | None = None
+    ) -> RegistrationResult:
+        """Decide and store one submission. `override` must already be permission-checked by the caller."""
         analysis = self._engine.analyse(smiles)
         if not analysis.valid:
+            if override is not None:
+                raise OverrideNotApplicable(Decision.REJECTED)
             return self._rejected(analysis)
 
         for attempt in range(1, _MAX_ATTEMPTS + 1):
@@ -75,6 +105,11 @@ class RegistrationService:
                 # saved together, or (on any error) none of them are.
                 with self._sessions.begin() as session:
                     result = self._register_valid(session, analysis, actor, request_id)
+                    if override is not None:
+                        # Raising inside the transaction rolls back anything just created.
+                        if result.decision != Decision.DUPLICATE:
+                            raise OverrideNotApplicable(result.decision)
+                        result = self._apply_override(session, result, override, actor, request_id)
                 break
             except IntegrityError:
                 # Another request registered the same parent/form a moment earlier.
@@ -178,6 +213,44 @@ class RegistrationService:
         # Nothing is created, so nothing is audited (audit-requirements.md, open point 1).
         compound = self._load(session, existing.registration_id)
         return self._accepted(analysis, Decision.DUPLICATE, compound, existing.form_id, reason)
+
+    @staticmethod
+    def _apply_override(
+        session: Session, result: RegistrationResult, override: OverrideRequest, actor: Principal, request_id: str
+    ) -> RegistrationResult:
+        """Acknowledge an admin override of a DUPLICATE: same record, echoed reason, one audit entry."""
+        assert result.registration_id and result.form_id
+        reason = (
+            f"{result.reason} Administrative override acknowledged: the duplicate decision stands and "
+            "no new record was created."
+        )
+        overridden = result.model_copy(update={"reason": reason, "override": override})
+        repo.add_audit(
+            session,
+            repo.AuditEntry(
+                actor=actor,
+                action=AUDIT_ACTION_OVERRIDE,
+                reason=override.reason,
+                request_id=request_id,
+                decision=Decision.DUPLICATE.value,
+                registration_id=result.registration_id,
+                form_id=result.form_id,
+                old_value={
+                    "decision": result.decision.value,
+                    "registration_id": result.registration_id,
+                    "form_id": result.form_id,
+                    "reason": result.reason,
+                },
+                new_value={
+                    "decision": overridden.decision.value,
+                    "registration_id": overridden.registration_id,
+                    "form_id": overridden.form_id,
+                    "reason": overridden.reason,
+                    "override": override.model_dump(mode="json"),
+                },
+            ),
+        )
+        return overridden
 
     # ----- helpers --------------------------------------------------------------------------
 

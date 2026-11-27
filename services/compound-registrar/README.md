@@ -94,6 +94,9 @@ Error cases to try (the demo needs one error and one forbidden role):
 | No or bad token | omit the header | 401 `UNAUTHORIZED` |
 | Malformed body | `{"smiles": ""}` | 422 `VALIDATION_ERROR` |
 | Invalid structure | register a pentavalent carbon, e.g. `C(C)(C)(C)(C)C` | 200, decision `REJECTED` with a reason |
+| Override by a non-admin | `{"smiles": "...", "override": {"reason": "..."}}` with a `CHEMIST` token | 403 `FORBIDDEN` |
+
+Admin override of a duplicate (`REGISTRAR_ADMIN` token): `{"smiles": "<an already registered structure>", "override": {"reason": "batch confirmed identical by QA"}}` returns `DUPLICATE` with the existing IDs and the `override` echoed, and writes an `OVERRIDE` audit entry. On a structure that is not a duplicate it returns 422 and stores nothing.
 
 ## Evaluate and benchmark
 
@@ -137,7 +140,7 @@ Tokens need `sub`, `role` and `exp` claims. A missing or invalid token gets 401.
 - A request with **no token and a body that is not valid JSON** gets 422, not 401. FastAPI parses JSON before running auth dependencies. All other cases follow 401 → 403 → 422.
 - `405 Method Not Allowed` uses error code `VALIDATION_ERROR`, because the contract has no dedicated code.
 - The mock chemistry engine only knows the structures in `contracts/fixtures/compound-registrar/`, and the mock similarity index compares SMILES text, not fingerprints.
-- **Administrative override is not built.** An admin sending `override` gets 422 "not available yet"; a non-admin gets 403. What an override should produce is an open decision for the team lead: parents and form identities are unique by design, so an override cannot create a second record for an identical structure. Options: record an audited acknowledgement on the existing record, or define a new decision in the contract (a schema version bump).
+- **Administrative override is an acknowledgement, not a forced registration.** Parents and form identities are unique by design (never two IDs for one molecule), so an override cannot create a second record for an identical structure. A `REGISTRAR_ADMIN` overriding a `DUPLICATE` gets the same IDs back with `override` echoed, and one `OVERRIDE` audit entry is written with the reason. An override on any other decision is refused with 422 and stores nothing. Pending confirmation by the team lead.
 - `form_id_namespace` is a placeholder until it is aligned with the namespace used for the contract fixtures.
 - The index is in memory and rebuilt from the database at startup; it is not shared between processes.
 - SQLite allows one writer at a time; fine for the sprint, not for production load.
@@ -145,4 +148,4 @@ Tokens need `sub`, `role` and `exp` claims. A missing or invalid token gets 401.
 
 ## What we would do with another week
 
-Build the override once its meaning is decided; add Alembic migrations; move to a shared database and a persistent fingerprint index; add rate limiting and token revocation; widen the radiometal rules beyond Lu and Ac; add an attempt log for DUPLICATE and REJECTED results.
+Add Alembic migrations; move to a shared database and a persistent fingerprint index; add rate limiting and token revocation; widen the radiometal rules beyond Lu and Ac; add an attempt log for DUPLICATE and REJECTED results.

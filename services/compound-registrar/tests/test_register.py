@@ -239,11 +239,75 @@ def test_override_by_non_admin_is_403_and_writes_nothing(app: FastAPI, client: T
     assert audit_rows(app) == []
 
 
-def test_override_by_admin_is_pending_decision(client: TestClient) -> None:
-    response = client.post(URL, json={"smiles": ACETATE, "override": {"reason": "approved"}}, headers=auth("REGISTRAR_ADMIN"))
+def override(client: TestClient, smiles: str, reason: str = "batch confirmed identical by QA"):
+    return client.post(URL, json={"smiles": smiles, "override": {"reason": reason}}, headers=auth("REGISTRAR_ADMIN"))
+
+
+def test_admin_override_of_duplicate_is_acknowledged_and_audited(
+    app: FastAPI, client: TestClient, assert_envelope, assert_matches_def
+) -> None:
+    first = register(client, ACETATE)["data"]
+    response = override(client, ACETATE_REDRAWN)
+
+    assert response.status_code == 200
+    body = response.json()
+    assert_envelope(body)
+    assert_matches_def(body["data"], "RegistrationResult")
+    data = body["data"]
+    # The duplicate decision stands: same IDs, nothing new created.
+    assert (data["decision"], data["registration_id"], data["form_id"]) == (
+        "DUPLICATE",
+        first["registration_id"],
+        first["form_id"],
+    )
+    assert data["override"] == {"reason": "batch confirmed identical by QA"}
+    assert "override acknowledged" in data["reason"]
+    assert data["compound"]["forms"] == first["compound"]["forms"]
+
+    rows = audit_rows(app)
+    assert [r.action for r in rows] == ["REGISTER", "OVERRIDE"]
+    entry = rows[-1]
+    assert (entry.actor_role, entry.decision, entry.reason) == ("REGISTRAR_ADMIN", "DUPLICATE", "batch confirmed identical by QA")
+    assert (entry.registration_id, entry.form_id) == (first["registration_id"], first["form_id"])
+    assert entry.request_id
+    assert entry.old_value["decision"] == "DUPLICATE" and "override" not in entry.old_value
+    assert entry.new_value["override"] == {"reason": "batch confirmed identical by QA"}
+
+
+@pytest.mark.parametrize(
+    ("setup", "smiles", "would_be"),
+    [
+        ([], ACETATE, "NEW_PARENT"),
+        ([ACETATE], TFA, "NEW_SALT_FORM"),
+        ([ACETATE], LU177_A, "NEW_LABELLED_FORM"),
+    ],
+    ids=["new-parent", "new-salt", "new-labelled"],
+)
+def test_override_on_non_duplicate_is_422_and_stores_nothing(
+    app: FastAPI, client: TestClient, setup: list[str], smiles: str, would_be: str
+) -> None:
+    for s in setup:
+        register(client, s)
+    before = len(audit_rows(app))
+
+    response = override(client, smiles)
 
     assert response.status_code == 422
-    assert "pending" in response.json()["error"]["message"]
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+    assert would_be in response.json()["error"]["message"]
+    assert len(audit_rows(app)) == before
+    # Rolled back: the structure is still unregistered, and no RZ number was used up.
+    nxt = register(client, smiles)["data"]
+    assert nxt["decision"] == would_be
+    if would_be == "NEW_PARENT":
+        assert nxt["registration_id"] == "RZ-000001"
+
+
+def test_override_on_invalid_structure_is_422(app: FastAPI, client: TestClient) -> None:
+    response = override(client, INVALID)
+    assert response.status_code == 422
+    assert "REJECTED" in response.json()["error"]["message"]
+    assert audit_rows(app) == []
 
 
 def test_override_without_reason_is_422(client: TestClient) -> None:

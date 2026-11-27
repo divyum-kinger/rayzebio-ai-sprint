@@ -54,7 +54,7 @@ Proposed:
 | # | Question | Proposed answer |
 |---|---|---|
 | 1 | Are `DUPLICATE` and `REJECTED` results audited? The brief says "every registration", and neither creates a record. | Not audited by this requirement. Revisit if the platform wants an attempt log. |
-| 2 | What does an admin override produce, and what are its old and new values? The brief does not define the override beyond "override a duplicate decision with a reason". | Needs a decision before the override is built (also an open point in `permission-matrix.md`). |
+| 2 | What does an admin override produce, and what are its old and new values? The brief does not define the override beyond "override a duplicate decision with a reason". | **Implemented as a proposal, pending lead confirmation:** an override of a `DUPLICATE` is an acknowledgement. Same IDs, no new record, action `OVERRIDE`; old value = the result without the override, new value = the acknowledged result with the override echoed, reason = the admin's reason. An override on any other decision returns 422 and writes nothing. |
 | 3 | Is a refused override (403) audited? | Not by this requirement. Security logging is separate. |
 | 4 | Which JWT claim identifies "who"? | To be agreed with the platform and the other teams. |
 | 5 | Is the audit store shared platform infrastructure or local to the service? | Local for the sprint (SQLite, as in the build plan). |
