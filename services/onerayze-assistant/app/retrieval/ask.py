@@ -3,10 +3,13 @@
 Example: ask_baseline("How many pairs of gloves for Grade B?", ["MANUFACTURING"])
 returns {"status": "ANSWERED", "answer": "Top matching sections: ...", "citations": [...], ...}.
 ask_final(...) returns the same shape, but the answer is written by the LLM (mode "LLM").
+ask(...) picks one of the two: the final one when an OpenRouter key is set.
 """
-from search.hybrid import BM25_WEIGHT, MIN_COSINE, hybrid_search
-from search.llm_answer import answer_with_llm, not_found_result
-from search.search import search
+import os
+
+from app.retrieval.hybrid import BM25_WEIGHT, MIN_COSINE, hybrid_search
+from app.retrieval.llm_answer import answer_with_llm, not_found_result
+from app.retrieval.retriever import search
 
 # How many top results the baseline answer cites. The evaluation's "supported citations"
 # metric also uses the top 3, so the two stay comparable.
@@ -47,3 +50,15 @@ def ask_final(question: str, roles: list[str], include_history: bool = False, ca
     citations = hybrid_search(question, roles, include_history,
                               bm25_weight=bm25_weight, min_cosine=min_cosine)
     return answer_with_llm(question, citations, call_llm)
+
+
+def ask(question: str, roles: list[str], include_history: bool = False) -> dict:
+    """The one function the /ask endpoint calls.
+
+    With an OpenRouter key set it uses the final system (hybrid search + LLM, mode "LLM").
+    Without a key it falls back to the BM25 baseline (mode "BASELINE"), so the service
+    still works and the non-LLM baseline the brief asks for stays available.
+    """
+    if os.environ.get("OPENROUTER_API_KEY", "") == "":
+        return ask_baseline(question, roles, include_history)
+    return ask_final(question, roles, include_history)

@@ -60,7 +60,16 @@ def make_chunk(meta: dict, number: str, title: str, body_lines: list[str]) -> di
 
 def load_file(path: Path) -> list[dict]:
     """Cut one corpus file into chunks."""
-    lines = path.read_text(encoding="utf-8").splitlines()
+    return chunk_document(path.read_text(encoding="utf-8"))
+
+
+def chunk_document(markdown_text: str) -> list[dict]:
+    """Cut one document's Markdown text into chunks, one per numbered section.
+
+    Separate from load_file() so the ingest endpoint can chunk a new document
+    that arrives in a request, not from a file on disk.
+    """
+    lines = markdown_text.splitlines()
     meta = read_front_matter(lines)
     chunks = []
     number = None

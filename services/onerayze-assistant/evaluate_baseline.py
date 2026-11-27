@@ -11,10 +11,10 @@ import sys
 import time
 from pathlib import Path
 
-# Make "import search" work no matter where this script is started from.
+# Make "import app.retrieval" work no matter where this script is started from.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from search.search import CHUNKS, NOT_FOUND_THRESHOLD, REPO_ROOT, allowed_classifications, search  # noqa: E402
+from app.retrieval.retriever import CHUNKS, NOT_FOUND_THRESHOLD, REPO_ROOT, allowed_classifications, search  # noqa: E402
 
 TESTSET_DIR = REPO_ROOT / "data" / "onerayze" / "testset"
 CORPUS_DIR = REPO_ROOT / "data" / "onerayze" / "corpus"

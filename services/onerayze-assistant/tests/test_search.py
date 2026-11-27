@@ -5,11 +5,11 @@ Run with: python3 -m pytest services/onerayze-assistant/tests
 import sys
 from pathlib import Path
 
-# Make "import search" work no matter where pytest is started from.
+# Make "import app.retrieval" work no matter where pytest is started from.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from search import search  # noqa: E402
-from search.search import CHUNKS  # noqa: E402
+from app.retrieval import search  # noqa: E402
+from app.retrieval.retriever import CHUNKS  # noqa: E402
 
 GOWNING_GLOVES = "How many pairs of gloves do I wear when gowning for Grade B?"
 

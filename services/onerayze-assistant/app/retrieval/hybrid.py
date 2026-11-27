@@ -4,9 +4,9 @@ Example: hybrid_search("How many glove pairs for Grade B?", ["MANUFACTURING"])
 returns up to 5 citations (dicts), best first. [] means "clearly unrelated, not found".
 Order of work: filter by role and status FIRST, skip sections 1-3, score, mix, cut off.
 """
-from search.bm25 import bm25_scores, tokenize
-from search.embeddings import cosine, embed, embed_cached
-from search.search import TOP_K, filter_chunks, indexed_text, make_citation, rank_by_score
+from app.retrieval.bm25 import bm25_scores, tokenize
+from app.retrieval.embeddings import cosine, embed, embed_cached
+from app.retrieval.retriever import TOP_K, filter_chunks, indexed_text, make_citation, rank_by_score
 
 # Sections whose top-level number is in this list are not searched in the final system.
 # Sections 1-3 are the generic "Purpose / Scope / Responsibilities" parts; they repeat the topic

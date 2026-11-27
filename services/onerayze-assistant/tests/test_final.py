@@ -8,16 +8,16 @@ import json
 import sys
 from pathlib import Path
 
-# Make "import search" work no matter where pytest is started from.
+# Make "import app.retrieval" work no matter where pytest is started from.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest  # noqa: E402
 
-from search.ask import ask_baseline  # noqa: E402
-from search.embeddings import cosine  # noqa: E402
-from search.hybrid import combine_scores, divide_by_max, drop_skipped_sections, top_level_section  # noqa: E402
-from search.llm_answer import answer_with_llm, build_prompt, not_found_result, parse_reply  # noqa: E402
-from search.search import CHUNKS, REPO_ROOT, make_citation  # noqa: E402
+from app.retrieval.ask import ask_baseline  # noqa: E402
+from app.retrieval.embeddings import cosine  # noqa: E402
+from app.retrieval.hybrid import combine_scores, divide_by_max, drop_skipped_sections, top_level_section  # noqa: E402
+from app.retrieval.llm_answer import answer_with_llm, build_prompt, not_found_result, parse_reply  # noqa: E402
+from app.retrieval.retriever import CHUNKS, REPO_ROOT, make_citation  # noqa: E402
 
 SCHEMA_PATH = REPO_ROOT / "contracts" / "onerayze.schema.json"
 
@@ -177,3 +177,30 @@ def test_ask_baseline_results_match_contract():
 def test_llm_answer_matches_contract():
     result = parse_reply("25 days [1]", two_citations())
     check_against_contract(result)
+
+
+# ---------- the public interface Abhinav's /ask and ingest call ----------
+
+def test_public_interface_imports():
+    from app.retrieval import ask, chunk_document, search  # noqa: F401
+
+
+def test_ask_without_key_uses_the_baseline(monkeypatch):
+    from app.retrieval import ask
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    result = ask("How many pairs of gloves do I wear when gowning for Grade B?", ["MANUFACTURING"])
+    assert result["mode"] == "BASELINE"
+    check_against_contract(result)
+
+
+def test_chunk_document_cuts_text_into_sections():
+    from app.retrieval import chunk_document
+    text = (REPO_ROOT / "data" / "onerayze" / "corpus" / "SOP-QA-002_v3.0.md").read_text(encoding="utf-8")
+    chunks = chunk_document(text)
+    sections = []
+    for chunk in chunks:
+        sections.append(chunk["section"])
+    assert "4.5" in sections
+    assert "6" not in sections  # Revision History is skipped
+    assert chunks[0]["doc_id"] == "SOP-QA-002"
+    assert chunks[0]["status"] == "DRAFT"

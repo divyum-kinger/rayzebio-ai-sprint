@@ -11,15 +11,15 @@ import sys
 import time
 from pathlib import Path
 
-# Make "import search" and "import evaluate_baseline" work from any start folder.
+# Make "import app.retrieval" and "import evaluate_baseline" work from any start folder.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import evaluate_baseline as base  # noqa: E402
-from search.ask import ask_baseline, ask_final  # noqa: E402
-from search.embeddings import MODEL_NAME  # noqa: E402
-from search.hybrid import FINAL_SKIPPED_SECTIONS, hybrid_search  # noqa: E402
-from search.llm_answer import call_openrouter  # noqa: E402
-from search.search import CHUNKS, REPO_ROOT, allowed_classifications, search  # noqa: E402
+from app.retrieval.ask import ask_baseline, ask_final  # noqa: E402
+from app.retrieval.embeddings import MODEL_NAME  # noqa: E402
+from app.retrieval.hybrid import FINAL_SKIPPED_SECTIONS, hybrid_search  # noqa: E402
+from app.retrieval.llm_answer import call_openrouter  # noqa: E402
+from app.retrieval.retriever import CHUNKS, REPO_ROOT, allowed_classifications, search  # noqa: E402
 
 REPORT_PATH = REPO_ROOT / "docs" / "onerayze" / "final-results.md"
 
@@ -422,7 +422,7 @@ def main() -> None:
     weight = choose_weight(rows)
     min_cosine = choose_min_cosine(rows, weight)
     print("\nChosen on dev: bm25_weight = %s, min_cosine = %s" % (weight, min_cosine))
-    print("Copy these into BM25_WEIGHT and MIN_COSINE in search/hybrid.py.\n")
+    print("Copy these into BM25_WEIGHT and MIN_COSINE in app/retrieval/hybrid.py.\n")
 
     model_id = check_environment()
 

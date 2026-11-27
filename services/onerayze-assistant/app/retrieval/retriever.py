@@ -6,12 +6,13 @@ Order of work: filter by role and status, then score with BM25, then apply the t
 """
 from pathlib import Path
 
-from search.bm25 import bm25_scores, tokenize
-from search.loader import load_chunks
+from app.retrieval.bm25 import bm25_scores, tokenize
+from app.retrieval.loader import load_chunks
 
-# Repo root is 3 folders above this file (search/ -> onerayze-assistant/ -> services/ -> root).
+# Repo root is 4 folders above this file
+# (retrieval/ -> app/ -> onerayze-assistant/ -> services/ -> root).
 # Using the file location means it works from any current directory.
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[4]
 CORPUS_DIR = REPO_ROOT / "data" / "onerayze" / "corpus"
 
 # Which classifications each role may read. Copied from docs/onerayze/permission-matrix.md.
