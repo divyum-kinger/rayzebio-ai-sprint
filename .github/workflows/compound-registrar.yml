@@ -1,0 +1,93 @@
+# Compound Registrar CI (Team A): tests on Python 3.11, then build and smoke-test the Docker image.
+# Runs on GitHub's Ubuntu runners, which have Docker, so no local Docker install is needed.
+name: compound-registrar
+
+on:
+  push:
+    branches: [main, "team-a/**"]
+    paths:
+      - "services/compound-registrar/**"
+      - "contracts/**"
+      - ".github/workflows/compound-registrar.yml"
+  pull_request:
+    paths:
+      - "services/compound-registrar/**"
+      - "contracts/**"
+      - ".github/workflows/compound-registrar.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/compound-registrar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: services/compound-registrar/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: tests
+    env:
+      BASE: http://127.0.0.1:8001/api/v1/ai/compound-registrar
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create a throwaway .env (CI only, never a real secret)
+        working-directory: services/compound-registrar
+        run: echo "REGISTRAR_JWT_SECRET=ci-only-$(openssl rand -hex 40)" > .env
+
+      - name: Build and start with the one-command compose file
+        working-directory: services/compound-registrar
+        run: docker compose up --build -d
+
+      - name: Wait for the health check
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "$BASE/health"; then echo; exit 0; fi
+            sleep 2
+          done
+          echo "service did not become healthy"; exit 1
+
+      - name: Smoke test auth and an endpoint inside the container
+        working-directory: services/compound-registrar
+        run: |
+          set -euo pipefail
+          CHEMIST=$(docker compose exec -T compound-registrar python -m scripts.make_dev_token --role CHEMIST)
+          VIEWER=$(docker compose exec -T compound-registrar python -m scripts.make_dev_token --role VIEWER)
+          SMILES=$(python3 -c "import json; print(json.load(open('../../contracts/fixtures/compound-registrar/05_register_rejected.response.json'))['data']['submitted_smiles'])")
+          BODY=$(python3 -c "import json,sys; print(json.dumps({'smiles': sys.argv[1]}))" "$SMILES")
+
+          code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+          test "$(code -X POST "$BASE/validate" -H 'Content-Type: application/json' -d "$BODY")" = 401
+          test "$(code -X POST "$BASE/register" -H "Authorization: Bearer $VIEWER" -H 'Content-Type: application/json' -d "$BODY")" = 403
+          curl -fsS -X POST "$BASE/register" -H "Authorization: Bearer $CHEMIST" -H 'Content-Type: application/json' \
+            -H 'X-Request-ID: ci-smoke-1' -d "$BODY" | tee /tmp/out.json
+          python3 - <<'EOF'
+          import json
+          body = json.load(open("/tmp/out.json"))
+          assert body["success"] is True, body
+          assert body["data"]["decision"] == "REJECTED", body
+          assert body["meta"]["request_id"] == "ci-smoke-1", body
+          print("\nsmoke test passed")
+          EOF
+
+      - name: Container logs
+        if: always()
+        working-directory: services/compound-registrar
+        run: docker compose logs --no-color | tail -50
+
+      - name: Stop
+        if: always()
+        working-directory: services/compound-registrar
+        run: docker compose down -v
