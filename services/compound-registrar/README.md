@@ -65,6 +65,48 @@ python -m scripts.make_dev_token --role CHEMIST     # or REGISTRAR_ADMIN, VIEWER
 
 In Swagger, click **Authorize** and paste the token. Do not include the word `Bearer`.
 
+## Example requests
+
+All paths are under `http://127.0.0.1:8000/api/v1/ai/compound-registrar` (port 8001 with Docker). Every response uses the shared envelope `{success, data, error, meta}`; send `X-Request-ID` to have it echoed in `meta.request_id` and in the logs. With the mock engine use a structure from `contracts/fixtures/compound-registrar/`; with the RDKit engine any SMILES works. In PowerShell, use `curl.exe` (plain `curl` is an alias for something else) and set the token first:
+
+```powershell
+$TOKEN = python -m scripts.make_dev_token --role CHEMIST
+$BASE = "http://127.0.0.1:8000/api/v1/ai/compound-registrar"
+$H = @("-H", "Authorization: Bearer $TOKEN", "-H", "Content-Type: application/json", "-H", "X-Request-ID: demo-1")
+```
+
+| Endpoint | Request |
+|---|---|
+| Health (no token) | `curl.exe $BASE/health` |
+| Validate (does not register) | `curl.exe -X POST $BASE/validate @H -d '{\"smiles\": \"CCO\"}'` |
+| Register | `curl.exe -X POST $BASE/register @H -d '{\"smiles\": \"CCO\"}'` |
+| Similarity search (top 10 by default) | `curl.exe -X POST $BASE/search/similarity @H -d '{\"smiles\": \"CCO\", \"top_k\": 5}'` |
+| Get one compound and its forms | `curl.exe $BASE/compounds/RZ-000001 @H` |
+| List compounds (paginated) | `curl.exe "$BASE/compounds?page=1&page_size=20&sort=registration_id&form_type=SALT" @H` |
+
+`/register` returns one of `NEW_PARENT`, `DUPLICATE`, `NEW_SALT_FORM`, `NEW_LABELLED_FORM` or `REJECTED` (HTTP 200 with a reason; no ID is issued for a rejection). Registering the same structure twice returns the same IDs.
+
+Error cases to try (the demo needs one error and one forbidden role):
+
+| Case | How | Result |
+|---|---|---|
+| Forbidden role | `/register` or `/validate` with a `VIEWER` token | 403 `FORBIDDEN` |
+| No or bad token | omit the header | 401 `UNAUTHORIZED` |
+| Malformed body | `{"smiles": ""}` | 422 `VALIDATION_ERROR` |
+| Invalid structure | register a pentavalent carbon, e.g. `C(C)(C)(C)(C)C` | 200, decision `REJECTED` with a reason |
+
+## Evaluate and benchmark
+
+```powershell
+# 400 labelled cases (JSONL, applied in order) against the configured engine; writes a markdown report
+python -m scripts.evaluate --cases data/compound-registrar/labelled.jsonl --registry data/compound-registrar/reference.smi --out docs/compound-registrar/evaluation-report.md
+
+# similarity latency over 10,000 entries (prints hardware, build time, p50, p95)
+python -m scripts.benchmark_similarity --entries 10000 --queries 200
+```
+
+The evaluation reports duplicate precision and recall, wrongly merged stereoisomers, invalid structures rejected with a reason, and same-submission-same-ID, against the brief's targets. See the docstrings for the input format.
+
 ## Test
 
 ```powershell
@@ -94,4 +136,13 @@ Tokens need `sub`, `role` and `exp` claims. A missing or invalid token gets 401.
 
 - A request with **no token and a body that is not valid JSON** gets 422, not 401. FastAPI parses JSON before running auth dependencies. All other cases follow 401 → 403 → 422.
 - `405 Method Not Allowed` uses error code `VALIDATION_ERROR`, because the contract has no dedicated code.
-- The mock chemistry engine only knows the structures in `contracts/fixtures/compound-registrar/`.
+- The mock chemistry engine only knows the structures in `contracts/fixtures/compound-registrar/`, and the mock similarity index compares SMILES text, not fingerprints.
+- **Administrative override is not built.** An admin sending `override` gets 422 "not available yet"; a non-admin gets 403. What an override should produce is an open decision for the team lead: parents and form identities are unique by design, so an override cannot create a second record for an identical structure. Options: record an audited acknowledgement on the existing record, or define a new decision in the contract (a schema version bump).
+- `form_id_namespace` is a placeholder until it is aligned with the namespace used for the contract fixtures.
+- The index is in memory and rebuilt from the database at startup; it is not shared between processes.
+- SQLite allows one writer at a time; fine for the sprint, not for production load.
+- Dependencies are pinned for Python 3.11; other Python versions are untested.
+
+## What we would do with another week
+
+Build the override once its meaning is decided; add Alembic migrations; move to a shared database and a persistent fingerprint index; add rate limiting and token revocation; widen the radiometal rules beyond Lu and Ac; add an attempt log for DUPLICATE and REJECTED results.
