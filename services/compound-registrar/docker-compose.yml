@@ -1,0 +1,23 @@
+# Run the Compound Registrar on its own with one command, from services/compound-registrar/:
+#
+#   docker compose up --build
+#
+# Needs services/compound-registrar/.env with REGISTRAR_JWT_SECRET (git-ignored; see README).
+# The shared repo-root docker-compose.yml (owned by Team B) should use the same
+# build settings; see "Running with the other services" in the README.
+
+services:
+  compound-registrar:
+    build:
+      context: ../..                                   # repository root
+      dockerfile: services/compound-registrar/Dockerfile
+    image: compound-registrar:0.1.0
+    env_file: .env                                     # REGISTRAR_JWT_SECRET
+    ports:
+      - "${REGISTRAR_HOST_PORT:-8001}:8000"            # host 8001 so it does not clash with a local uvicorn on 8000
+    volumes:
+      - registrar-data:/data                           # registry survives container restarts
+    restart: unless-stopped
+
+volumes:
+  registrar-data:

@@ -67,5 +67,5 @@ Proposed:
 | 1 | Does `CHEMIST` get read access to `GET /compounds` and `GET /compounds/{registration_id}`? | Yes |
 | 2 | Is `GET /health` open without a token? | Yes |
 | 3 | How is the administrative override requested? | An optional `override: {reason}` object on `POST /register` |
-| 4 | What does an override produce, and does it need its own audit action? | Not defined by the brief; needs a decision before the override is built |
+| 4 | What does an override produce, and does it need its own audit action? | **Implemented as a proposal, pending lead confirmation:** a `DUPLICATE` stands and is acknowledged (same IDs, `override` echoed) with its own `OVERRIDE` audit action; on any other decision the override is refused with 422 and nothing is stored. See `audit-requirements.md` open point 2. |
 | 5 | Are DUPLICATE and REJECTED results audited, or only accepted registrations? | Not defined by the brief; the brief says "every registration" and "every admin override" (see `audit-requirements.md`) |

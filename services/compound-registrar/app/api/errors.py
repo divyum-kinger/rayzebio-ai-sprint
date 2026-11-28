@@ -14,11 +14,14 @@ class ApiError(Exception):
     Example: raise ApiError(404, ErrorCode.NOT_FOUND, "Compound RZ-000999 not found.")
     """
 
-    def __init__(self, status_code: int, code: ErrorCode, message: str) -> None:
+    def __init__(
+        self, status_code: int, code: ErrorCode, message: str, headers: dict[str, str] | None = None
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.code = code
         self.message = message
+        self.headers = headers
 
 
 _STATUS_TO_CODE = {
@@ -42,7 +45,7 @@ def _describe_validation_errors(exc: RequestValidationError) -> str:
 
 
 async def _handle_api_error(request: Request, exc: ApiError) -> JSONResponse:
-    return error_response(request, exc.status_code, exc.code, exc.message)
+    return error_response(request, exc.status_code, exc.code, exc.message, headers=exc.headers)
 
 
 async def _handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:

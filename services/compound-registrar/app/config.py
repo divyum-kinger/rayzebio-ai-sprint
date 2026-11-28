@@ -1,24 +1,43 @@
-"""Service configuration, read from environment variables (prefix REGISTRAR_)."""
+"""Service configuration, read from environment variables (prefix REGISTRAR_) or a local .env file."""
 
 from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+from uuid import UUID
 
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="REGISTRAR_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="REGISTRAR_", env_file=".env", extra="ignore", populate_by_name=True
+    )
 
     service_name: str = "compound-registrar"
     service_version: str = "0.1.0"
-    # Version of the chemistry engine. "mock" until Ansh's RDKit engine is wired in,
-    # then it becomes e.g. "rdkit-2025.09.2" (matches the contract fixtures).
-    engine_version: str = "mock"
+    # Which chemistry engine to use. Only "mock" exists until Ansh's RDKit engine is added.
+    chemistry_engine: Literal["mock"] = "mock"
+    # Where the mock engine reads the contract fixtures; None = search above the code.
+    mock_fixtures_dir: Path | None = None
     log_level: str = "INFO"
 
-    @property
-    def model_version(self) -> str:
-        """Value for meta.model_version, e.g. compound-registrar-0.1.0+rdkit-2025.09.2."""
-        return f"{self.service_name}-{self.service_version}+{self.engine_version}"
+    # --- JWT ---------------------------------------------------------------------
+    # The dev secret comes from the platform's .env.example (brief). It is never
+    # hard-coded. Accepts REGISTRAR_JWT_SECRET, or JWT_SECRET in case the shared
+    # .env.example uses that name. SecretStr keeps it out of logs and error output.
+    jwt_secret: SecretStr | None = Field(
+        default=None, validation_alias=AliasChoices("REGISTRAR_JWT_SECRET", "JWT_SECRET")
+    )
+    jwt_algorithm: Literal["HS256", "HS384", "HS512"] = "HS256"  # assumption: confirm with platform
+    jwt_require_exp: bool = True  # tokens must expire; set false only if platform dev tokens have no exp
+    jwt_leeway_seconds: int = 10  # tolerance for small clock differences
+
+    # --- Persistence -----------------------------------------------------------------
+    database_url: str = "sqlite:///./registrar.db"
+    # UUIDv5 namespace for form IDs. PROPOSED value: must be replaced by the namespace
+    # used for the contract fixtures once Ansh confirms it, before any real data exists.
+    form_id_namespace: UUID = UUID("6f1c2a5e-8d3b-5f4a-9c7e-2b1d0a9e8f7c")
 
 
 @lru_cache
