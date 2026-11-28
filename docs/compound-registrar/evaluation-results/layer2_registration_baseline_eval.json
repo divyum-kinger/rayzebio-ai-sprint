@@ -1,0 +1,3300 @@
+{
+ "engine": "baseline-naive-canonical-smiles",
+ "split": "eval",
+ "cases_in_split": 309,
+ "seed_size": 207,
+ "free": {
+  "metrics": {
+   "cases": 309,
+   "accuracy": 0.656957928802589,
+   "duplicate_tp": 81,
+   "duplicate_fp": 0,
+   "duplicate_fn": 3,
+   "duplicate_precision": 1.0,
+   "duplicate_recall": 0.9642857142857143,
+   "stereo_cases": 40,
+   "stereo_wrongly_merged": 0,
+   "invalid_cases": 27,
+   "invalid_rejected_with_reason": 18,
+   "idempotency_checked": 291,
+   "idempotency_failures": 0
+  },
+  "duplicate_precision_ci": [
+   0.954720325877871,
+   0.9999999999999999
+  ],
+  "duplicate_recall_ci": [
+   0.900181415678933,
+   0.9877805522269338
+  ],
+  "by_group": {
+   "duplicate": {
+    "cases": 56,
+    "correct": 55
+   },
+   "invalid": {
+    "cases": 27,
+    "correct": 18
+   },
+   "isotope": {
+    "cases": 20,
+    "correct": 0
+   },
+   "labelled": {
+    "cases": 22,
+    "correct": 0
+   },
+   "labelled-duplicate": {
+    "cases": 9,
+    "correct": 7
+   },
+   "near-miss": {
+    "cases": 45,
+    "correct": 45
+   },
+   "new": {
+    "cases": 19,
+    "correct": 19
+   },
+   "salt": {
+    "cases": 52,
+    "correct": 0
+   },
+   "salt-duplicate": {
+    "cases": 19,
+    "correct": 19
+   },
+   "stereo": {
+    "cases": 40,
+    "correct": 40
+   }
+  },
+  "duplicates_predicted_by_expected_group": {},
+  "stereo_wrongly_merged_by_kind": {
+   "E/Z": {
+    "cases": 4,
+    "wrongly_merged": 0
+   },
+   "R/S": {
+    "cases": 36,
+    "wrongly_merged": 0
+   }
+  },
+  "confusion": {
+   "NEW_LABELLED_FORM -> NEW_PARENT": 42,
+   "NEW_SALT_FORM -> NEW_PARENT": 52,
+   "REJECTED -> NEW_PARENT": 9,
+   "DUPLICATE -> NEW_PARENT": 3
+  },
+  "failures": [
+   {
+    "id": "c010",
+    "group": "isotope",
+    "smiles": "[2H]c1cccc2c(O)c(C(CC(C)=O)c3ccccc3)c(=O)oc12",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000215.",
+    "engine_check": {
+     "parent": "parent [2H]c1cccc2c(O)c(C(CC(C)=O)c3ccccc3)c(=O)oc12 != oracle parent CC(=O)CC(c1ccccc1)c1c(O)c2ccccc2oc1=O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c015",
+    "group": "salt",
+    "smiles": "Cl.c1(/C(=C(\\c2ccc(cc2)OCCN(C)C)c2ccccc2)CC)ccccc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000220.",
+    "engine_check": {
+     "parent": "parent CC/C(=C(\\c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1.Cl != oracle parent CC/C(=C(\\c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c018",
+    "group": "invalid",
+    "smiles": "C1COCCOCCN(CCOCCOCCN1CC2=NC(=CC=C2)C(=O)O)CC3=NC(=CC=C3)C(=O)O.CCO",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000223.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c019",
+    "group": "salt",
+    "smiles": "OC(=O)CC(c1ccc(Cl)cc1)CN.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000224.",
+    "engine_check": {
+     "parent": "parent Cl.NCC(CC(=O)O)c1ccc(Cl)cc1 != oracle parent NCC(CC(=O)O)c1ccc(Cl)cc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c022",
+    "group": "isotope",
+    "smiles": "CN(C)[13CH2]CC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000033, RZ-000034, so it is registered as a new parent flagged as a stereo relative of RZ-000033, RZ-000034.",
+    "engine_check": {
+     "parent": "parent CN(C)[13CH2]CC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21 != oracle parent CN(C)CCC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c023",
+    "group": "invalid",
+    "smiles": "CNCCC(C1=CC=CC=C1)OC2=CC=C(C=C2)C(F)(F)F.CCO",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000227.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c025",
+    "group": "salt",
+    "smiles": "OC([C@H](CCC(=O)O)NC(=O)N[C@H](C(=O)[O-])CCCCNC(c1ccc(nc1)F)=O)=O.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000228.",
+    "engine_check": {
+     "parent": "parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)[O-])C(=O)O.[Na+] != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c027",
+    "group": "labelled",
+    "smiles": "c1(C[C@H](C(=O)N[C@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@H](NC(N[C@H](C(=O)O)CCC(=O)O)=O)C(=O)O)C(=O)O)NC([C@H](NC(=O)CC[C@@H](N2CCN(CCN(CC([O-])=O)CCN(CC2)CC(=O)[O-])CC(=O)[O-])C(=O)O)Cc2cc(I)c(O)cc2)=O)ccccc1.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000229.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O)N[C@H](C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c034",
+    "group": "invalid",
+    "smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=CC5=CC=CC=C54)NC(=O)[C@@H](CC6=CC=CC=C6)NC(=O)CN7CCN(CCN(CCN(CC7)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@H](CO)[C@@H](C)O)O.OS(=O)(=O)C",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000234.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c036",
+    "group": "salt",
+    "smiles": "OC=O.c1c(O)c(ccc1[C@H](CN)O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000235.",
+    "engine_check": {
+     "parent": "parent NC[C@H](O)c1ccc(O)c(O)c1.O=CO != oracle parent NC[C@H](O)c1ccc(O)c(O)c1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c038",
+    "group": "salt",
+    "smiles": "O=C(c1sc(Nc2nc(C)nc(N3CCN(CCO)CC3)c2)nc1)Nc1c(cccc1C)Cl.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000236.",
+    "engine_check": {
+     "parent": "parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1.Cl != oracle parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c040",
+    "group": "salt",
+    "smiles": "CC(C)([Si](F)(C(C)(C)C)c1ccc(cc1)C(NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N1CCN(CCN(CC(=O)O)CCN(CC(O)=O)CC1)CC(=O)O)C(=O)N[C@@H](C(=O)O)CCCCNC(CCC(=O)NCCC[C@H](C(O)=O)NC(CC[C@H](NC(N[C@H](C(=O)O)CCC(=O)O)=O)C(O)=O)=O)=O)=O)C.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000238.",
+    "engine_check": {
+     "parent": "parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(= != oracle parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c041",
+    "group": "salt",
+    "smiles": "Cl.O=C([C@@H]1CCCN1C([C@H](CCCCN)N[C@@H](CCc1ccccc1)C(=O)O)=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000239.",
+    "engine_check": {
+     "parent": "parent Cl.NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O != oracle parent NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c042",
+    "group": "labelled",
+    "smiles": "O=C(N1CCN(CCCN(C)c2ccc3nccc(c3c2)C(=O)NCC(N2[C@@H](CC(C2)(F)F)C#N)=O)CC1)CN1CCN(CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC1)CC([O-])=O.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000240.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c043",
+    "group": "salt",
+    "smiles": "c1(NC=O)cc(ccc1O)C(CNC(Cc1ccc(cc1)OC)C)O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000241.",
+    "engine_check": {
+     "parent": "parent COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1.Cl != oracle parent COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c047",
+    "group": "labelled",
+    "smiles": "n1ccc(C(=O)NCC(=O)N2[C@@H](CC(Cl)(C2)F)C#N)c2c1ccc(OCCCN1CCN(CC1)C(=O)CN1CCN(CC([O-])=O)CCN(CC(=O)[O-])CCN(CC1)CC(=O)[O-])c2.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000244.",
+    "engine_check": {
+     "parent": "parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CC != oracle parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(C",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c048",
+    "group": "salt",
+    "smiles": "C([C@H](N[C@@H](C)C(=O)N1[C@H]2CCC[C@H]2C[C@H]1C(O)=O)C(OCC)=O)Cc1ccccc1.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000245.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H] != oracle parent CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c057",
+    "group": "labelled",
+    "smiles": "C1N(CCN([C@H](CCC(N[C@H](Cc2cc(c(cc2)O)I)C(N[C@@H](C(=O)N[C@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@H](NC(=O)N[C@@H](CCC(O)=O)C(O)=O)C(O)=O)C(O)=O)Cc2ccccc2)=O)=O)C(=O)O)CCN(CCN(CC([O-])=O)C1)CC([O-])=O)CC(=O)[O-].[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000250.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O)N[C@H](C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c060",
+    "group": "salt",
+    "smiles": "c1ccc(Cl)c(c1C)NC(=O)c1cnc(Nc2cc(N3CCN(CC3)CCO)nc(C)n2)s1.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000253.",
+    "engine_check": {
+     "parent": "parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1.O=C(O)C(F)(F)F != oracle parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c063",
+    "group": "salt",
+    "smiles": "c1ccc(C2(N(C)C)CCCCC2=O)c(c1)Cl.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000256.",
+    "engine_check": {
+     "parent": "parent CN(C)C1(c2ccccc2Cl)CCCCC1=O.O=CO != oracle parent CN(C)C1(c2ccccc2Cl)CCCCC1=O",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c066",
+    "group": "salt",
+    "smiles": "C(COc1c(OC)cc2ncnc(c2c1)Nc1cc(Cl)c(cc1)F)CN1CCOCC1.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000259.",
+    "engine_check": {
+     "parent": "parent COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1.O=CO != oracle parent COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c070",
+    "group": "labelled",
+    "smiles": "c1c2c(c[nH]c2ccc1)C[C@@H]1C(N[C@@H](CCCCN)C(N[C@@H]([C@H](O)C)C(N[C@@H](CSSC[C@@H](C(N[C@H](C(N1)=O)Cc1ccc(cc1)O)=O)NC(=O)[C@H](NC(=O)CN1CCN(CCN(CCN(CC1)CC([O-])=O)CC(=O)[O-])CC(=O)[O-])Cc1ccccc1)C(=O)N[C@@H]([C@H](O)C)C(=O)O)=O)=O)=O.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000261.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O != oracle parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c071",
+    "group": "labelled",
+    "smiles": "c1cccc2c(c[nH]c21)C[C@@H]1C(=O)N[C@@H](CCCCN)C(N[C@@H]([C@@H](C)O)C(=O)N[C@@H](CSSC[C@H](C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N1)NC([C@H](NC(CN1CCN(CCN(CC([O-])=O)CCN(CC([O-])=O)CC1)CC([O-])=O)=O)Cc1ccccc1)=O)C(N[C@H](CO)[C@H](O)C)=O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000262.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c073",
+    "group": "isotope",
+    "smiles": "N#CC[C@@H](C1CCCC1)[15n]1cc(-c2ncnc3[nH]ccc23)cn1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000126, RZ-000246, so it is registered as a new parent flagged as a stereo relative of RZ-000126, RZ-000246.",
+    "engine_check": {
+     "parent": "parent N#CC[C@@H](C1CCCC1)[15n]1cc(-c2ncnc3[nH]ccc23)cn1 != oracle parent N#CC[C@@H](C1CCCC1)n1cc(-c2ncnc3[nH]ccc23)cn1",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c085",
+    "group": "salt",
+    "smiles": "Cl.CN([C@H]1C[C@H](O[C@@H](O[C@@H]2[C@H]([C@@H]([C@H](C(=O)O[C@H](CC)[C@@]([C@@H]([C@@H](C)C(=O)[C@@H](C[C@]2(OC)C)C)O)(C)O)C)O[C@H]2C[C@](OC)(C)[C@H]([C@@H](O2)C)O)C)[C@@H]1O)C)C",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000272.",
+    "engine_check": {
+     "parent": "parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@ != oracle parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c086",
+    "group": "labelled",
+    "smiles": "C1CN(CCN(CCN(CCN1CC([O-])=O)CC([O-])=O)CC(=O)NCC1CCC(C(=O)N[C@H](Cc2cc3ccccc3cc2)C(NCCCC[C@H](NC(N[C@@H](CCC(=O)O)C(O)=O)=O)C(O)=O)=O)CC1)CC(=O)[O-].[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000273.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)NCC2CCC(C(=O)N[C@H](Cc3ccc4ccccc4c3)C(=O)NC != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c089",
+    "group": "salt",
+    "smiles": "C(C(CP(O)(=O)O)C(=O)O)CC([O-])=O.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000275.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CCC(CP(=O)(O)O)C(=O)O.[Na+] != oracle parent O=C(O)CCC(CP(=O)(O)O)C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c095",
+    "group": "salt",
+    "smiles": "[C@H](CNC)(c1cc(O)c(O)cc1)O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000278.",
+    "engine_check": {
+     "parent": "parent CNC[C@H](O)c1ccc(O)c(O)c1.Cl != oracle parent CNC[C@H](O)c1ccc(O)c(O)c1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c099",
+    "group": "salt",
+    "smiles": "[Na+].C(CCCC)(=O)N([C@H](C(=O)[O-])C(C)C)Cc1ccc(cc1)-c1ccccc1-c1nn[nH]n1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000281.",
+    "engine_check": {
+     "parent": "parent CCCCC(=O)N(Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1)[C@H](C(=O)[O-])C(C)C.[Na+] != oracle parent CCCCC(=O)N(Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1)[C@H](C(=O)O)C(C)C",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c116",
+    "group": "labelled",
+    "smiles": "O[C@H](C)[C@@H](C(=O)O)NC([C@H]1NC([C@@H](NC([C@@H](NC(=O)[C@@H](Cc2c3ccccc3[nH]c2)NC(=O)[C@@H](NC(=O)[C@H](CSSC1)NC(=O)[C@H](NC(CN1CCN(CCN(CC([O-])=O)CCN(CC1)CC(=O)[O-])CC(=O)[O-])=O)Cc1ccccc1)Cc1ccc(O)cc1)CCCCN)=O)[C@@H](C)O)=O)=O.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000261, so it is registered as a new parent flagged as a stereo relative of RZ-000261.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O != oracle parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c118",
+    "group": "salt",
+    "smiles": "N(C(=O)N[C@H](C(O)=O)CCCCNC(=O)c1ccc(F)nc1)[C@@H](C(=O)O)CCC([O-])=O.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000291.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CC[C@@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O.[Na+] != oracle parent O=C(O)CC[C@@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c127",
+    "group": "salt",
+    "smiles": "[C@H]1(C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H]([C@@H](C)O)CO)CSSC[C@@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CCN(CCN(CC2)CC(=O)O)CC(O)=O)CC(=O)O)C(N[C@H](C(N1)=O)Cc1ccc(O)cc1)=O)[C@H](O)C)CCCCN)Cc1c[nH]c2ccccc21.OC=O.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000297.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c130",
+    "group": "salt",
+    "smiles": "C(\\CN(Cc1c2c(ccc1)cccc2)C)=C\\C#CC(C)(C)C.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000298.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CN(C/C=C\\C#CC(C)(C)C)Cc1cccc2ccccc12 != oracle parent CN(C/C=C\\C#CC(C)(C)C)Cc1cccc2ccccc12",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c136",
+    "group": "labelled",
+    "smiles": "c1c2c(ccc1OCCCN1CCN(C(CN3CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC3)=O)CC1)nccc2C(=O)NCC(=O)N1CC(F)(C[C@@H]1C#N)F.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000302.",
+    "engine_check": {
+     "parent": "parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CCN( != oracle parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(CC(",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c137",
+    "group": "isotope",
+    "smiles": "C[15NH]CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000035, so it is registered as a new parent flagged as a stereo relative of RZ-000035.",
+    "engine_check": {
+     "parent": "parent C[15NH]CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1 != oracle parent CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c141",
+    "group": "isotope",
+    "smiles": "CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#[15N])c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000135, so it is registered as a new parent flagged as a stereo relative of RZ-000135.",
+    "engine_check": {
+     "parent": "parent CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#[15N])c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F != oracle parent CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#N)c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c145",
+    "group": "labelled-duplicate",
+    "smiles": "C1CN(CCN([C@@H](C(=O)[O-])CCC(N[C@H](Cc2ccc(c(c2)I)O)C(=O)N[C@H](Cc2ccccc2)C(=O)N[C@H](CCCCNC(=O)CCCCCCC(NCCCC[C@@H](C(=O)[O-])NC(N[C@@H](CCC(=O)O)C(=O)O)=O)=O)C(=O)O)=O)CCN(CCN1CC(O)=O)CC(O)=O)CC([O-])=O.[Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000307.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c149",
+    "group": "labelled",
+    "smiles": "N(C(N[C@H](C(O)=O)CCC(N[C@H](CCCNC(=O)CCC(NCCCC[C@@H](NC([C@@H](CNC(=O)c1ccc(cc1)[Si](F)(C(C)(C)C)C(C)(C)C)NC(CC[C@H](N1CCN(CCN(CCN(CC1)CC([O-])=O)CC([O-])=O)CC(=O)[O-])C(O)=O)=O)=O)C(=O)O)=O)C(=O)O)=O)=O)[C@H](C(O)=O)CCC(O)=O.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000309.",
+    "engine_check": {
+     "parent": "parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)[O-])CCN(C != oracle parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c150",
+    "group": "salt",
+    "smiles": "c12CN(CCc1scc2)[C@H](C(=O)OC)c1c(cccc1)Cl.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000310.",
+    "engine_check": {
+     "parent": "parent COC(=O)[C@H](c1ccccc1Cl)N1CCc2sccc2C1.O=CO != oracle parent COC(=O)[C@H](c1ccccc1Cl)N1CCc2sccc2C1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c153",
+    "group": "isotope",
+    "smiles": "[2H]c1nc(Nc2ccc(N3CCNCC3)cn2)nc2c1c(C)c(C(C)=O)c(=O)n2C1CCCC1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000312.",
+    "engine_check": {
+     "parent": "parent [2H]c1nc(Nc2ccc(N3CCNCC3)cn2)nc2c1c(C)c(C(C)=O)c(=O)n2C1CCCC1 != oracle parent CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCNCC4)cn3)nc2n(C2CCCC2)c1=O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c155",
+    "group": "salt",
+    "smiles": "OC(=O)C(F)(F)F.c1(c(OC)cc(c(NC(C=C)=O)c1)N(CCN(C)C)C)Nc1nc(-c2c3c(cccc3)n(c2)C)ccn1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000313.",
+    "engine_check": {
+     "parent": "parent C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C.O=C(O)C(F)(F)F != oracle parent C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c156",
+    "group": "isotope",
+    "smiles": "[2H]C(Cc1ccccc1C(C)(C)O)[C@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000314.",
+    "engine_check": {
+     "parent": "parent [2H]C(Cc1ccccc1C(C)(C)O)[C@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1 != oracle parent CC(C)(O)c1ccccc1CC[C@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c161",
+    "group": "salt",
+    "smiles": "C1[C@H]2N(CC[C@@]34[C@]2(CCC(=O)[C@@H]3Oc2c(ccc1c24)O)O)CC=C.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000319.",
+    "engine_check": {
+     "parent": "parent C=CCN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)CC[C@@]3(O)[C@H]1C5.O=CO != oracle parent C=CCN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)CC[C@@]3(O)[C@H]1C5",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c169",
+    "group": "labelled-duplicate",
+    "smiles": "c1cccc(c1)C[C@@H](NC(=O)[C@@H](Cc1ccc(O)c(c1)I)NC(CC[C@H](C(=O)[O-])N1CCN(CCN(CC(=O)O)CCN(CC(=O)O)CC1)CC(O)=O)=O)C(N[C@H](CCCCNC(=O)CCCCCCC(NCCCC[C@H](NC(N[C@H](C(=O)O)CCC(=O)[O-])=O)C(O)=O)=O)C([O-])=O)=O.[Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000324.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1 != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c172",
+    "group": "salt",
+    "smiles": "C(N1CCN(CCN(CC1)CC(O)=O)CC(=O)O)C(O)=O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000326.",
+    "engine_check": {
+     "parent": "parent Cl.O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CC1 != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c173",
+    "group": "salt",
+    "smiles": "OC=O.C1(=O)CC[C@@]2([C@@]34c5c(c(ccc5C[C@H]2N(CC2CC2)CC4)O)O[C@@H]13)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000327.",
+    "engine_check": {
+     "parent": "parent O=C1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5.O=CO != oracle parent O=C1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c186",
+    "group": "isotope",
+    "smiles": "Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)[15N]2CCn3c(nnc3C(F)(F)F)C2)c1F",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000318, so it is registered as a new parent flagged as a stereo relative of RZ-000318.",
+    "engine_check": {
+     "parent": "parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)[15N]2CCn3c(nnc3C(F)(F)F)C2)c1F != oracle parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)N2CCn3c(nnc3C(F)(F)F)C2)c1F",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c192",
+    "group": "salt",
+    "smiles": "OC=O.OC=O.[C@@H](NC(N[C@H](C(=O)O)CCCCNC([C@H](Cc1cc2ccccc2cc1)NC(=O)C1CCC(CNC(CN2CCN(CCN(CCN(CC(=O)O)CC2)CC(=O)O)CC(=O)O)=O)CC1)=O)=O)(C(=O)O)CCC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000334.",
+    "engine_check": {
+     "parent": "parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)C",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c194",
+    "group": "isotope",
+    "smiles": "CCOC(=O)[15N]1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000167, so it is registered as a new parent flagged as a stereo relative of RZ-000167.",
+    "engine_check": {
+     "parent": "parent CCOC(=O)[15N]1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1 != oracle parent CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c195",
+    "group": "salt",
+    "smiles": "Cl.C1[C@H]2N(C)CC[C@]34[C@@]2(O)CCC([C@@H]4Oc2c3c1ccc2OC)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000336.",
+    "engine_check": {
+     "parent": "parent COc1ccc2c3c1O[C@H]1C(=O)CC[C@@]4(O)[C@@H](C2)N(C)CC[C@]314.Cl != oracle parent COc1ccc2c3c1O[C@H]1C(=O)CC[C@@]4(O)[C@@H](C2)N(C)CC[C@]314",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c196",
+    "group": "labelled",
+    "smiles": "C(NC(CCCCCCC(=O)NCCCC[C@@H](C(O)=O)NC(=O)N[C@H](C(O)=O)CCC(=O)O)=O)CCC[C@H](C(=O)O)NC(=O)[C@H](NC([C@H](NC(=O)CC[C@H](C(=O)O)N1CCN(CC([O-])=O)CCN(CCN(CC1)CC([O-])=O)CC([O-])=O)Cc1cc(I)c(OC)cc1)=O)Cc1ccccc1.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000337.",
+    "engine_check": {
+     "parent": "parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[ != oracle parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c199",
+    "group": "isotope",
+    "smiles": "N[C@@H](CC(=O)[15N]1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000084, so it is registered as a new parent flagged as a stereo relative of RZ-000084.",
+    "engine_check": {
+     "parent": "parent N[C@@H](CC(=O)[15N]1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F != oracle parent N[C@@H](CC(=O)N1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c202",
+    "group": "salt",
+    "smiles": "[C@H]1(NC)CC[C@@H](c2ccc(Cl)c(Cl)c2)c2c1cccc2.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000341.",
+    "engine_check": {
+     "parent": "parent CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21.O=CO != oracle parent CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c204",
+    "group": "salt",
+    "smiles": "[Na+].c1ccccc1-c1c(C(Nc2ccccc2)=O)c(n(CC[C@@H](O)C[C@H](CC([O-])=O)O)c1-c1ccc(cc1)F)C(C)C",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000343.",
+    "engine_check": {
+     "parent": "parent CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O) != oracle parent CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c205",
+    "group": "salt",
+    "smiles": "Cl.c1(C)cccc(C)c1NC(=O)CN(CC)CC",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000344.",
+    "engine_check": {
+     "parent": "parent CCN(CC)CC(=O)Nc1c(C)cccc1C.Cl != oracle parent CCN(CC)CC(=O)Nc1c(C)cccc1C",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c206",
+    "group": "salt",
+    "smiles": "O1COc2c1cc(OC[C@@H]1CNCC[C@H]1c1ccc(cc1)F)cc2.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000345.",
+    "engine_check": {
+     "parent": "parent Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1.O=CO != oracle parent Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c212",
+    "group": "labelled",
+    "smiles": "C(N1CCN(CCN(CCN(CC(=O)[O-])CC1)CC(=O)[O-])CC([O-])=O)C(O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000349.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)O)CCN(CC(=O)[O-])CC1.[225Ac+3] != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c214",
+    "group": "isotope",
+    "smiles": "CN[C@H](CC(C)C)C(=O)N[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@H]2C(=O)N[C@H]3C(=O)N[C@H](C(=O)N[C@H](C(=O)O)c4cc(O)cc(O)c4-c4cc3ccc4O)[C@H](O)c3ccc([13c](Cl)c3)Oc3cc2cc(c3O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O[C@H]2C[C@](C)(N)[C@H](O)[C@H](C)O2)Oc2ccc(cc2Cl)[C@H]1O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000113, so it is registered as a new parent flagged as a stereo relative of RZ-000113.",
+    "engine_check": {
+     "parent": "parent CN[C@H](CC(C)C)C(=O)N[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@H]2C(=O)N[C@H]3C(=O)N[C != oracle parent CN[C@H](CC(C)C)C(=O)N[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@H]2C(=O)N[C@H]3C(=O)N[C",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c216",
+    "group": "labelled",
+    "smiles": "C(CN1CCN(CC(=O)[O-])CCN(CC(N[C@@H](C(=O)N[C@@H]2CSSC[C@@H](C(=O)N[C@H](CO)[C@@H](C)O)NC(=O)[C@@H](NC(=O)[C@@H](NC(=O)[C@H](NC(=O)[C@@H](NC2=O)Cc2ccc(cc2)O)Cc2c[nH]c3c2cccc3)CCCCN)[C@H](O)C)Cc2ccccc2)=O)CCN(CC(=O)[O-])CC1)([O-])=O.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000260, RZ-000286, so it is registered as a new parent flagged as a stereo relative of RZ-000260, RZ-000286.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c217",
+    "group": "salt",
+    "smiles": "CC(=O)O.N1(CCc2ccccc2)CCC(CC1)N(C(CC)=O)c1ccccc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000352.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1 != oracle parent CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c218",
+    "group": "labelled",
+    "smiles": "O=C([O-])CN1CCN(CC(=O)[O-])CCN(CCN(CC(=O)N[C@H](Cc2ccccc2)C(N[C@H]2CSSC[C@@H](C(=O)N[C@@H]([C@H](O)C)CO)NC([C@@H](NC(=O)[C@H](CCCCN)NC([C@H](NC(=O)[C@H](Cc3ccc(O)cc3C)NC2=O)Cc2c[nH]c3c2cccc3)=O)[C@@H](C)O)=O)=O)CC1)CC(=O)[O-].[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000353.",
+    "engine_check": {
+     "parent": "parent Cc1cc(O)ccc1C[C@@H]1NC(=O)[C@@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-]) != oracle parent Cc1cc(O)ccc1C[C@@H]1NC(=O)[C@@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)O)CCN",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c219",
+    "group": "salt",
+    "smiles": "c1cccc(C([O-])=O)c1OC(=O)C.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000354.",
+    "engine_check": {
+     "parent": "parent CC(=O)Oc1ccccc1C(=O)[O-].[Na+] != oracle parent CC(=O)Oc1ccccc1C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c224",
+    "group": "isotope",
+    "smiles": "C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[13C@H](Cc2ccc(NC(=O)[C@@H]3CC(=O)NC(=O)N3)cc2)NC(=O)[C@H](NC(=O)[C@H](Cc2ccc(Cl)cc2)NC(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CSSC[C@@H](C(=O)N[C@H](Cc2ccc(O)cc2)C(N)=O)NC1=O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000009, so it is registered as a new parent flagged as a stereo relative of RZ-000009.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[13C@H] != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[C@H](C",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c225",
+    "group": "isotope",
+    "smiles": "[2H]C(COc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC)OC",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000360.",
+    "engine_check": {
+     "parent": "parent [2H]C(COc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC)OC != oracle parent C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c226",
+    "group": "salt",
+    "smiles": "CC(=O)O.C(N1CCN(CCN(CC(NCc2ccc(cc2)C(NCCC[C@H]2N(C)C(=O)[C@@H](Cc3ccc(cc3)O)NC(CNC(=O)[C@@H](NC([C@@H](NC2=O)CCCN=C(N)N)=O)Cc2cc3c(cc2)cccc3)=O)=O)=O)CCN(CC(O)=O)CC1)CC(O)=O)C(O)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000361.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CN1C(=O)[C@@H](Cc2ccc(O)cc2)NC(=O)CNC(=O)[C@H](Cc2ccc3ccccc3c2)NC(=O)[C@ != oracle parent CN1C(=O)[C@@H](Cc2ccc(O)cc2)NC(=O)CNC(=O)[C@H](Cc2ccc3ccccc3c2)NC(=O)[C@H](CCCN=",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c229",
+    "group": "isotope",
+    "smiles": "[2H]c1ccc(C)c(NC(=O)[C@@H]2CCCCN2CCC)c1C",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000363.",
+    "engine_check": {
+     "parent": "parent [2H]c1ccc(C)c(NC(=O)[C@@H]2CCCCN2CCC)c1C != oracle parent CCCN1CCCC[C@H]1C(=O)Nc1c(C)cccc1C",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c236",
+    "group": "invalid",
+    "smiles": "CC1=C(N2[C@@H]([C@@H](C2=O)NC(=O)[C@@H](C3=CC=CC=C3)N)SC1)C(=O)O.[In+3]",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000367.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNSUPPORTED_METAL) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c244",
+    "group": "salt",
+    "smiles": "[C@H](N)(C(N[C@H]1CSSC[C@@H](C(=O)N[C@@H]([C@H](O)C)C(N)=O)NC([C@@H](NC(=O)[C@@H](NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC([C@@H](NC1=O)Cc1ccc(cc1)O)=O)CCCCN)C(C)C)=O)=O)Cc1ccc2ccccc2c1.OC=O.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000371.",
+    "engine_check": {
+     "parent": "parent CC(C)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc2ccc( != oracle parent CC(C)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc2ccc(",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c249",
+    "group": "salt",
+    "smiles": "O1c2c(cc(cc2)OC[C@@H]2CNCC[C@H]2c2ccc(cc2)F)OC1.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000374.",
+    "engine_check": {
+     "parent": "parent Cl.Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1 != oracle parent Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c253",
+    "group": "salt",
+    "smiles": "OC(=O)C(F)(F)F.C1CN(c2c(F)cc3c(c2)n(C2CC2)cc(C(O)=O)c3=O)CCN1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000376.",
+    "engine_check": {
+     "parent": "parent O=C(O)C(F)(F)F.O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O != oracle parent O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c254",
+    "group": "labelled",
+    "smiles": "O=C(O)CC[C@@H](C(=O)O)NC(N[C@H](C(O)=O)CCC(=O)N[C@H](CCCNC(=O)CCC(=O)NCCCC[C@H](C(O)=O)NC(=O)[C@H](NC(CC[C@@H](C(O)=O)N1CCN(CCN(CCN(CC1)CC([O-])=O)CC([O-])=O)CC(=O)[O-])=O)CNC(c1ccc(cc1)[Si](C(C)(C)C)(F)C(C)(C)C)=O)C(O)=O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000377.",
+    "engine_check": {
+     "parent": "parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)[O-])CCN(C != oracle parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c255",
+    "group": "labelled",
+    "smiles": "C([O-])(CN1CCN(CCN(CC([O-])=O)CCN(CC(=O)[O-])CC1)CC(N1CCN(CCCOc2cc3c(C(NCC(=O)N4[C@H](CC(F)(C4)F)C#N)=O)ccnc3cc2)CC1)=O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000378.",
+    "engine_check": {
+     "parent": "parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CCN( != oracle parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(CC(",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c257",
+    "group": "labelled",
+    "smiles": "c12ccc(C[C@@H](C(NCCCC[C@H](NC(N[C@@H](CCC(=O)O)C(O)=O)=O)C(=O)O)=O)NC(C3CCC(CNC(CN4CCN(CCN(CC(=O)[O-])CCN(CC4)CC(=O)[O-])CC([O-])=O)=O)CC3)=O)cc2cccc1.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000273, so it is registered as a new parent flagged as a stereo relative of RZ-000273.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)NCC2CCC(C(=O)N[C@@H](Cc3ccc4ccccc4c3)C(=O)N != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)C",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c262",
+    "group": "salt",
+    "smiles": "C(=O)([C@H](CCc1ccccc1)N[C@@H](C)C(N1[C@H](C(O)=O)C[C@@H]2CCC[C@H]12)=O)OCC.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000382.",
+    "engine_check": {
+     "parent": "parent CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21.Cl != oracle parent CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c265",
+    "group": "salt",
+    "smiles": "C(N(CC)CC)C(=O)Nc1c(C)cccc1C.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000384.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CCN(CC)CC(=O)Nc1c(C)cccc1C != oracle parent CCN(CC)CC(=O)Nc1c(C)cccc1C",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c278",
+    "group": "isotope",
+    "smiles": "[2H]CC(C)NCC(O)COc1ccc(CCOC)c(C)c1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000393.",
+    "engine_check": {
+     "parent": "parent [2H]CC(C)NCC(O)COc1ccc(CCOC)c(C)c1 != oracle parent COCCc1ccc(OCC(O)CNC(C)C)cc1C",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c279",
+    "group": "labelled",
+    "smiles": "C1N([C@H](CCC(N[C@@H](C(N[C@@H](C(=O)N[C@@H](C(O)=O)CCCCNC(CCCCCCC(=O)NCCCC[C@H](NC(=O)N[C@H](C(O)=O)CCC(O)=O)C(=O)O)=O)Cc2ccccc2)=O)Cc2cccc(c2)I)=O)C(=O)O)CCN(CC([O-])=O)CCN(CC([O-])=O)CCN(C1)CC([O-])=O.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000394.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2cccc(I)c2)C(=O)N[C@H](Cc2c != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c287",
+    "group": "salt",
+    "smiles": "Cl.C([C@H](CC(=O)N1CCn2c(nnc2C(F)(F)F)C1)N)c1c(c(c(c(c1)F)F)C)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000401.",
+    "engine_check": {
+     "parent": "parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)N2CCn3c(nnc3C(F)(F)F)C2)c1F.Cl != oracle parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)N2CCn3c(nnc3C(F)(F)F)C2)c1F",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c288",
+    "group": "isotope",
+    "smiles": "[2H]C(C(=O)O)N(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000402.",
+    "engine_check": {
+     "parent": "parent [2H]C(C(=O)O)N(CCN(CC(=O)O)CC(=O)O)CC(=O)O != oracle parent O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c289",
+    "group": "salt",
+    "smiles": "Cl.O=C(N[C@@H](C(O)=O)CCCCNC(CCCCCCC(=O)NCCCC[C@@H](C(O)=O)NC(=O)N[C@H](C(=O)O)CCC(O)=O)=O)[C@H](NC(=O)[C@H](NC(CC[C@H](C(=O)O)N1CCN(CC(=O)O)CCN(CCN(CC(=O)O)CC1)CC(=O)O)=O)Cc1ccc(OC)c(I)c1)Cc1ccccc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000403.",
+    "engine_check": {
+     "parent": "parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C != oracle parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c290",
+    "group": "labelled",
+    "smiles": "C1(C[C@H](C#N)N(C1)C(=O)CNC(c1ccnc2c1cc(cc2)N(CCCN1CCN(CC1)C(CN1CCN(CC([O-])=O)CCN(CCN(CC1)CC([O-])=O)CC(=O)[O-])=O)C)=O)(F)F.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000404.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c291",
+    "group": "salt",
+    "smiles": "OC=O.OC=O.C1CN(CCN(CCN(CC(O)=O)CCN1CC(O)=O)CC(O)=O)CC(O)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000405.",
+    "engine_check": {
+     "parent": "parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1.O=CO.O=CO != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c301",
+    "group": "isotope",
+    "smiles": "[2H]C1C[C@@H](C(=O)O)N(C(=O)[C@H](CCCCN)N[C@@H](CCc2ccccc2)C(=O)O)C1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000410.",
+    "engine_check": {
+     "parent": "parent [2H]C1C[C@@H](C(=O)O)N(C(=O)[C@H](CCCCN)N[C@@H](CCc2ccccc2)C(=O)O)C1 != oracle parent NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c303",
+    "group": "salt",
+    "smiles": "Cl.N1(CC(O)=O)CCN(CC(=O)O)CCN(CCN(CC1)CC(=O)O)CC(N1CCN(CC1)CCCN(C)c1cc2c(C(=O)NCC(N3[C@H](C#N)CC(F)(F)C3)=O)ccnc2cc1)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000412.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O) != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c311",
+    "group": "isotope",
+    "smiles": "O=C(O)CC[C@@H](NC(=O)[15NH][C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000014, RZ-000282, so it is registered as a new parent flagged as a stereo relative of RZ-000014, RZ-000282.",
+    "engine_check": {
+     "parent": "parent O=C(O)CC[C@@H](NC(=O)[15NH][C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O != oracle parent O=C(O)CC[C@@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c315",
+    "group": "salt",
+    "smiles": "OC=O.C(c1cc(O)c(O)cc1)[C@@H](C(O)=O)N",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000419.",
+    "engine_check": {
+     "parent": "parent N[C@@H](Cc1ccc(O)c(O)c1)C(=O)O.O=CO != oracle parent N[C@@H](Cc1ccc(O)c(O)c1)C(=O)O",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c318",
+    "group": "salt",
+    "smiles": "C(CCCCCC(=O)NCCCC[C@@H](C(O)=O)NC(=O)N[C@H](C(=O)O)CCC(O)=O)C(NCCCC[C@H](C(O)=O)NC(=O)[C@@H](Cc1ccccc1)NC(=O)[C@H](NC(CC[C@H](C(O)=O)N1CCN(CCN(CC(O)=O)CCN(CC1)CC(O)=O)CC(=O)O)=O)Cc1cc(ccc1)I)=O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000421.",
+    "engine_check": {
+     "parent": "parent Cl.O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1 != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c325",
+    "group": "labelled",
+    "smiles": "c1(C[C@H](C(=O)N[C@@H](C(N[C@H](CCCCNC(CCCCCCC(NCCCC[C@H](NC(=O)N[C@@H](CCC(O)=O)C(O)=O)C(O)=O)=O)=O)C(=O)O)=O)Cc2ccccc2)NC(CC[C@@H](N2CCN(CCN(CCN(CC([O-])=O)CC2)CC([O-])=O)CC(=O)[O-])C(O)=O)=O)cc(c(O)cc1)I.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000229, so it is registered as a new parent flagged as a stereo relative of RZ-000229.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O)N[C@H](C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c338",
+    "group": "invalid",
+    "smiles": "Cc1cccc(C(C)(C)O)c1CC[C@@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1.OS(=O)(=O)C",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000433.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c342",
+    "group": "salt",
+    "smiles": "OC=O.c1cc(ccc1)[C@H](N)C(=O)N[C@H]1C(N2[C@H]1SC(C)([C@H]2C(O)=O)C)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000435.",
+    "engine_check": {
+     "parent": "parent CC1(C)S[C@H]2[C@@H](NC(=O)[C@@H](N)c3ccccc3)C(=O)N2[C@@H]1C(=O)O.O=CO != oracle parent CC1(C)S[C@H]2[C@@H](NC(=O)[C@@H](N)c3ccccc3)C(=O)N2[C@@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c343",
+    "group": "invalid",
+    "smiles": "CCCN1CCCC[C@H]1C(=O)NC2=C(C=CC=C2C)C.OS(=O)(=O)C",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000436.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c346",
+    "group": "labelled",
+    "smiles": "C1CN(CCN(CC([O-])=O)CCN(CC(N2CCN(CC2)CCCN(c2cc3c(C(=O)NCC(N4[C@H](C#N)CC(F)(C4)F)=O)ccnc3cc2)C)=O)CCN1CC([O-])=O)CC(=O)[O-].[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000404, so it is registered as a new parent flagged as a stereo relative of RZ-000404.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c348",
+    "group": "salt",
+    "smiles": "O=C([C@H](N)c1ccc(O)cc1)N[C@H]1[C@H]2SC(C)(C)[C@@H](N2C1=O)C(O)=O.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000440.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O != oracle parent CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c350",
+    "group": "duplicate",
+    "smiles": "[C@@H]1(CSSC[C@@H](C(N[C@H](CO)[C@H](O)C)=O)NC([C@H]([C@H](C)O)NC([C@@H](NC([C@H](NC(=O)[C@H](Cc2ccccc2)NC1=O)Cc1c2ccccc2[nH]c1)=O)CCCCN)=O)=O)NC([C@@H](Cc1ccccc1)N)=O",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000004, so it is registered as a new parent flagged as a stereo relative of RZ-000004.",
+    "engine_check": "engine analysis matches labels and oracle"
+   },
+   {
+    "id": "c361",
+    "group": "labelled",
+    "smiles": "C(N1CCN(CCN(CCN(CC1)CC(=O)[O-])CC(O)=O)CC([O-])=O)C(=O)[O-].[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000265, so it is registered as a new parent flagged as a stereo relative of RZ-000265.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)O)CCN(CC(=O)[O-])CC1.[177Lu+3] != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c372",
+    "group": "salt",
+    "smiles": "c1cc([C@H]([C@H](C)NC)O)ccc1.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000450.",
+    "engine_check": {
+     "parent": "parent CN[C@@H](C)[C@H](O)c1ccccc1.O=C(O)C(F)(F)F != oracle parent CN[C@@H](C)[C@H](O)c1ccccc1",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c375",
+    "group": "salt",
+    "smiles": "OC(=O)C(F)(F)F.OC(=O)C(F)(F)F.N(C(=O)[C@H]1NC([C@@H](NC(=O)[C@@H](NC(=O)[C@H](NC([C@@H](NC(=O)[C@@H](CSSC1)NC(=O)[C@H](Cc1ccc(cc1C)Cl)NC(=O)CN1CCN(CC(O)=O)CCN(CCN(CC1)CC(O)=O)CC(O)=O)Cc1ccc(NC(=O)[C@H]2NC(=O)NC(=O)C2)cc1)=O)Cc1ccc(cc1)NC(=O)N)CCCCN)[C@H](O)C)=O)[C@@H](C(=O)N)Cc1ccc(cc1)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000453.",
+    "engine_check": {
+     "parent": "parent Cc1cc(Cl)ccc1C[C@H](NC(=O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1)C(=O)N[C@@H != oracle parent Cc1cc(Cl)ccc1C[C@H](NC(=O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1)C(=O)N[C@@H",
+     "counterions": "counterions {} != expected {'TFA': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c376",
+    "group": "invalid",
+    "smiles": "CN1CCN(C2=Nc3cc(F)ccc3Nc3ccccc32)CC1.CCN(CC)CC",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000454.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c377",
+    "group": "isotope",
+    "smiles": "[2H]C1=C[C@H](O)[C@@H]2Oc3c(O)ccc4c3[C@@]23CCN(C)[C@H](C4)[C@H]13",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000455.",
+    "engine_check": {
+     "parent": "parent [2H]C1=C[C@H](O)[C@@H]2Oc3c(O)ccc4c3[C@@]23CCN(C)[C@H](C4)[C@H]13 != oracle parent CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c380",
+    "group": "salt",
+    "smiles": "CC(=O)O.c1(CC(NCC(c2cc(NC=O)c(O)cc2)O)C)ccc(OC)cc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000456.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1 != oracle parent COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c381",
+    "group": "salt",
+    "smiles": "c1c2c3c([nH]c2ccc1)cccc3OCC(O)CNCCOc1c(cccc1)OC.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000457.",
+    "engine_check": {
+     "parent": "parent COc1ccccc1OCCNCC(O)COc1cccc2[nH]c3ccccc3c12.O=C(O)C(F)(F)F != oracle parent COc1ccccc1OCCNCC(O)COc1cccc2[nH]c3ccccc3c12",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c382",
+    "group": "isotope",
+    "smiles": "CCCCCC1=NC2(CCCC2)C(=O)N1Cc1ccc(-c2ccccc2-c2nn[nH]n2)[13cH]c1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000304, so it is registered as a new parent flagged as a stereo relative of RZ-000304.",
+    "engine_check": {
+     "parent": "parent CCCCCC1=NC2(CCCC2)C(=O)N1Cc1ccc(-c2ccccc2-c2nn[nH]n2)[13cH]c1 != oracle parent CCCCCC1=NC2(CCCC2)C(=O)N1Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c383",
+    "group": "salt",
+    "smiles": "C1N([C@H](c2ccccc2)c2ccc(cc2)Cl)CCN(C1)CCOCC(=O)O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000459.",
+    "engine_check": {
+     "parent": "parent Cl.O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1 != oracle parent O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c385",
+    "group": "salt",
+    "smiles": "c1c(ccc(C(c2ccccc2)N2CCN(CCOCC(O)=O)CC2)c1)Cl.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000461.",
+    "engine_check": {
+     "parent": "parent O=C(O)C(F)(F)F.O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1 != oracle parent O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c393",
+    "group": "invalid",
+    "smiles": "CCC(CC)O[C@@H]1C=C(C[C@@H]([C@H]1NC(=O)C)N)C(=O)OCC.CCN(CC)CC",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000466.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c397",
+    "group": "invalid",
+    "smiles": "CCCCc1nc2c(C)cc(-c3nc4ccccc4n3C)cc2n1Cc1ccc(-c2ccccc2C(=O)O)cc1.CCN(CC)CC",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000470.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   }
+  ]
+ },
+ "teacher": {
+  "metrics": {
+   "cases": 309,
+   "accuracy": 0.5760517799352751,
+   "duplicate_tp": 56,
+   "duplicate_fp": 0,
+   "duplicate_fn": 28,
+   "duplicate_precision": 1.0,
+   "duplicate_recall": 0.6666666666666666,
+   "stereo_cases": 40,
+   "stereo_wrongly_merged": 0,
+   "invalid_cases": 27,
+   "invalid_rejected_with_reason": 18,
+   "idempotency_checked": 0,
+   "idempotency_failures": 0
+  },
+  "duplicate_precision_ci": [
+   0.9358038555118846,
+   1.0
+  ],
+  "duplicate_recall_ci": [
+   0.5605262279543911,
+   0.7582293502682277
+  ],
+  "by_group": {
+   "duplicate": {
+    "cases": 56,
+    "correct": 56
+   },
+   "invalid": {
+    "cases": 27,
+    "correct": 18
+   },
+   "isotope": {
+    "cases": 20,
+    "correct": 0
+   },
+   "labelled": {
+    "cases": 22,
+    "correct": 0
+   },
+   "labelled-duplicate": {
+    "cases": 9,
+    "correct": 0
+   },
+   "near-miss": {
+    "cases": 45,
+    "correct": 45
+   },
+   "new": {
+    "cases": 19,
+    "correct": 19
+   },
+   "salt": {
+    "cases": 52,
+    "correct": 0
+   },
+   "salt-duplicate": {
+    "cases": 19,
+    "correct": 0
+   },
+   "stereo": {
+    "cases": 40,
+    "correct": 40
+   }
+  },
+  "duplicates_predicted_by_expected_group": {},
+  "stereo_wrongly_merged_by_kind": {
+   "E/Z": {
+    "cases": 4,
+    "wrongly_merged": 0
+   },
+   "R/S": {
+    "cases": 36,
+    "wrongly_merged": 0
+   }
+  },
+  "confusion": {
+   "NEW_LABELLED_FORM -> NEW_PARENT": 42,
+   "NEW_SALT_FORM -> NEW_PARENT": 52,
+   "REJECTED -> NEW_PARENT": 9,
+   "DUPLICATE -> NEW_PARENT": 28
+  },
+  "failures": [
+   {
+    "id": "c010",
+    "group": "isotope",
+    "smiles": "[2H]c1cccc2c(O)c(C(CC(C)=O)c3ccccc3)c(=O)oc12",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000214.",
+    "engine_check": {
+     "parent": "parent [2H]c1cccc2c(O)c(C(CC(C)=O)c3ccccc3)c(=O)oc12 != oracle parent CC(=O)CC(c1ccccc1)c1c(O)c2ccccc2oc1=O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c015",
+    "group": "salt",
+    "smiles": "Cl.c1(/C(=C(\\c2ccc(cc2)OCCN(C)C)c2ccccc2)CC)ccccc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000218.",
+    "engine_check": {
+     "parent": "parent CC/C(=C(\\c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1.Cl != oracle parent CC/C(=C(\\c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c018",
+    "group": "invalid",
+    "smiles": "C1COCCOCCN(CCOCCOCCN1CC2=NC(=CC=C2)C(=O)O)CC3=NC(=CC=C3)C(=O)O.CCO",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000220.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c019",
+    "group": "salt",
+    "smiles": "OC(=O)CC(c1ccc(Cl)cc1)CN.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000220.",
+    "engine_check": {
+     "parent": "parent Cl.NCC(CC(=O)O)c1ccc(Cl)cc1 != oracle parent NCC(CC(=O)O)c1ccc(Cl)cc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c022",
+    "group": "isotope",
+    "smiles": "CN(C)[13CH2]CC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000033, RZ-000034, so it is registered as a new parent flagged as a stereo relative of RZ-000033, RZ-000034.",
+    "engine_check": {
+     "parent": "parent CN(C)[13CH2]CC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21 != oracle parent CN(C)CCC[C@@]1(c2ccc(F)cc2)OCc2cc(C#N)ccc21",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c023",
+    "group": "invalid",
+    "smiles": "CNCCC(C1=CC=CC=C1)OC2=CC=C(C=C2)C(F)(F)F.CCO",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000221.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c025",
+    "group": "salt",
+    "smiles": "OC([C@H](CCC(=O)O)NC(=O)N[C@H](C(=O)[O-])CCCCNC(c1ccc(nc1)F)=O)=O.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000221.",
+    "engine_check": {
+     "parent": "parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)[O-])C(=O)O.[Na+] != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c027",
+    "group": "labelled",
+    "smiles": "c1(C[C@H](C(=O)N[C@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@H](NC(N[C@H](C(=O)O)CCC(=O)O)=O)C(=O)O)C(=O)O)NC([C@H](NC(=O)CC[C@@H](N2CCN(CCN(CC([O-])=O)CCN(CC2)CC(=O)[O-])CC(=O)[O-])C(=O)O)Cc2cc(I)c(O)cc2)=O)ccccc1.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000221.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O)N[C@H](C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c034",
+    "group": "invalid",
+    "smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=CC5=CC=CC=C54)NC(=O)[C@@H](CC6=CC=CC=C6)NC(=O)CN7CCN(CCN(CCN(CC7)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@H](CO)[C@@H](C)O)O.OS(=O)(=O)C",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000224.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c035",
+    "group": "salt-duplicate",
+    "smiles": "CC(=O)O.c1cccc(c1)CCC(C)NCC(O)c1ccc(O)c(c1)C(=O)N",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000224.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CC(CCc1ccccc1)NCC(O)c1ccc(O)c(C(N)=O)c1 != oracle parent CC(CCc1ccccc1)NCC(O)c1ccc(O)c(C(N)=O)c1",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c036",
+    "group": "salt",
+    "smiles": "OC=O.c1c(O)c(ccc1[C@H](CN)O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000224.",
+    "engine_check": {
+     "parent": "parent NC[C@H](O)c1ccc(O)c(O)c1.O=CO != oracle parent NC[C@H](O)c1ccc(O)c(O)c1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c038",
+    "group": "salt",
+    "smiles": "O=C(c1sc(Nc2nc(C)nc(N3CCN(CCO)CC3)c2)nc1)Nc1c(cccc1C)Cl.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000224.",
+    "engine_check": {
+     "parent": "parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1.Cl != oracle parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c040",
+    "group": "salt",
+    "smiles": "CC(C)([Si](F)(C(C)(C)C)c1ccc(cc1)C(NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N1CCN(CCN(CC(=O)O)CCN(CC(O)=O)CC1)CC(=O)O)C(=O)N[C@@H](C(=O)O)CCCCNC(CCC(=O)NCCC[C@H](C(O)=O)NC(CC[C@H](NC(N[C@H](C(=O)O)CCC(=O)O)=O)C(O)=O)=O)=O)=O)C.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000225.",
+    "engine_check": {
+     "parent": "parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(= != oracle parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c041",
+    "group": "salt",
+    "smiles": "Cl.O=C([C@@H]1CCCN1C([C@H](CCCCN)N[C@@H](CCc1ccccc1)C(=O)O)=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000225.",
+    "engine_check": {
+     "parent": "parent Cl.NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O != oracle parent NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c042",
+    "group": "labelled",
+    "smiles": "O=C(N1CCN(CCCN(C)c2ccc3nccc(c3c2)C(=O)NCC(N2[C@@H](CC(C2)(F)F)C#N)=O)CC1)CN1CCN(CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC1)CC([O-])=O.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000225.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c043",
+    "group": "salt",
+    "smiles": "c1(NC=O)cc(ccc1O)C(CNC(Cc1ccc(cc1)OC)C)O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000225.",
+    "engine_check": {
+     "parent": "parent COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1.Cl != oracle parent COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c047",
+    "group": "labelled",
+    "smiles": "n1ccc(C(=O)NCC(=O)N2[C@@H](CC(Cl)(C2)F)C#N)c2c1ccc(OCCCN1CCN(CC1)C(=O)CN1CCN(CC([O-])=O)CCN(CC(=O)[O-])CCN(CC1)CC(=O)[O-])c2.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000226.",
+    "engine_check": {
+     "parent": "parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CC != oracle parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(C",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c048",
+    "group": "salt",
+    "smiles": "C([C@H](N[C@@H](C)C(=O)N1[C@H]2CCC[C@H]2C[C@H]1C(O)=O)C(OCC)=O)Cc1ccccc1.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000226.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H] != oracle parent CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c052",
+    "group": "salt-duplicate",
+    "smiles": "O=C(c1cc(C(CNC(C)CCc2ccccc2)O)ccc1O)N.CC(=O)O",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000227.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CC(CCc1ccccc1)NCC(O)c1ccc(O)c(C(N)=O)c1 != oracle parent CC(CCc1ccccc1)NCC(O)c1ccc(O)c(C(N)=O)c1",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c057",
+    "group": "labelled",
+    "smiles": "C1N(CCN([C@H](CCC(N[C@H](Cc2cc(c(cc2)O)I)C(N[C@@H](C(=O)N[C@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@H](NC(=O)N[C@@H](CCC(O)=O)C(O)=O)C(O)=O)C(O)=O)Cc2ccccc2)=O)=O)C(=O)O)CCN(CCN(CC([O-])=O)C1)CC([O-])=O)CC(=O)[O-].[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000230.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O)N[C@H](C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c060",
+    "group": "salt",
+    "smiles": "c1ccc(Cl)c(c1C)NC(=O)c1cnc(Nc2cc(N3CCN(CC3)CCO)nc(C)n2)s1.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000231.",
+    "engine_check": {
+     "parent": "parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1.O=C(O)C(F)(F)F != oracle parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c063",
+    "group": "salt",
+    "smiles": "c1ccc(C2(N(C)C)CCCCC2=O)c(c1)Cl.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000233.",
+    "engine_check": {
+     "parent": "parent CN(C)C1(c2ccccc2Cl)CCCCC1=O.O=CO != oracle parent CN(C)C1(c2ccccc2Cl)CCCCC1=O",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c066",
+    "group": "salt",
+    "smiles": "C(COc1c(OC)cc2ncnc(c2c1)Nc1cc(Cl)c(cc1)F)CN1CCOCC1.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000234.",
+    "engine_check": {
+     "parent": "parent COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1.O=CO != oracle parent COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c070",
+    "group": "labelled",
+    "smiles": "c1c2c(c[nH]c2ccc1)C[C@@H]1C(N[C@@H](CCCCN)C(N[C@@H]([C@H](O)C)C(N[C@@H](CSSC[C@@H](C(N[C@H](C(N1)=O)Cc1ccc(cc1)O)=O)NC(=O)[C@H](NC(=O)CN1CCN(CCN(CCN(CC1)CC([O-])=O)CC(=O)[O-])CC(=O)[O-])Cc1ccccc1)C(=O)N[C@@H]([C@H](O)C)C(=O)O)=O)=O)=O.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000234.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O != oracle parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c071",
+    "group": "labelled",
+    "smiles": "c1cccc2c(c[nH]c21)C[C@@H]1C(=O)N[C@@H](CCCCN)C(N[C@@H]([C@@H](C)O)C(=O)N[C@@H](CSSC[C@H](C(=O)N[C@@H](Cc2ccc(O)cc2)C(=O)N1)NC([C@H](NC(CN1CCN(CCN(CC([O-])=O)CCN(CC([O-])=O)CC1)CC([O-])=O)=O)Cc1ccccc1)=O)C(N[C@H](CO)[C@H](O)C)=O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000234.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c073",
+    "group": "isotope",
+    "smiles": "N#CC[C@@H](C1CCCC1)[15n]1cc(-c2ncnc3[nH]ccc23)cn1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000126, RZ-000226, so it is registered as a new parent flagged as a stereo relative of RZ-000126, RZ-000226.",
+    "engine_check": {
+     "parent": "parent N#CC[C@@H](C1CCCC1)[15n]1cc(-c2ncnc3[nH]ccc23)cn1 != oracle parent N#CC[C@@H](C1CCCC1)n1cc(-c2ncnc3[nH]ccc23)cn1",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c085",
+    "group": "salt",
+    "smiles": "Cl.CN([C@H]1C[C@H](O[C@@H](O[C@@H]2[C@H]([C@@H]([C@H](C(=O)O[C@H](CC)[C@@]([C@@H]([C@@H](C)C(=O)[C@@H](C[C@]2(OC)C)C)O)(C)O)C)O[C@H]2C[C@](OC)(C)[C@H]([C@@H](O2)C)O)C)[C@@H]1O)C)C",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000239.",
+    "engine_check": {
+     "parent": "parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@ != oracle parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c086",
+    "group": "labelled",
+    "smiles": "C1CN(CCN(CCN(CCN1CC([O-])=O)CC([O-])=O)CC(=O)NCC1CCC(C(=O)N[C@H](Cc2cc3ccccc3cc2)C(NCCCC[C@H](NC(N[C@@H](CCC(=O)O)C(O)=O)=O)C(O)=O)=O)CC1)CC(=O)[O-].[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000239.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)NCC2CCC(C(=O)N[C@H](Cc3ccc4ccccc4c3)C(=O)NC != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c089",
+    "group": "salt",
+    "smiles": "C(C(CP(O)(=O)O)C(=O)O)CC([O-])=O.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000240.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CCC(CP(=O)(O)O)C(=O)O.[Na+] != oracle parent O=C(O)CCC(CP(=O)(O)O)C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c090",
+    "group": "labelled-duplicate",
+    "smiles": "C1CN(CC([O-])=O)CCN(CC([O-])=O)CCN(CCN1CC([O-])=O)CC(=O)N[C@@H](C(N[C@@H]1CSSC[C@H](NC(=O)[C@@H](NC([C@H](CCCCN)NC(=O)[C@H](NC(=O)[C@H](Cc2ccc(O)cc2)NC1=O)Cc1c2c(cccc2)[nH]c1)=O)[C@H](O)C)C(N[C@@H]([C@H](O)C)CO)=O)=O)Cc1ccccc1.[225Ac+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000240.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c095",
+    "group": "salt",
+    "smiles": "[C@H](CNC)(c1cc(O)c(O)cc1)O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000242.",
+    "engine_check": {
+     "parent": "parent CNC[C@H](O)c1ccc(O)c(O)c1.Cl != oracle parent CNC[C@H](O)c1ccc(O)c(O)c1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c099",
+    "group": "salt",
+    "smiles": "[Na+].C(CCCC)(=O)N([C@H](C(=O)[O-])C(C)C)Cc1ccc(cc1)-c1ccccc1-c1nn[nH]n1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000244.",
+    "engine_check": {
+     "parent": "parent CCCCC(=O)N(Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1)[C@H](C(=O)[O-])C(C)C.[Na+] != oracle parent CCCCC(=O)N(Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1)[C@H](C(=O)O)C(C)C",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c101",
+    "group": "salt-duplicate",
+    "smiles": "c1cccc(CC[C@H](N[C@@H](CCCCN)C(=O)N2CCC[C@H]2C(O)=O)C(=O)O)c1.Cl",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000245.",
+    "engine_check": {
+     "parent": "parent Cl.NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O != oracle parent NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c102",
+    "group": "labelled-duplicate",
+    "smiles": "O=C([O-])CN1CCN(CCN(CC(=O)[O-])CCN(CC([O-])=O)CC1)CC(=O)N1CCN(CCCN(C)c2cc3c(cc2)nccc3C(=O)NCC(=O)N2CC(F)(C[C@H]2C#N)F)CC1.[Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000245.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c105",
+    "group": "salt-duplicate",
+    "smiles": "c1(O)c(O)cc(cc1)[C@H](CNC)O.Cl",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000247.",
+    "engine_check": {
+     "parent": "parent CNC[C@H](O)c1ccc(O)c(O)c1.Cl != oracle parent CNC[C@H](O)c1ccc(O)c(O)c1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c106",
+    "group": "salt-duplicate",
+    "smiles": "OC([C@@H](N[C@@H](CCCCN)C(N1CCC[C@H]1C(=O)O)=O)CCc1ccccc1)=O.Cl",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000247.",
+    "engine_check": {
+     "parent": "parent Cl.NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O != oracle parent NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c112",
+    "group": "salt-duplicate",
+    "smiles": "Cl.c1(cc(O)c(cc1)O)[C@@H](O)CNC",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000249.",
+    "engine_check": {
+     "parent": "parent CNC[C@H](O)c1ccc(O)c(O)c1.Cl != oracle parent CNC[C@H](O)c1ccc(O)c(O)c1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c116",
+    "group": "labelled",
+    "smiles": "O[C@H](C)[C@@H](C(=O)O)NC([C@H]1NC([C@@H](NC([C@@H](NC(=O)[C@@H](Cc2c3ccccc3[nH]c2)NC(=O)[C@@H](NC(=O)[C@H](CSSC1)NC(=O)[C@H](NC(CN1CCN(CCN(CC([O-])=O)CCN(CC1)CC(=O)[O-])CC(=O)[O-])=O)Cc1ccccc1)Cc1ccc(O)cc1)CCCCN)=O)[C@@H](C)O)=O)=O.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000250.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O != oracle parent C[C@@H](O)[C@H](NC(=O)[C@@H]1CSSC[C@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c118",
+    "group": "salt",
+    "smiles": "N(C(=O)N[C@H](C(O)=O)CCCCNC(=O)c1ccc(F)nc1)[C@@H](C(=O)O)CCC([O-])=O.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000250.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CC[C@@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O.[Na+] != oracle parent O=C(O)CC[C@@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c127",
+    "group": "salt",
+    "smiles": "[C@H]1(C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H]([C@@H](C)O)CO)CSSC[C@@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CCN(CCN(CC2)CC(=O)O)CC(O)=O)CC(=O)O)C(N[C@H](C(N1)=O)Cc1ccc(O)cc1)=O)[C@H](O)C)CCCCN)Cc1c[nH]c2ccccc21.OC=O.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000254.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c129",
+    "group": "salt-duplicate",
+    "smiles": "Cl.c1(ccccc1)C(CCNC)Oc1ccc(cc1)C(F)(F)F",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000254.",
+    "engine_check": {
+     "parent": "parent CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1.Cl != oracle parent CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c130",
+    "group": "salt",
+    "smiles": "C(\\CN(Cc1c2c(ccc1)cccc2)C)=C\\C#CC(C)(C)C.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000254.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CN(C/C=C\\C#CC(C)(C)C)Cc1cccc2ccccc12 != oracle parent CN(C/C=C\\C#CC(C)(C)C)Cc1cccc2ccccc12",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c136",
+    "group": "labelled",
+    "smiles": "c1c2c(ccc1OCCCN1CCN(C(CN3CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC3)=O)CC1)nccc2C(=O)NCC(=O)N1CC(F)(C[C@@H]1C#N)F.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000256.",
+    "engine_check": {
+     "parent": "parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CCN( != oracle parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(CC(",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c137",
+    "group": "isotope",
+    "smiles": "C[15NH]CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000035, so it is registered as a new parent flagged as a stereo relative of RZ-000035.",
+    "engine_check": {
+     "parent": "parent C[15NH]CCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1 != oracle parent CNCCC(Oc1ccc(C(F)(F)F)cc1)c1ccccc1",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c141",
+    "group": "isotope",
+    "smiles": "CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#[15N])c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000135, so it is registered as a new parent flagged as a stereo relative of RZ-000135.",
+    "engine_check": {
+     "parent": "parent CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#[15N])c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F != oracle parent CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#N)c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c145",
+    "group": "labelled-duplicate",
+    "smiles": "C1CN(CCN([C@@H](C(=O)[O-])CCC(N[C@H](Cc2ccc(c(c2)I)O)C(=O)N[C@H](Cc2ccccc2)C(=O)N[C@H](CCCCNC(=O)CCCCCCC(NCCCC[C@@H](C(=O)[O-])NC(N[C@@H](CCC(=O)O)C(=O)O)=O)=O)C(=O)O)=O)CCN(CCN1CC(O)=O)CC(O)=O)CC([O-])=O.[Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000258.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c149",
+    "group": "labelled",
+    "smiles": "N(C(N[C@H](C(O)=O)CCC(N[C@H](CCCNC(=O)CCC(NCCCC[C@@H](NC([C@@H](CNC(=O)c1ccc(cc1)[Si](F)(C(C)(C)C)C(C)(C)C)NC(CC[C@H](N1CCN(CCN(CCN(CC1)CC([O-])=O)CC([O-])=O)CC(=O)[O-])C(O)=O)=O)=O)C(=O)O)=O)C(=O)O)=O)=O)[C@H](C(O)=O)CCC(O)=O.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000259.",
+    "engine_check": {
+     "parent": "parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)[O-])CCN(C != oracle parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c150",
+    "group": "salt",
+    "smiles": "c12CN(CCc1scc2)[C@H](C(=O)OC)c1c(cccc1)Cl.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000259.",
+    "engine_check": {
+     "parent": "parent COC(=O)[C@H](c1ccccc1Cl)N1CCc2sccc2C1.O=CO != oracle parent COC(=O)[C@H](c1ccccc1Cl)N1CCc2sccc2C1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c153",
+    "group": "isotope",
+    "smiles": "[2H]c1nc(Nc2ccc(N3CCNCC3)cn2)nc2c1c(C)c(C(C)=O)c(=O)n2C1CCCC1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000260.",
+    "engine_check": {
+     "parent": "parent [2H]c1nc(Nc2ccc(N3CCNCC3)cn2)nc2c1c(C)c(C(C)=O)c(=O)n2C1CCCC1 != oracle parent CC(=O)c1c(C)c2cnc(Nc3ccc(N4CCNCC4)cn3)nc2n(C2CCCC2)c1=O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c155",
+    "group": "salt",
+    "smiles": "OC(=O)C(F)(F)F.c1(c(OC)cc(c(NC(C=C)=O)c1)N(CCN(C)C)C)Nc1nc(-c2c3c(cccc3)n(c2)C)ccn1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000260.",
+    "engine_check": {
+     "parent": "parent C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C.O=C(O)C(F)(F)F != oracle parent C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c156",
+    "group": "isotope",
+    "smiles": "[2H]C(Cc1ccccc1C(C)(C)O)[C@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000260.",
+    "engine_check": {
+     "parent": "parent [2H]C(Cc1ccccc1C(C)(C)O)[C@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1 != oracle parent CC(C)(O)c1ccccc1CC[C@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c161",
+    "group": "salt",
+    "smiles": "C1[C@H]2N(CC[C@@]34[C@]2(CCC(=O)[C@@H]3Oc2c(ccc1c24)O)O)CC=C.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000264.",
+    "engine_check": {
+     "parent": "parent C=CCN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)CC[C@@]3(O)[C@H]1C5.O=CO != oracle parent C=CCN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)CC[C@@]3(O)[C@H]1C5",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c162",
+    "group": "labelled-duplicate",
+    "smiles": "C(CN1CCN(CC(=O)N2CCN(CC2)CCCOc2ccc3nccc(c3c2)C(NCC(N2CC(Cl)(F)C[C@H]2C#N)=O)=O)CCN(CCN(CC([O-])=O)CC1)CC(=O)[O-])([O-])=O.[177Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000264.",
+    "engine_check": {
+     "parent": "parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CC != oracle parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(C",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c169",
+    "group": "labelled-duplicate",
+    "smiles": "c1cccc(c1)C[C@@H](NC(=O)[C@@H](Cc1ccc(O)c(c1)I)NC(CC[C@H](C(=O)[O-])N1CCN(CCN(CC(=O)O)CCN(CC(=O)O)CC1)CC(O)=O)=O)C(N[C@H](CCCCNC(=O)CCCCCCC(NCCCC[C@H](NC(N[C@H](C(=O)O)CCC(=O)[O-])=O)C(O)=O)=O)C([O-])=O)=O.[Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000268.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1 != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c172",
+    "group": "salt",
+    "smiles": "C(N1CCN(CCN(CC1)CC(O)=O)CC(=O)O)C(O)=O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000269.",
+    "engine_check": {
+     "parent": "parent Cl.O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CC1 != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c173",
+    "group": "salt",
+    "smiles": "OC=O.C1(=O)CC[C@@]2([C@@]34c5c(c(ccc5C[C@H]2N(CC2CC2)CC4)O)O[C@@H]13)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000269.",
+    "engine_check": {
+     "parent": "parent O=C1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5.O=CO != oracle parent O=C1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c176",
+    "group": "labelled-duplicate",
+    "smiles": "C1N(CCCOc2cc3c(nccc3C(NCC(N3[C@H](C#N)CC(C3)(F)Cl)=O)=O)cc2)CCN(C(=O)CN2CCN(CCN(CCN(CC([O-])=O)CC2)CC(=O)[O-])CC(=O)[O-])C1.[177Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000270.",
+    "engine_check": {
+     "parent": "parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CC != oracle parent N#C[C@@H]1CC(F)(Cl)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(C",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c183",
+    "group": "labelled-duplicate",
+    "smiles": "O=C(N)[C@@H](Cc1ccc(cc1)O)NC([C@H]1NC([C@H]([C@@H](C)O)NC([C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(cc2)NC(N)=O)NC(=O)[C@@H](NC([C@@H](CSSC1)NC([C@@H](NC(CN1CCN(CCN(CCN(CC(=O)[O-])CC1)CC(=O)[O-])CC([O-])=O)=O)Cc1ccc(cc1)Cl)=O)=O)Cc1ccc(NC([C@H]2NC(NC(=O)C2)=O)=O)cc1)=O)=O)=O.[Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000271.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[C@H](C != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[C@H](C",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c186",
+    "group": "isotope",
+    "smiles": "Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)[15N]2CCn3c(nnc3C(F)(F)F)C2)c1F",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000263, so it is registered as a new parent flagged as a stereo relative of RZ-000263.",
+    "engine_check": {
+     "parent": "parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)[15N]2CCn3c(nnc3C(F)(F)F)C2)c1F != oracle parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)N2CCn3c(nnc3C(F)(F)F)C2)c1F",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c192",
+    "group": "salt",
+    "smiles": "OC=O.OC=O.[C@@H](NC(N[C@H](C(=O)O)CCCCNC([C@H](Cc1cc2ccccc2cc1)NC(=O)C1CCC(CNC(CN2CCN(CCN(CCN(CC(=O)O)CC2)CC(=O)O)CC(=O)O)=O)CC1)=O)=O)(C(=O)O)CCC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000273.",
+    "engine_check": {
+     "parent": "parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)C",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c194",
+    "group": "isotope",
+    "smiles": "CCOC(=O)[15N]1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000167, so it is registered as a new parent flagged as a stereo relative of RZ-000167.",
+    "engine_check": {
+     "parent": "parent CCOC(=O)[15N]1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1 != oracle parent CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c195",
+    "group": "salt",
+    "smiles": "Cl.C1[C@H]2N(C)CC[C@]34[C@@]2(O)CCC([C@@H]4Oc2c3c1ccc2OC)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000273.",
+    "engine_check": {
+     "parent": "parent COc1ccc2c3c1O[C@H]1C(=O)CC[C@@]4(O)[C@@H](C2)N(C)CC[C@]314.Cl != oracle parent COc1ccc2c3c1O[C@H]1C(=O)CC[C@@]4(O)[C@@H](C2)N(C)CC[C@]314",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c196",
+    "group": "labelled",
+    "smiles": "C(NC(CCCCCCC(=O)NCCCC[C@@H](C(O)=O)NC(=O)N[C@H](C(O)=O)CCC(=O)O)=O)CCC[C@H](C(=O)O)NC(=O)[C@H](NC([C@H](NC(=O)CC[C@H](C(=O)O)N1CCN(CC([O-])=O)CCN(CCN(CC1)CC([O-])=O)CC([O-])=O)Cc1cc(I)c(OC)cc1)=O)Cc1ccccc1.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000273.",
+    "engine_check": {
+     "parent": "parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[ != oracle parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c199",
+    "group": "isotope",
+    "smiles": "N[C@@H](CC(=O)[15N]1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000084, so it is registered as a new parent flagged as a stereo relative of RZ-000084.",
+    "engine_check": {
+     "parent": "parent N[C@@H](CC(=O)[15N]1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F != oracle parent N[C@@H](CC(=O)N1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c202",
+    "group": "salt",
+    "smiles": "[C@H]1(NC)CC[C@@H](c2ccc(Cl)c(Cl)c2)c2c1cccc2.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000275.",
+    "engine_check": {
+     "parent": "parent CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21.O=CO != oracle parent CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c204",
+    "group": "salt",
+    "smiles": "[Na+].c1ccccc1-c1c(C(Nc2ccccc2)=O)c(n(CC[C@@H](O)C[C@H](CC([O-])=O)O)c1-c1ccc(cc1)F)C(C)C",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000276.",
+    "engine_check": {
+     "parent": "parent CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O) != oracle parent CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c205",
+    "group": "salt",
+    "smiles": "Cl.c1(C)cccc(C)c1NC(=O)CN(CC)CC",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000276.",
+    "engine_check": {
+     "parent": "parent CCN(CC)CC(=O)Nc1c(C)cccc1C.Cl != oracle parent CCN(CC)CC(=O)Nc1c(C)cccc1C",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c206",
+    "group": "salt",
+    "smiles": "O1COc2c1cc(OC[C@@H]1CNCC[C@H]1c1ccc(cc1)F)cc2.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000276.",
+    "engine_check": {
+     "parent": "parent Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1.O=CO != oracle parent Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c212",
+    "group": "labelled",
+    "smiles": "C(N1CCN(CCN(CCN(CC(=O)[O-])CC1)CC(=O)[O-])CC([O-])=O)C(O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000279.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)O)CCN(CC(=O)[O-])CC1.[225Ac+3] != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c214",
+    "group": "isotope",
+    "smiles": "CN[C@H](CC(C)C)C(=O)N[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@H]2C(=O)N[C@H]3C(=O)N[C@H](C(=O)N[C@H](C(=O)O)c4cc(O)cc(O)c4-c4cc3ccc4O)[C@H](O)c3ccc([13c](Cl)c3)Oc3cc2cc(c3O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O[C@H]2C[C@](C)(N)[C@H](O)[C@H](C)O2)Oc2ccc(cc2Cl)[C@H]1O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000113, so it is registered as a new parent flagged as a stereo relative of RZ-000113.",
+    "engine_check": {
+     "parent": "parent CN[C@H](CC(C)C)C(=O)N[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@H]2C(=O)N[C@H]3C(=O)N[C != oracle parent CN[C@H](CC(C)C)C(=O)N[C@H]1C(=O)N[C@@H](CC(N)=O)C(=O)N[C@H]2C(=O)N[C@H]3C(=O)N[C",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c216",
+    "group": "labelled",
+    "smiles": "C(CN1CCN(CC(=O)[O-])CCN(CC(N[C@@H](C(=O)N[C@@H]2CSSC[C@@H](C(=O)N[C@H](CO)[C@@H](C)O)NC(=O)[C@@H](NC(=O)[C@@H](NC(=O)[C@H](NC(=O)[C@@H](NC2=O)Cc2ccc(cc2)O)Cc2c[nH]c3c2cccc3)CCCCN)[C@H](O)C)Cc2ccccc2)=O)CCN(CC(=O)[O-])CC1)([O-])=O.[Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000279.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c217",
+    "group": "salt",
+    "smiles": "CC(=O)O.N1(CCc2ccccc2)CCC(CC1)N(C(CC)=O)c1ccccc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000279.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1 != oracle parent CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c218",
+    "group": "labelled",
+    "smiles": "O=C([O-])CN1CCN(CC(=O)[O-])CCN(CCN(CC(=O)N[C@H](Cc2ccccc2)C(N[C@H]2CSSC[C@@H](C(=O)N[C@@H]([C@H](O)C)CO)NC([C@@H](NC(=O)[C@H](CCCCN)NC([C@H](NC(=O)[C@H](Cc3ccc(O)cc3C)NC2=O)Cc2c[nH]c3c2cccc3)=O)[C@@H](C)O)=O)=O)CC1)CC(=O)[O-].[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000279.",
+    "engine_check": {
+     "parent": "parent Cc1cc(O)ccc1C[C@@H]1NC(=O)[C@@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)[O-]) != oracle parent Cc1cc(O)ccc1C[C@@H]1NC(=O)[C@@H](NC(=O)[C@@H](Cc2ccccc2)NC(=O)CN2CCN(CC(=O)O)CCN",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c219",
+    "group": "salt",
+    "smiles": "c1cccc(C([O-])=O)c1OC(=O)C.[Na+]",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000279.",
+    "engine_check": {
+     "parent": "parent CC(=O)Oc1ccccc1C(=O)[O-].[Na+] != oracle parent CC(=O)Oc1ccccc1C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c224",
+    "group": "isotope",
+    "smiles": "C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[13C@H](Cc2ccc(NC(=O)[C@@H]3CC(=O)NC(=O)N3)cc2)NC(=O)[C@H](NC(=O)[C@H](Cc2ccc(Cl)cc2)NC(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CSSC[C@@H](C(=O)N[C@H](Cc2ccc(O)cc2)C(N)=O)NC1=O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000009, so it is registered as a new parent flagged as a stereo relative of RZ-000009.",
+    "engine_check": {
+     "parent": "parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[13C@H] != oracle parent C[C@@H](O)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2ccc(NC(N)=O)cc2)NC(=O)[C@H](C",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c225",
+    "group": "isotope",
+    "smiles": "[2H]C(COc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC)OC",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000282.",
+    "engine_check": {
+     "parent": "parent [2H]C(COc1cc2ncnc(Nc3cccc(C#C)c3)c2cc1OCCOC)OC != oracle parent C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c226",
+    "group": "salt",
+    "smiles": "CC(=O)O.C(N1CCN(CCN(CC(NCc2ccc(cc2)C(NCCC[C@H]2N(C)C(=O)[C@@H](Cc3ccc(cc3)O)NC(CNC(=O)[C@@H](NC([C@@H](NC2=O)CCCN=C(N)N)=O)Cc2cc3c(cc2)cccc3)=O)=O)=O)CCN(CC(O)=O)CC1)CC(O)=O)C(O)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000282.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CN1C(=O)[C@@H](Cc2ccc(O)cc2)NC(=O)CNC(=O)[C@H](Cc2ccc3ccccc3c2)NC(=O)[C@ != oracle parent CN1C(=O)[C@@H](Cc2ccc(O)cc2)NC(=O)CNC(=O)[C@H](Cc2ccc3ccccc3c2)NC(=O)[C@H](CCCN=",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c229",
+    "group": "isotope",
+    "smiles": "[2H]c1ccc(C)c(NC(=O)[C@@H]2CCCCN2CCC)c1C",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000283.",
+    "engine_check": {
+     "parent": "parent [2H]c1ccc(C)c(NC(=O)[C@@H]2CCCCN2CCC)c1C != oracle parent CCCN1CCCC[C@H]1C(=O)Nc1c(C)cccc1C",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c236",
+    "group": "invalid",
+    "smiles": "CC1=C(N2[C@@H]([C@@H](C2=O)NC(=O)[C@@H](C3=CC=CC=C3)N)SC1)C(=O)O.[In+3]",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000286.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNSUPPORTED_METAL) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c243",
+    "group": "salt-duplicate",
+    "smiles": "Cl.n1c(C)nc(cc1Nc1ncc(s1)C(Nc1c(C)cccc1Cl)=O)N1CCN(CCO)CC1",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000289.",
+    "engine_check": {
+     "parent": "parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1.Cl != oracle parent Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c244",
+    "group": "salt",
+    "smiles": "[C@H](N)(C(N[C@H]1CSSC[C@@H](C(=O)N[C@@H]([C@H](O)C)C(N)=O)NC([C@@H](NC(=O)[C@@H](NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC([C@@H](NC1=O)Cc1ccc(cc1)O)=O)CCCCN)C(C)C)=O)=O)Cc1ccc2ccccc2c1.OC=O.OC=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000289.",
+    "engine_check": {
+     "parent": "parent CC(C)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc2ccc( != oracle parent CC(C)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc2ccc(",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c249",
+    "group": "salt",
+    "smiles": "O1c2c(cc(cc2)OC[C@@H]2CNCC[C@H]2c2ccc(cc2)F)OC1.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000290.",
+    "engine_check": {
+     "parent": "parent Cl.Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1 != oracle parent Fc1ccc([C@@H]2CCNC[C@H]2COc2ccc3c(c2)OCO3)cc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c251",
+    "group": "salt-duplicate",
+    "smiles": "c1(cc(c(cc1)O)O)[C@H](CNC)O.OC(=O)C(F)(F)F",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000290.",
+    "engine_check": {
+     "parent": "parent CNC[C@H](O)c1ccc(O)c(O)c1.O=C(O)C(F)(F)F != oracle parent CNC[C@H](O)c1ccc(O)c(O)c1",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c253",
+    "group": "salt",
+    "smiles": "OC(=O)C(F)(F)F.C1CN(c2c(F)cc3c(c2)n(C2CC2)cc(C(O)=O)c3=O)CCN1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000290.",
+    "engine_check": {
+     "parent": "parent O=C(O)C(F)(F)F.O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O != oracle parent O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c254",
+    "group": "labelled",
+    "smiles": "O=C(O)CC[C@@H](C(=O)O)NC(N[C@H](C(O)=O)CCC(=O)N[C@H](CCCNC(=O)CCC(=O)NCCCC[C@H](C(O)=O)NC(=O)[C@H](NC(CC[C@@H](C(O)=O)N1CCN(CCN(CCN(CC1)CC([O-])=O)CC([O-])=O)CC(=O)[O-])=O)CNC(c1ccc(cc1)[Si](C(C)(C)C)(F)C(C)(C)C)=O)C(O)=O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000290.",
+    "engine_check": {
+     "parent": "parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)[O-])CCN(C != oracle parent CC(C)(C)[Si](F)(c1ccc(C(=O)NC[C@@H](NC(=O)CC[C@@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c255",
+    "group": "labelled",
+    "smiles": "C([O-])(CN1CCN(CCN(CC([O-])=O)CCN(CC(=O)[O-])CC1)CC(N1CCN(CCCOc2cc3c(C(NCC(=O)N4[C@H](CC(F)(C4)F)C#N)=O)ccnc3cc2)CC1)=O)=O.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000290.",
+    "engine_check": {
+     "parent": "parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CCN( != oracle parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(CC(",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c257",
+    "group": "labelled",
+    "smiles": "c12ccc(C[C@@H](C(NCCCC[C@H](NC(N[C@@H](CCC(=O)O)C(O)=O)=O)C(=O)O)=O)NC(C3CCC(CNC(CN4CCN(CCN(CC(=O)[O-])CCN(CC4)CC(=O)[O-])CC([O-])=O)=O)CC3)=O)cc2cccc1.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000291.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)NCC2CCC(C(=O)N[C@@H](Cc3ccc4ccccc4c3)C(=O)N != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)[C@H](Cc1ccc2ccccc2c1)NC(=O)C1CCC(CNC(=O)C",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c261",
+    "group": "salt-duplicate",
+    "smiles": "OC=O.OC=O.N(C([C@@H](Cc1cc2c(cc1)cccc2)N)=O)[C@H]1CSSC[C@@H](C(N[C@@H]([C@@H](C)O)C(N)=O)=O)NC([C@@H](NC([C@@H](NC(=O)[C@@H](Cc2c[nH]c3ccccc32)NC(=O)[C@@H](NC1=O)Cc1ccc(cc1)O)CCCCN)=O)C(C)C)=O",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000292.",
+    "engine_check": {
+     "parent": "parent CC(C)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc2ccc( != oracle parent CC(C)[C@@H]1NC(=O)[C@H](CCCCN)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)[C@H](Cc2ccc(",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c262",
+    "group": "salt",
+    "smiles": "C(=O)([C@H](CCc1ccccc1)N[C@@H](C)C(N1[C@H](C(O)=O)C[C@@H]2CCC[C@H]12)=O)OCC.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000292.",
+    "engine_check": {
+     "parent": "parent CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21.Cl != oracle parent CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1[C@H](C(=O)O)C[C@@H]2CCC[C@@H]21",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c265",
+    "group": "salt",
+    "smiles": "C(N(CC)CC)C(=O)Nc1c(C)cccc1C.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000293.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CCN(CC)CC(=O)Nc1c(C)cccc1C != oracle parent CCN(CC)CC(=O)Nc1c(C)cccc1C",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c278",
+    "group": "isotope",
+    "smiles": "[2H]CC(C)NCC(O)COc1ccc(CCOC)c(C)c1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000298.",
+    "engine_check": {
+     "parent": "parent [2H]CC(C)NCC(O)COc1ccc(CCOC)c(C)c1 != oracle parent COCCc1ccc(OCC(O)CNC(C)C)cc1C",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c279",
+    "group": "labelled",
+    "smiles": "C1N([C@H](CCC(N[C@@H](C(N[C@@H](C(=O)N[C@@H](C(O)=O)CCCCNC(CCCCCCC(=O)NCCCC[C@H](NC(=O)N[C@H](C(O)=O)CCC(O)=O)C(=O)O)=O)Cc2ccccc2)=O)Cc2cccc(c2)I)=O)C(=O)O)CCN(CC([O-])=O)CCN(CC([O-])=O)CCN(C1)CC([O-])=O.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000298.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2cccc(I)c2)C(=O)N[C@H](Cc2c != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c280",
+    "group": "labelled-duplicate",
+    "smiles": "c12ccc(OCCCN3CCN(CC3)C(CN3CCN(CCN(CCN(CC([O-])=O)CC3)CC(=O)[O-])CC([O-])=O)=O)cc1c(C(=O)NCC(=O)N1[C@H](CC(C1)(F)F)C#N)ccn2.[177Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000298.",
+    "engine_check": {
+     "parent": "parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)[O-])CCN( != oracle parent N#C[C@H]1CC(F)(F)CN1C(=O)CNC(=O)c1ccnc2ccc(OCCCN3CCN(C(=O)CN4CCN(CC(=O)O)CCN(CC(",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c287",
+    "group": "salt",
+    "smiles": "Cl.C([C@H](CC(=O)N1CCn2c(nnc2C(F)(F)F)C1)N)c1c(c(c(c(c1)F)F)C)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000304.",
+    "engine_check": {
+     "parent": "parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)N2CCn3c(nnc3C(F)(F)F)C2)c1F.Cl != oracle parent Cc1c(F)c(F)cc(C[C@@H](N)CC(=O)N2CCn3c(nnc3C(F)(F)F)C2)c1F",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c288",
+    "group": "isotope",
+    "smiles": "[2H]C(C(=O)O)N(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000304.",
+    "engine_check": {
+     "parent": "parent [2H]C(C(=O)O)N(CCN(CC(=O)O)CC(=O)O)CC(=O)O != oracle parent O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CC(=O)O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c289",
+    "group": "salt",
+    "smiles": "Cl.O=C(N[C@@H](C(O)=O)CCCCNC(CCCCCCC(=O)NCCCC[C@@H](C(O)=O)NC(=O)N[C@H](C(=O)O)CCC(O)=O)=O)[C@H](NC(=O)[C@H](NC(CC[C@H](C(=O)O)N1CCN(CC(=O)O)CCN(CCN(CC(=O)O)CC1)CC(=O)O)=O)Cc1ccc(OC)c(I)c1)Cc1ccccc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000304.",
+    "engine_check": {
+     "parent": "parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C != oracle parent COc1ccc(C[C@@H](NC(=O)CC[C@H](C(=O)O)N2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)C",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c290",
+    "group": "labelled",
+    "smiles": "C1(C[C@H](C#N)N(C1)C(=O)CNC(c1ccnc2c1cc(cc2)N(CCCN1CCN(CC1)C(CN1CCN(CC([O-])=O)CCN(CCN(CC1)CC([O-])=O)CC(=O)[O-])=O)C)=O)(F)F.[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000304.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c291",
+    "group": "salt",
+    "smiles": "OC=O.OC=O.C1CN(CCN(CCN(CC(O)=O)CCN1CC(O)=O)CC(O)=O)CC(O)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000304.",
+    "engine_check": {
+     "parent": "parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1.O=CO.O=CO != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "counterions": "counterions {} != expected {'FORMATE': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c297",
+    "group": "salt-duplicate",
+    "smiles": "C1[C@H](C([C@H](C)[C@H]([C@@](C)([C@H](OC([C@@H]([C@@H](O[C@@H]2O[C@@H](C)[C@H](O)[C@](OC)(C2)C)[C@H](C)[C@H]([C@]1(C)OC)O[C@@H]1O[C@H](C)C[C@H](N(C)C)[C@H]1O)C)=O)CC)O)O)=O)C.Cl",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000307.",
+    "engine_check": {
+     "parent": "parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@ != oracle parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c300",
+    "group": "salt-duplicate",
+    "smiles": "OC=O.c1(ccc(Nc2ncnc3cc(OC)c(cc32)OCCCN2CCOCC2)cc1Cl)F",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000308.",
+    "engine_check": {
+     "parent": "parent COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1.O=CO != oracle parent COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c301",
+    "group": "isotope",
+    "smiles": "[2H]C1C[C@@H](C(=O)O)N(C(=O)[C@H](CCCCN)N[C@@H](CCc2ccccc2)C(=O)O)C1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000308.",
+    "engine_check": {
+     "parent": "parent [2H]C1C[C@@H](C(=O)O)N(C(=O)[C@H](CCCCN)N[C@@H](CCc2ccccc2)C(=O)O)C1 != oracle parent NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c303",
+    "group": "salt",
+    "smiles": "Cl.N1(CC(O)=O)CCN(CC(=O)O)CCN(CCN(CC1)CC(=O)O)CC(N1CCN(CC1)CCCN(C)c1cc2c(C(=O)NCC(N3[C@H](C#N)CC(F)(F)C3)=O)ccnc2cc1)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000308.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O) != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c310",
+    "group": "salt-duplicate",
+    "smiles": "C1[C@](C)([C@@H](O)[C@@H](O[C@H]1O[C@H]1[C@@H]([C@@H](O[C@H]2[C@@H]([C@@H](N(C)C)C[C@@H](C)O2)O)[C@](C[C@@H](C)C(=O)[C@H](C)[C@@H](O)[C@]([C@@H](CC)OC(=O)[C@@H]1C)(C)O)(C)OC)C)C)OC.Cl",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000310.",
+    "engine_check": {
+     "parent": "parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@ != oracle parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c311",
+    "group": "isotope",
+    "smiles": "O=C(O)CC[C@@H](NC(=O)[15NH][C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000014, RZ-000244, so it is registered as a new parent flagged as a stereo relative of RZ-000014, RZ-000244.",
+    "engine_check": {
+     "parent": "parent O=C(O)CC[C@@H](NC(=O)[15NH][C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O != oracle parent O=C(O)CC[C@@H](NC(=O)N[C@@H](CCCCNC(=O)c1ccc(F)nc1)C(=O)O)C(=O)O",
+     "isotopes": "isotopes {} != expected {('N', 15): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c312",
+    "group": "salt-duplicate",
+    "smiles": "Clc1ccc(cc1Cl)[C@@H]1CC[C@H](NC)c2ccccc12.OC=O",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000310.",
+    "engine_check": {
+     "parent": "parent CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21.O=CO != oracle parent CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c315",
+    "group": "salt",
+    "smiles": "OC=O.C(c1cc(O)c(O)cc1)[C@@H](C(O)=O)N",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000312.",
+    "engine_check": {
+     "parent": "parent N[C@@H](Cc1ccc(O)c(O)c1)C(=O)O.O=CO != oracle parent N[C@@H](Cc1ccc(O)c(O)c1)C(=O)O",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c318",
+    "group": "salt",
+    "smiles": "C(CCCCCC(=O)NCCCC[C@@H](C(O)=O)NC(=O)N[C@H](C(=O)O)CCC(O)=O)C(NCCCC[C@H](C(O)=O)NC(=O)[C@@H](Cc1ccccc1)NC(=O)[C@H](NC(CC[C@H](C(O)=O)N1CCN(CCN(CC(O)=O)CCN(CC1)CC(O)=O)CC(=O)O)=O)Cc1cc(ccc1)I)=O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000313.",
+    "engine_check": {
+     "parent": "parent Cl.O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1 != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c322",
+    "group": "salt-duplicate",
+    "smiles": "C(c1ccc(Cl)cc1)(CN)CC(=O)O.Cl",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000314.",
+    "engine_check": {
+     "parent": "parent Cl.NCC(CC(=O)O)c1ccc(Cl)cc1 != oracle parent NCC(CC(=O)O)c1ccc(Cl)cc1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c325",
+    "group": "labelled",
+    "smiles": "c1(C[C@H](C(=O)N[C@@H](C(N[C@H](CCCCNC(CCCCCCC(NCCCC[C@H](NC(=O)N[C@@H](CCC(O)=O)C(O)=O)C(O)=O)=O)=O)C(=O)O)=O)Cc2ccccc2)NC(CC[C@@H](N2CCN(CCN(CCN(CC([O-])=O)CC2)CC([O-])=O)CC(=O)[O-])C(O)=O)=O)cc(c(O)cc1)I.[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000316.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN([C@H](CCC(=O)N[C@H](Cc2ccc(O)c(I)c2)C(=O)N[C@H](C != oracle parent O=C(O)CC[C@H](NC(=O)N[C@@H](CCCCNC(=O)CCCCCCC(=O)NCCCC[C@@H](NC(=O)[C@@H](Cc1ccc",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c328",
+    "group": "salt-duplicate",
+    "smiles": "c12c(cn(c2cccc1)C)-c1ccnc(Nc2cc(c(N(C)CCN(C)C)cc2OC)NC(=O)C=C)n1.OC(=O)C(F)(F)F",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000316.",
+    "engine_check": {
+     "parent": "parent C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C.O=C(O)C(F)(F)F != oracle parent C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c330",
+    "group": "labelled-duplicate",
+    "smiles": "FC1(CN([C@@H](C1)C#N)C(CNC(=O)c1ccnc2ccc(N(CCCN3CCN(C(CN4CCN(CCN(CC([O-])=O)CCN(CC4)CC(=O)[O-])CC(=O)[O-])=O)CC3)C)cc12)=O)F.[Lu+3]",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000316.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Lu', None)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c338",
+    "group": "invalid",
+    "smiles": "Cc1cccc(C(C)(C)O)c1CC[C@@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1.OS(=O)(=O)C",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000321.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c342",
+    "group": "salt",
+    "smiles": "OC=O.c1cc(ccc1)[C@H](N)C(=O)N[C@H]1C(N2[C@H]1SC(C)([C@H]2C(O)=O)C)=O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000322.",
+    "engine_check": {
+     "parent": "parent CC1(C)S[C@H]2[C@@H](NC(=O)[C@@H](N)c3ccccc3)C(=O)N2[C@@H]1C(=O)O.O=CO != oracle parent CC1(C)S[C@H]2[C@@H](NC(=O)[C@@H](N)c3ccccc3)C(=O)N2[C@@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'FORMATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c343",
+    "group": "invalid",
+    "smiles": "CCCN1CCCC[C@H]1C(=O)NC2=C(C=CC=C2C)C.OS(=O)(=O)C",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000322.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c346",
+    "group": "labelled",
+    "smiles": "C1CN(CCN(CC([O-])=O)CCN(CC(N2CCN(CC2)CCCN(c2cc3c(C(=O)NCC(N4[C@H](C#N)CC(F)(C4)F)=O)ccnc3cc2)C)=O)CCN1CC([O-])=O)CC(=O)[O-].[225Ac+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000324.",
+    "engine_check": {
+     "parent": "parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)[O-])CCN(CC(=O)[O-])CCN(CC(=O)[O-])CC2)CC1)c1ccc2n != oracle parent CN(CCCN1CCN(C(=O)CN2CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC2)CC1)c1ccc2nccc(C(=O)",
+     "metal": "metal None != expected ('Ac', 225)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c347",
+    "group": "salt-duplicate",
+    "smiles": "[Na+].O(c1ccccc1C(=O)[O-])C(=O)C",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000324.",
+    "engine_check": {
+     "parent": "parent CC(=O)Oc1ccccc1C(=O)[O-].[Na+] != oracle parent CC(=O)Oc1ccccc1C(=O)O",
+     "counterions": "counterions {} != expected {'SODIUM': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c348",
+    "group": "salt",
+    "smiles": "O=C([C@H](N)c1ccc(O)cc1)N[C@H]1[C@H]2SC(C)(C)[C@@H](N2C1=O)C(O)=O.CC(=O)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000324.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O != oracle parent CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c361",
+    "group": "labelled",
+    "smiles": "C(N1CCN(CCN(CCN(CC1)CC(=O)[O-])CC(O)=O)CC([O-])=O)C(=O)[O-].[177Lu+3]",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000328.",
+    "engine_check": {
+     "parent": "parent O=C([O-])CN1CCN(CC(=O)[O-])CCN(CC(=O)O)CCN(CC(=O)[O-])CC1.[177Lu+3] != oracle parent O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "metal": "metal None != expected ('Lu', 177)",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c371",
+    "group": "salt-duplicate",
+    "smiles": "c12c3c(ccc2C[C@H]2N(CC[C@@]41[C@@]2(O)CCC([C@@H]4O3)=O)C)OC.Cl",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000331.",
+    "engine_check": {
+     "parent": "parent COc1ccc2c3c1O[C@H]1C(=O)CC[C@@]4(O)[C@@H](C2)N(C)CC[C@]314.Cl != oracle parent COc1ccc2c3c1O[C@H]1C(=O)CC[C@@]4(O)[C@@H](C2)N(C)CC[C@]314",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c372",
+    "group": "salt",
+    "smiles": "c1cc([C@H]([C@H](C)NC)O)ccc1.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000331.",
+    "engine_check": {
+     "parent": "parent CN[C@@H](C)[C@H](O)c1ccccc1.O=C(O)C(F)(F)F != oracle parent CN[C@@H](C)[C@H](O)c1ccccc1",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c375",
+    "group": "salt",
+    "smiles": "OC(=O)C(F)(F)F.OC(=O)C(F)(F)F.N(C(=O)[C@H]1NC([C@@H](NC(=O)[C@@H](NC(=O)[C@H](NC([C@@H](NC(=O)[C@@H](CSSC1)NC(=O)[C@H](Cc1ccc(cc1C)Cl)NC(=O)CN1CCN(CC(O)=O)CCN(CCN(CC1)CC(O)=O)CC(O)=O)Cc1ccc(NC(=O)[C@H]2NC(=O)NC(=O)C2)cc1)=O)Cc1ccc(cc1)NC(=O)N)CCCCN)[C@H](O)C)=O)[C@@H](C(=O)N)Cc1ccc(cc1)O",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000333.",
+    "engine_check": {
+     "parent": "parent Cc1cc(Cl)ccc1C[C@H](NC(=O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1)C(=O)N[C@@H != oracle parent Cc1cc(Cl)ccc1C[C@H](NC(=O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1)C(=O)N[C@@H",
+     "counterions": "counterions {} != expected {'TFA': 2}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c376",
+    "group": "invalid",
+    "smiles": "CN1CCN(C2=Nc3cc(F)ccc3Nc3ccccc32)CC1.CCN(CC)CC",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000333.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c377",
+    "group": "isotope",
+    "smiles": "[2H]C1=C[C@H](O)[C@@H]2Oc3c(O)ccc4c3[C@@]23CCN(C)[C@H](C4)[C@H]13",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000333.",
+    "engine_check": {
+     "parent": "parent [2H]C1=C[C@H](O)[C@@H]2Oc3c(O)ccc4c3[C@@]23CCN(C)[C@H](C4)[C@H]13 != oracle parent CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5",
+     "isotopes": "isotopes {} != expected {('H', 2): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c380",
+    "group": "salt",
+    "smiles": "CC(=O)O.c1(CC(NCC(c2cc(NC=O)c(O)cc2)O)C)ccc(OC)cc1",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000333.",
+    "engine_check": {
+     "parent": "parent CC(=O)O.COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1 != oracle parent COc1ccc(CC(C)NCC(O)c2ccc(O)c(NC=O)c2)cc1",
+     "counterions": "counterions {} != expected {'ACETATE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c381",
+    "group": "salt",
+    "smiles": "c1c2c3c([nH]c2ccc1)cccc3OCC(O)CNCCOc1c(cccc1)OC.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000333.",
+    "engine_check": {
+     "parent": "parent COc1ccccc1OCCNCC(O)COc1cccc2[nH]c3ccccc3c12.O=C(O)C(F)(F)F != oracle parent COc1ccccc1OCCNCC(O)COc1cccc2[nH]c3ccccc3c12",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c382",
+    "group": "isotope",
+    "smiles": "CCCCCC1=NC2(CCCC2)C(=O)N1Cc1ccc(-c2ccccc2-c2nn[nH]n2)[13cH]c1",
+    "expected": "NEW_LABELLED_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. It is a stereoisomer of RZ-000256, so it is registered as a new parent flagged as a stereo relative of RZ-000256.",
+    "engine_check": {
+     "parent": "parent CCCCCC1=NC2(CCCC2)C(=O)N1Cc1ccc(-c2ccccc2-c2nn[nH]n2)[13cH]c1 != oracle parent CCCCCC1=NC2(CCCC2)C(=O)N1Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1",
+     "isotopes": "isotopes {} != expected {('C', 13): 1}",
+     "form_type": "form type BASE != expected LABELLED"
+    }
+   },
+   {
+    "id": "c383",
+    "group": "salt",
+    "smiles": "C1N([C@H](c2ccccc2)c2ccc(cc2)Cl)CCN(C1)CCOCC(=O)O.Cl",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000333.",
+    "engine_check": {
+     "parent": "parent Cl.O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1 != oracle parent O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c385",
+    "group": "salt",
+    "smiles": "c1c(ccc(C(c2ccccc2)N2CCN(CCOCC(O)=O)CC2)c1)Cl.OC(=O)C(F)(F)F",
+    "expected": "NEW_SALT_FORM",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000334.",
+    "engine_check": {
+     "parent": "parent O=C(O)C(F)(F)F.O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1 != oracle parent O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1",
+     "counterions": "counterions {} != expected {'TFA': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c392",
+    "group": "salt-duplicate",
+    "smiles": "Cl.O=C1[C@H](C)C[C@@](C)(OC)[C@H](O[C@H]2[C@@H]([C@H](C[C@@H](C)O2)N(C)C)O)[C@H]([C@H](O[C@H]2C[C@]([C@@H](O)[C@@H](O2)C)(OC)C)[C@H](C(O[C@H](CC)[C@](C)([C@H](O)[C@H]1C)O)=O)C)C",
+    "expected": "DUPLICATE",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000338.",
+    "engine_check": {
+     "parent": "parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@ != oracle parent CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@",
+     "counterions": "counterions {} != expected {'CHLORIDE': 1}",
+     "form_type": "form type BASE != expected SALT"
+    }
+   },
+   {
+    "id": "c393",
+    "group": "invalid",
+    "smiles": "CCC(CC)O[C@@H]1C=C(C[C@@H]([C@H]1NC(=O)C)N)C(=O)OCC.CCN(CC)CC",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000338.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   },
+   {
+    "id": "c397",
+    "group": "invalid",
+    "smiles": "CCCCc1nc2c(C)cc(-c3nc4ccccc4n3C)cc2n1Cc1ccc(-c2ccccc2C(=O)O)cc1.CCN(CC)CC",
+    "expected": "REJECTED",
+    "got": "NEW_PARENT",
+    "reason": "No registered parent has this structure. Registered as new parent RZ-000341.",
+    "engine_check": {
+     "rejection": "expected a rejection (UNKNOWN_FRAGMENT) but the structure was accepted"
+    }
+   }
+  ]
+ },
+ "backend": {
+  "metrics": {
+   "cases": 309,
+   "accuracy": 1.0,
+   "duplicate_tp": 84,
+   "duplicate_fp": 0,
+   "duplicate_fn": 0,
+   "duplicate_precision": 1.0,
+   "duplicate_recall": 1.0,
+   "stereo_cases": 40,
+   "stereo_wrongly_merged": 0,
+   "invalid_cases": 27,
+   "invalid_rejected_with_reason": 27,
+   "idempotency_checked": 0,
+   "idempotency_failures": 0
+  },
+  "duplicate_precision_ci": [
+   0.9562667346678565,
+   0.9999999999999999
+  ],
+  "duplicate_recall_ci": [
+   0.9562667346678565,
+   0.9999999999999999
+  ],
+  "by_group": {
+   "duplicate": {
+    "cases": 56,
+    "correct": 56
+   },
+   "invalid": {
+    "cases": 27,
+    "correct": 27
+   },
+   "isotope": {
+    "cases": 20,
+    "correct": 20
+   },
+   "labelled": {
+    "cases": 22,
+    "correct": 22
+   },
+   "labelled-duplicate": {
+    "cases": 9,
+    "correct": 9
+   },
+   "near-miss": {
+    "cases": 45,
+    "correct": 45
+   },
+   "new": {
+    "cases": 19,
+    "correct": 19
+   },
+   "salt": {
+    "cases": 52,
+    "correct": 52
+   },
+   "salt-duplicate": {
+    "cases": 19,
+    "correct": 19
+   },
+   "stereo": {
+    "cases": 40,
+    "correct": 40
+   }
+  },
+  "duplicates_predicted_by_expected_group": {},
+  "stereo_wrongly_merged_by_kind": {
+   "E/Z": {
+    "cases": 4,
+    "wrongly_merged": 0
+   },
+   "R/S": {
+    "cases": 36,
+    "wrongly_merged": 0
+   }
+  },
+  "confusion": {},
+  "failures": []
+ },
+ "oracle_fallback_used": 412
+}

@@ -1,0 +1,141 @@
+{
+ "created_utc": "2026-11-28T18:44:03+00:00",
+ "git": {
+  "head": "fbb0b308c1f4982048c87de56478daa661a30eb2",
+  "branch": "team-a/rdkit-chemistry",
+  "status": [
+   " M .gitignore",
+   " M services/compound-registrar/requirements.txt",
+   "?? CLAUDE.md",
+   "?? DECISIONS.md",
+   "?? PROJECT_STATE.md",
+   "?? data/compound-registrar/",
+   "?? reference/",
+   "?? services/compound-registrar/app/chemistry/rdkit_engine/",
+   "?? services/compound-registrar/scripts/baseline_engine.py",
+   "?? services/compound-registrar/scripts/benchmark_registration.py",
+   "?? services/compound-registrar/scripts/eval_common.py",
+   "?? services/compound-registrar/scripts/evaluate_challenge.py",
+   "?? services/compound-registrar/scripts/evaluate_engine.py",
+   "?? services/compound-registrar/scripts/evaluate_registration.py",
+   "?? services/compound-registrar/scripts/evaluate_similarity.py",
+   "?? services/compound-registrar/scripts/freeze_evaluation.py",
+   "?? services/compound-registrar/scripts/generate_challenge.py",
+   "?? services/compound-registrar/tests/test_evaluation_harness.py",
+   "?? services/compound-registrar/tests/test_rdkit_engine.py",
+   "?? services/compound-registrar/tests/test_rdkit_isotopes.py",
+   "?? services/compound-registrar/tests/test_rdkit_similarity.py",
+   "?? services/compound-registrar/tests/test_rdkit_stage1.py",
+   "?? services/compound-registrar/tests/test_rdkit_stereo.py"
+  ],
+  "tracked_diff_sha256": "6fe9f8e120a74541fc7e74fe3cfeaec5481f98216c4afa8c91c1980534ea4d2a"
+ },
+ "system_under_test": {
+  "files": {
+   "contracts/compound.schema.json": "fa4eb22eca6cc82ed0234dc2ffec7d5e2084ff7844cc628e252db0bf6a5c9322",
+   "services/compound-registrar/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "services/compound-registrar/app/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "services/compound-registrar/app/api/deps.py": "cbc06da0d30cbf4411f4dfa114057a771b201cc76495648b605fa7d6219ded5c",
+   "services/compound-registrar/app/api/envelope.py": "220b3d4b40906126a6e7ba6a843d917b706a576c9e232d289f3994aef29762cf",
+   "services/compound-registrar/app/api/errors.py": "2f584dbfccf4e7b170f5e52e1b8cb9580772b9518519feb5a577585b79872c9f",
+   "services/compound-registrar/app/api/middleware.py": "b24eeeb6fcde7f7f472f635743f05fa4cd2ff4c2bfa5ac399ab97d3a4ec498ee",
+   "services/compound-registrar/app/api/routes/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "services/compound-registrar/app/api/routes/compounds.py": "a4e713eb12bc7c890620fbfc12b554549cbf43fdf64059453158461671beaf89",
+   "services/compound-registrar/app/api/routes/health.py": "564160202d4a4361ea6c165543f6b15f9c86d17459f7db5a1a106b15693ad580",
+   "services/compound-registrar/app/api/routes/register.py": "43056642f71213c55c69d7570ec804332b62450171d21324cf3ad2815efad426",
+   "services/compound-registrar/app/api/routes/search.py": "6209ef33cc53a80052451edaa901f3e076d1abc9c156c99136d61cc44742bc20",
+   "services/compound-registrar/app/api/routes/validate.py": "a7b52994d4332c294180d6f097c0ac5d22e984ada35e75a1f4bfd06099ce610d",
+   "services/compound-registrar/app/auth/__init__.py": "5ce089f388246a9c14b4ec0ac03514ecc3b95f4cd67930231616c56abe120e6f",
+   "services/compound-registrar/app/auth/rbac.py": "d6f7f0a252dc14284d5d256a6f4c6bac75c62e6641117a6012d846cf02053153",
+   "services/compound-registrar/app/auth/tokens.py": "f7357f098af659b10f6ea5bfce019b76ab05b2dbe15e47df831a777f00643371",
+   "services/compound-registrar/app/chemistry/__init__.py": "be36e99cf8d91f0fd7dc009af624a081dafbe53d6efd2e2b77d2e1617fc342a4",
+   "services/compound-registrar/app/chemistry/interface.py": "86fb81df2f80551813b5b98399f1b66bb079c663bd3d81e86dd6a5f53b927fc8",
+   "services/compound-registrar/app/chemistry/mock_engine.py": "155c51c6ed4d08648027ad60358a62ea885eb2135607cab598d625be9385f17c",
+   "services/compound-registrar/app/chemistry/mock_similarity.py": "8975aaf57c0ee79111c5529fa2dcadb4c0d49a39d9d8b23cb971624954cb20b8",
+   "services/compound-registrar/app/chemistry/rdkit_engine/__init__.py": "7a61098f44f88d91e3dd13fc833873d4043ae7bf1df5e82d470e19f485c0ca41",
+   "services/compound-registrar/app/chemistry/rdkit_engine/engine.py": "31f93c744eeab507e0b380927726ec55f88699c037fdd27890f406a689e790b0",
+   "services/compound-registrar/app/chemistry/rdkit_engine/fragments.py": "7ce68df51f8fe7e0f07a8f4e5ef2c3b8a7320a089654482889c477b46a3c1df6",
+   "services/compound-registrar/app/chemistry/rdkit_engine/isotopes.py": "9debd4056a0daa190c1a8a5b80d0ece64ea864d667ae7fe8938c2b6b497fcf65",
+   "services/compound-registrar/app/chemistry/rdkit_engine/parsing.py": "d66d6d5eadb596b279fbb1ac3da3bc759bdb0cea10ff482652bc57858de80825",
+   "services/compound-registrar/app/chemistry/rdkit_engine/properties.py": "43aa1ef147199ab47fb99d2569f3067bc055c899aa9e463ca76c66afd91ce67f",
+   "services/compound-registrar/app/chemistry/rdkit_engine/similarity.py": "c24f3c60d71c90ced007da3a7f54f779be95633a16c8fd52f1e4e8d071b7bfc4",
+   "services/compound-registrar/app/chemistry/rdkit_engine/standardise.py": "9c39fbba4846b2c478a1c3dcc0c681d9c090d0274225fd97125e7f9000bc710d",
+   "services/compound-registrar/app/chemistry/rdkit_engine/stereo.py": "797e689cbd912b47e7d6f1beed5ae5159aa9c845ed2c0fc75eb4e352aab433b5",
+   "services/compound-registrar/app/config.py": "d8b7192b848299f2473aba6c7277e311b73ec983d7a3040fd5e6a69446569781",
+   "services/compound-registrar/app/db/__init__.py": "6d970a5f7f7570a670639d3aa90aa0482ea47c141b34dc9362ba485e58aaea38",
+   "services/compound-registrar/app/db/database.py": "9cb0eb95390316449608637c891818977c6ae757d296085fb7970f18e4755dce",
+   "services/compound-registrar/app/db/ids.py": "994cfe9aad032dd4429bfcb6ef377b4896eda8b1332edf49ecf0a4fd0f421944",
+   "services/compound-registrar/app/db/models.py": "9b649b13b99f81dd92427eca0925e1c06162a0225ca33a74cf26e4df9333be82",
+   "services/compound-registrar/app/db/repository.py": "675399ab21daab8d9fae2f6dce202e685064ee57f41f2465a0ddfdcb2155f671",
+   "services/compound-registrar/app/logging_setup.py": "72e8c69b1c56fa8c72576b9e5b148d3a4d11cc7c3d6f293c43893e6751999c00",
+   "services/compound-registrar/app/main.py": "ec1159f8bc7d13dfbeaa915755d5368f735fd6e6d2b5973fd8e0a77c10fef8ad",
+   "services/compound-registrar/app/schemas/__init__.py": "8cd23ea63e0ed447a0d74248361f77ec7966aae669de751d5fbece281dc2f461",
+   "services/compound-registrar/app/schemas/common.py": "f9ceb9b5c9a5336868c12f829a67ff29f5044744f00fb0414e762b1e9b816ed6",
+   "services/compound-registrar/app/schemas/compound.py": "7a4df2a8c0180c79b646a7e00d254eb0b354f934779b88736f965228c8310d24",
+   "services/compound-registrar/app/schemas/envelope.py": "18305d9fc292512ff3b97b2ae540f2a8524ad25db7ecb317bb9cb6150ea98e70",
+   "services/compound-registrar/app/schemas/requests.py": "0751106f3bf4497239cb9f0cadcec5ede43ac2bac2568a83245a7d957962ce3d",
+   "services/compound-registrar/app/schemas/results.py": "f458d9af2164d5b14458bdc53e2cddc6dc7c561f0beebabb3162afa7efb0a436",
+   "services/compound-registrar/app/services/__init__.py": "fb99f2a3075d896b1388545410bb1c577cf004243421c7b30c0e54cd0ffc5c8c",
+   "services/compound-registrar/app/services/registration.py": "052f5e4fde01d677c248763efa51eee28d4ea7831bd327c6be3738057a41f589",
+   "services/compound-registrar/app/services/similarity.py": "c4994c33a9edead2f3f9c2b6f58b6fe1da7dabe9823ca2c104030dd2250baf9c",
+   "services/compound-registrar/requirements-dev.txt": "0ddee6eada58ed11826bc68f63be8849ce23870a88dc9001170a44b324509822",
+   "services/compound-registrar/requirements.txt": "ee3439f26e5204b4432abc89b8152c7ad3e3071114eccc50197e34e7c0abe5b6"
+  },
+  "digest": "b5468bd16b1f0e8ffa72bc79948e57b8e85e13df44dd964817f2b11572b2ac83"
+ },
+ "harness_files_informational": {
+  "services/compound-registrar/scripts/baseline_engine.py": "7f3b322da60495674bac877be9bdb1ceb559be2b523682c71022b4845b85406c",
+  "services/compound-registrar/scripts/benchmark_registration.py": "438d73b17ca20d0e2c101ed2d387ae210620abb1b1caccadb5755fdf7ebabf78",
+  "services/compound-registrar/scripts/benchmark_similarity.py": "fcbe52e8f3e8e2938ff055f7a6d07848676f1e1a90a98d63be904c68b37a575c",
+  "services/compound-registrar/scripts/eval_common.py": "9bf14eba425dfa82d14c27ea618fc105c51adc9f19174d95891ae3e8fba475a0",
+  "services/compound-registrar/scripts/evaluate.py": "6b9442a674c8de5d13feac951f5d2a0b1286fcc7b47ecf823b3b5f06c2e3ba18",
+  "services/compound-registrar/scripts/evaluate_challenge.py": "cc1d5b9533993f57f15de367b8bc1de9d9d19a640c55a26a08a0a5cb4a5c1dbf",
+  "services/compound-registrar/scripts/evaluate_engine.py": "a1afa24ab2898d21885628045d078083b2ef1bcefc259dc8d650d4eb01d349d4",
+  "services/compound-registrar/scripts/evaluate_registration.py": "519cafcb142fc10cf2349f1fe511dcc83d5e6ac1a2329fbb520506b4ea4d6b8c",
+  "services/compound-registrar/scripts/evaluate_similarity.py": "cbaee082c26668ce2db61e8dee574ff7b75adb9e2ccb5324c497188ca1bfb74c",
+  "services/compound-registrar/scripts/freeze_evaluation.py": "fb9a3825bdf9c5962d2aabdd25c97da6156f32440754deeedf3b42059aa4cbc9",
+  "services/compound-registrar/scripts/generate_challenge.py": "b63619fc2354140b34e99b9069e88fe9b90caefebc8098e3e5191fa00d12f69c",
+  "services/compound-registrar/scripts/make_dev_token.py": "0d48c1e66a4e971c96dc9066002678761789b18342cf286ef6e1b2d6c9bb9420"
+ },
+ "environment": {
+  "python": "3.11.9",
+  "rdkit": "2025.09.2",
+  "platform": "Windows-10-10.0.26300-SP0"
+ },
+ "configuration": {
+  "engine_version": "rdkit-2025.09.2",
+  "index_version": "morgan-r2-2048-chiral-tanimoto",
+  "morgan": {
+   "radius": 2,
+   "fp_size": 2048,
+   "include_chirality": true,
+   "similarity": "Tanimoto"
+  },
+  "parameters": {
+   "invariance_redraws": 5,
+   "redraw_seed": 20261128,
+   "latency_seed": 7,
+   "latency_queries": 200,
+   "latency_warmup": 10,
+   "top_k": 10,
+   "challenge_seed": 20261201
+  },
+  "internal_targets": {
+   "reason_code_accuracy": 1.0,
+   "component_accuracy": 1.0,
+   "atom_order_invariance": 1.0,
+   "isotope_parent_equals_unlabelled": 1.0,
+   "exact_parent_rank1": 0.99
+  }
+ },
+ "data": {
+  "ref": "origin/team-a/registrar-data",
+  "commit": "04d25e2711f7d9bfe08030b78da5a960f1c83ffb",
+  "dir": null,
+  "sha256": {
+   "labelled.jsonl": "7f5a101e81295ad8871f5b1f46dbbb5e5f8a49e0dfb389bc7e51ca458f2e5340",
+   "reference.smi": "456054990318bd37c9158a86a8731265ac03a47934384426a556fca4c1971d6c",
+   "reference_parents.csv": "bab43482a282e4c34fbe6743b0b2ff28750b2590e9451cfaef30d1d25025fd71"
+  }
+ }
+}

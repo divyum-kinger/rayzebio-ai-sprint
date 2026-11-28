@@ -1,0 +1,271 @@
+{
+ "engine": "rdkit-2025.09.2",
+ "split": "all",
+ "items": 402,
+ "by_basis": {
+  "consistency": {
+   "items": 19,
+   "passed": 19
+  },
+  "independent": {
+   "items": 373,
+   "passed": 373
+  },
+  "limitation": {
+   "items": 10,
+   "passed": 1
+  }
+ },
+ "by_family": [
+  {
+   "basis": "consistency",
+   "family": "isotope_parent",
+   "items": 9,
+   "passed": 9
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_position",
+   "items": 5,
+   "passed": 5
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_with_metal",
+   "items": 1,
+   "passed": 1
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_with_salt",
+   "items": 1,
+   "passed": 1
+  },
+  {
+   "basis": "consistency",
+   "family": "zwitterion",
+   "items": 3,
+   "passed": 3
+  },
+  {
+   "basis": "independent",
+   "family": "approved_salt",
+   "items": 24,
+   "passed": 24
+  },
+  {
+   "basis": "independent",
+   "family": "cis_trans_ring",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "explicit_h",
+   "items": 20,
+   "passed": 20
+  },
+  {
+   "basis": "independent",
+   "family": "ionic_salt",
+   "items": 5,
+   "passed": 5
+  },
+  {
+   "basis": "independent",
+   "family": "kekule",
+   "items": 40,
+   "passed": 40
+  },
+  {
+   "basis": "independent",
+   "family": "meso",
+   "items": 4,
+   "passed": 4
+  },
+  {
+   "basis": "independent",
+   "family": "redraw",
+   "items": 120,
+   "passed": 120
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_double_bond",
+   "items": 8,
+   "passed": 8
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_enantiomer",
+   "items": 40,
+   "passed": 40
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_one_centre",
+   "items": 40,
+   "passed": 40
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_partly_specified",
+   "items": 40,
+   "passed": 40
+  },
+  {
+   "basis": "independent",
+   "family": "unapproved_fragment",
+   "items": 30,
+   "passed": 30
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_covalent_metal",
+   "items": 1,
+   "passed": 0
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_isotope_stereo",
+   "items": 1,
+   "passed": 0
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_resonance",
+   "items": 3,
+   "passed": 1
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_tautomer",
+   "items": 5,
+   "passed": 0
+  }
+ ],
+ "failures": [
+  {
+   "id": "x385",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "Oc1ccccn1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "O=c1cccc[nH]1"
+   },
+   "rationale": "2-hydroxypyridine and 2-pyridone are tautomers of one compound; tautomers are not normalised (DECISIONS.md).",
+   "problem": "parents differ: Oc1ccccn1 vs O=c1cccc[nH]1"
+  },
+  {
+   "id": "x386",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "OC(C)=C",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(C)=O"
+   },
+   "rationale": "Enol and keto forms of acetone are tautomers; not normalised.",
+   "problem": "parents differ: C=C(C)O vs CC(C)=O"
+  },
+  {
+   "id": "x387",
+   "family": "limit_isotope_stereo",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "[2H][C@H](F)Cl",
+   "expected": {
+    "kind": "different_parent_same_stereo_key",
+    "ref": "[2H][C@@H](F)Cl"
+   },
+   "rationale": "The two CHD(F)Cl enantiomers differ only by isotope; the parent drops isotopes and their stereo (decision #9 limit).",
+   "problem": "parents are identical (merged)"
+  },
+  {
+   "id": "x388",
+   "family": "limit_covalent_metal",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "CC(=O)O[Lu]",
+   "expected": {
+    "kind": "components",
+    "ref": "CC(=O)O",
+    "metal": [
+     "Lu",
+     null
+    ],
+    "form_type": "LABELLED"
+   },
+   "rationale": "A covalently drawn Lu is rejected, not modelled (coordination is out of scope); ideally it would be read as a Lu complex.",
+   "problem": "rejected (INVALID_STRUCTURE): Lu is bonded to other atoms in this fragment; coordination is not modelled, so a metal must be written as a se"
+  },
+  {
+   "id": "x398",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "Oc1ccncc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "O=c1cc[nH]cc1"
+   },
+   "rationale": "4-hydroxypyridine and 4-pyridone are tautomers; not normalised.",
+   "problem": "parents differ: Oc1ccncc1 vs O=c1cc[nH]cc1"
+  },
+  {
+   "id": "x399",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "CC(O)=N",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(N)=O"
+   },
+   "rationale": "Imidic acid and amide tautomers; not normalised.",
+   "problem": "parents differ: CC(=N)O vs CC(N)=O"
+  },
+  {
+   "id": "x400",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "Nc1nc2[nH]cnc2c(O)n1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "Nc1nc2[nH]cnc2c(=O)[nH]1"
+   },
+   "rationale": "Guanine enol and keto tautomers; not normalised.",
+   "problem": "parents differ: Nc1nc(O)c2nc[nH]c2n1 vs Nc1nc2[nH]cnc2c(=O)[nH]1"
+  },
+  {
+   "id": "x401",
+   "family": "limit_resonance",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "C[S+](C)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CS(C)=O"
+   },
+   "rationale": "Charge-separated and double-bond sulfoxide drawings are one compound; the Uncharger does not convert one into the other.",
+   "problem": "parents differ: C[S+](C)[O-] vs CS(C)=O"
+  },
+  {
+   "id": "x402",
+   "family": "limit_resonance",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "C[P+](C)(C)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CP(C)(C)=O"
+   },
+   "rationale": "Phosphine oxide: charge-separated and double-bond drawings.",
+   "problem": "parents differ: C[P+](C)(C)[O-] vs CP(C)(C)=O"
+  }
+ ]
+}

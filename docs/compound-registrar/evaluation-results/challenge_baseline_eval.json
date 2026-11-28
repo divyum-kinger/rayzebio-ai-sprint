@@ -1,0 +1,1045 @@
+{
+ "engine": "baseline-naive-canonical-smiles",
+ "split": "eval",
+ "items": 301,
+ "by_basis": {
+  "consistency": {
+   "items": 15,
+   "passed": 1
+  },
+  "independent": {
+   "items": 280,
+   "passed": 236
+  },
+  "limitation": {
+   "items": 6,
+   "passed": 2
+  }
+ },
+ "by_family": [
+  {
+   "basis": "consistency",
+   "family": "isotope_parent",
+   "items": 7,
+   "passed": 0
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_position",
+   "items": 4,
+   "passed": 1
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_with_salt",
+   "items": 1,
+   "passed": 0
+  },
+  {
+   "basis": "consistency",
+   "family": "zwitterion",
+   "items": 3,
+   "passed": 0
+  },
+  {
+   "basis": "independent",
+   "family": "approved_salt",
+   "items": 18,
+   "passed": 0
+  },
+  {
+   "basis": "independent",
+   "family": "cis_trans_ring",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "explicit_h",
+   "items": 15,
+   "passed": 15
+  },
+  {
+   "basis": "independent",
+   "family": "ionic_salt",
+   "items": 3,
+   "passed": 0
+  },
+  {
+   "basis": "independent",
+   "family": "kekule",
+   "items": 30,
+   "passed": 30
+  },
+  {
+   "basis": "independent",
+   "family": "meso",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "redraw",
+   "items": 91,
+   "passed": 91
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_double_bond",
+   "items": 6,
+   "passed": 6
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_enantiomer",
+   "items": 30,
+   "passed": 30
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_one_centre",
+   "items": 29,
+   "passed": 29
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_partly_specified",
+   "items": 31,
+   "passed": 31
+  },
+  {
+   "basis": "independent",
+   "family": "unapproved_fragment",
+   "items": 23,
+   "passed": 0
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_covalent_metal",
+   "items": 1,
+   "passed": 0
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_isotope_stereo",
+   "items": 1,
+   "passed": 1
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_resonance",
+   "items": 2,
+   "passed": 1
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_tautomer",
+   "items": 2,
+   "passed": 0
+  }
+ ],
+ "failures": [
+  {
+   "id": "x315",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "OC(=O)C(F)(F)F.C1=CC(=CC(=C1)I)CN=C(N)N",
+   "expected": {
+    "kind": "components",
+    "ref": "C1=CC(=CC(=C1)I)CN=C(N)N",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x316",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "Cl.C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+   "expected": {
+    "kind": "components",
+    "ref": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+    "counterions": {
+     "CHLORIDE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (CHLORIDE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'CHLORIDE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x317",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C.OC(=O)C(F)(F)F",
+   "expected": {
+    "kind": "components",
+    "ref": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x318",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1C[C@H](N(C1)C(=O)[C@H](CCCCN)N[C@@H](CCC2=CC=CC=C2)C(=O)O)C(=O)O.OC(=O)C(F)(F)F",
+   "expected": {
+    "kind": "components",
+    "ref": "C1C[C@H](N(C1)C(=O)[C@H](CCCCN)N[C@@H](CCC2=CC=CC=C2)C(=O)O)C(=O)O",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x320",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "COC1=C(C=C2C(=C1)CC(C2=O)CC3CCN(CC3)CC4=CC=CC=C4)OC.Cl",
+   "expected": {
+    "kind": "components",
+    "ref": "COC1=C(C=C2C(=C1)CC(C2=O)CC3CCN(CC3)CC4=CC=CC=C4)OC",
+    "counterions": {
+     "CHLORIDE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (CHLORIDE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'CHLORIDE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x321",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1CC1C#C[C@]2(C3=C(C=CC(=C3)Cl)NC(=O)O2)C(F)(F)F.CC(=O)O",
+   "expected": {
+    "kind": "components",
+    "ref": "C1CC1C#C[C@]2(C3=C(C=CC(=C3)Cl)NC(=O)O2)C(F)(F)F",
+    "counterions": {
+     "ACETATE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (ACETATE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'ACETATE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x322",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "OC(=O)C(F)(F)F.CC1CCC(C(C1)O)C(C)C",
+   "expected": {
+    "kind": "components",
+    "ref": "CC1CCC(C(C1)O)C(C)C",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x323",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1=CC(=NC=C1C(=O)NCCCC[C@@H](C(=O)O)NC(=O)N[C@@H](CCC(=O)O)C(=O)O)F.OC(=O)C(F)(F)F",
+   "expected": {
+    "kind": "components",
+    "ref": "C1=CC(=NC=C1C(=O)NCCCC[C@@H](C(=O)O)NC(=O)N[C@@H](CCC(=O)O)C(=O)O)F",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x324",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C(CC(=O)O)C(CP(=O)(O)O)C(=O)O.Cl",
+   "expected": {
+    "kind": "components",
+    "ref": "C(CC(=O)O)C(CP(=O)(O)O)C(=O)O",
+    "counterions": {
+     "CHLORIDE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (CHLORIDE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'CHLORIDE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x326",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C(CN(CC(=O)O)CC(=O)O)N(CC(=O)O)CC(=O)O.OC(=O)C(F)(F)F",
+   "expected": {
+    "kind": "components",
+    "ref": "C(CN(CC(=O)O)CC(=O)O)N(CC(=O)O)CC(=O)O",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x328",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O.CC(=O)O",
+   "expected": {
+    "kind": "components",
+    "ref": "C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O",
+    "counterions": {
+     "ACETATE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (ACETATE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'ACETATE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x329",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "OC(=O)C(F)(F)F.CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+   "expected": {
+    "kind": "components",
+    "ref": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x330",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "OC(=O)C(F)(F)F.CCOC(=O)C1=C(NC(=C(C1C2=CC=CC=C2Cl)C(=O)OC)C)COCCN",
+   "expected": {
+    "kind": "components",
+    "ref": "CCOC(=O)C1=C(NC(=C(C1C2=CC=CC=C2Cl)C(=O)OC)C)COCCN",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x332",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "Cl.CNC(=O)C1=NC=CC(=C1)OC2=CC=C(C=C2)NC(=O)NC3=CC(=C(C=C3)Cl)C(F)(F)F",
+   "expected": {
+    "kind": "components",
+    "ref": "CNC(=O)C1=NC=CC(=C1)OC2=CC=C(C=C2)NC(=O)NC3=CC(=C(C=C3)Cl)C(F)(F)F",
+    "counterions": {
+     "CHLORIDE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (CHLORIDE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'CHLORIDE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x334",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "Cl.CN1CC[C@]23[C@@H]4C(=O)CC[C@]2([C@H]1CC5=C3C(=C(C=C5)OC)O4)O",
+   "expected": {
+    "kind": "components",
+    "ref": "CN1CC[C@]23[C@@H]4C(=O)CC[C@]2([C@H]1CC5=C3C(=C(C=C5)OC)O4)O",
+    "counterions": {
+     "CHLORIDE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (CHLORIDE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'CHLORIDE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x335",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O.OC(=O)C(F)(F)F",
+   "expected": {
+    "kind": "components",
+    "ref": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x336",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O.OC=O",
+   "expected": {
+    "kind": "components",
+    "ref": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=C(C=C4)O)NC(=O)[C@@H](CC5=CC=CC=C5)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)O",
+    "counterions": {
+     "FORMATE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (FORMATE); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'FORMATE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x337",
+   "family": "approved_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "OC(=O)C(F)(F)F.C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C",
+   "expected": {
+    "kind": "components",
+    "ref": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C",
+    "counterions": {
+     "TFA": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "Parent plus one approved counterion (TFA); brief rule 15.",
+   "problem": "parent differs from the reference; counterions {} != {'TFA': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x339",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1CC(CCC1CN)C(=O)O.Cc1ccc(S(=O)(=O)O)cc1",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "tosylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x340",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CN1CCN(CC1)C2=NC3=C(C=CC(=C3)Cl)NC4=CC=CC=C42.Cc1ccc(S(=O)(=O)O)cc1",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "tosylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x341",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1=C(N=C(S1)N=C(N)N)CSCC/C(=N/S(=O)(=O)N)/N.CS(C)=O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "DMSO is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x342",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CC1=CN=C(C(=C1OC)C)CS(=O)C2=NC3=C(N2)C=C(C=C3)OC.CS(=O)(=O)O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "mesylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x343",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1=CC(=CC=C1[C@@H]2[C@H](C(=O)N2C3=CC=C(C=C3)F)CC[C@@H](C4=CC=C(C=C4)F)O)O.CS(=O)(=O)O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "mesylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x345",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "COC(=O)C(C1CCCCN1)C2=CC=CC=C2.CCO",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "ethanol is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x347",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CCCN1CCCC[C@H]1C(=O)NC2=C(C=CC=C2C)C.CS(C)=O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "DMSO is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x348",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)CO)Cl.CS(C)=O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "DMSO is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x349",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CC[C@@H]1[C@@]([C@@H]([C@H](N(C[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)C)O)(C)O.O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "water is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x351",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1=CC=C(C=C1)CCCCOCCCCCCNCC(C2=CC(=C(C=C2)O)CO)O.O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "water is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x353",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CCCCC(=O)N(CC1=CC=C(C=C1)C2=CC=CC=C2C3=NNN=N3)[C@@H](C(C)C)C(=O)O.CS(C)=O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "DMSO is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x354",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CN1C(=NC(=O)C(=O)N1)SCC2=C(N3[C@@H]([C@@H](C3=O)NC(=O)/C(=N\\OC)/C4=CSC(=N4)N)SC2)C(=O)O.Cc1ccc(S(=O)(=O)O)cc1",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "tosylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x355",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CC1=CC=C(C=C1)C2=C(N3C=C(C=CC3=N2)C)CC(=O)N(C)C.O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "water is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x356",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1C(CC1(C(=O)O)N)F.CS(=O)(=O)O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "mesylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x357",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CC1=C(C2=C(N1C(=O)C3=CC=C(C=C3)Cl)C=CC(=C2)OC)CC(=O)O.Cc1ccc(S(=O)(=O)O)cc1",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "tosylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x358",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C[C@H]([C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CNC3=CC=CC=C32)CC4=CC=CC=C4)CC5=CC=CC=C5)CC(=O)N)CCCCN)NC(=O)CNC(=O)[C@H](C)N)C(=O)O)CO)[C@@H](C)O)CC6=CC=CC=C6)O.CS(=O)(=O)O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "mesylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x360",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C#CCN[C@@H]1CCC2=CC=CC=C12.O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "water is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x361",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CNS(=O)(=O)CC1=CC2=C(C=C1)NC=C2CCN(C)C.CS(C)=O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "DMSO is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x362",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CC(C)(C1=CC=CC=C1CC[C@H](C2=CC=CC(=C2)/C=C/C3=NC4=C(C=CC(=C4)Cl)C=C3)SCC5(CC5)CC(=O)O)O.CS(=O)(=O)O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "mesylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x363",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CCCC1=NC2=C(N1CC3=CC=C(C=C3)C4=CC=CC=C4C(=O)O)C=C(C=C2C)C5=NC6=CC=CC=C6N5C.CS(=O)(=O)O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "mesylate is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x364",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C1=CC(=NC=C1C(=O)NCCCC[C@@H](C(=O)O)NC(=O)N[C@@H](CCC(=O)O)C(=O)O)F.CS(C)=O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "DMSO is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x366",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CS(=O)(=O)CCNCC1=CC=C(O1)C2=CC3=C(C=C2)N=CN=C3NC4=CC(=C(C=C4)OCC5=CC(=CC=C5)F)Cl.CCO",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "ethanol is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x368",
+   "family": "unapproved_fragment",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "C[C@H]([C@H]1C(=O)N[C@@H](CSSC[C@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N[C@H](C(=O)N1)CCCCN)CC2=CC=C(C=C2)NC(=O)N)CC3=CC=C(C=C3)NC(=O)[C@@H]4CC(=O)NC(=O)N4)NC(=O)[C@H](CC5=CC=C(C=C5)Cl)NC(=O)CN6CCN(CCN(CCN(CC6)CC(=O)O)CC(=O)O)CC(=O)O)C(=O)N[C@H](CC7=CC=C(C=C7)O)C(=O)N)O.CS(C)=O",
+   "expected": {
+    "kind": "reject",
+    "code": "UNKNOWN_FRAGMENT"
+   },
+   "rationale": "DMSO is not an approved counterion (brief rule 15), so it must not be dropped silently.",
+   "problem": "accepted, expected a rejection (UNKNOWN_FRAGMENT)"
+  },
+  {
+   "id": "x369",
+   "family": "isotope_parent",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "[13CH3]C(=O)Nc1ccc(O)cc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(=O)Nc1ccc(O)cc1"
+   },
+   "rationale": "Labelled drawing (methyl) has the unlabelled parent (radiometal-representation rule 2).",
+   "problem": "parents differ: [13CH3]C(=O)Nc1ccc(O)cc1 vs CC(=O)Nc1ccc(O)cc1"
+  },
+  {
+   "id": "x370",
+   "family": "isotope_parent",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "C[13C](=O)Nc1ccc(O)cc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(=O)Nc1ccc(O)cc1"
+   },
+   "rationale": "Labelled drawing (carbonyl) has the unlabelled parent (radiometal-representation rule 2).",
+   "problem": "parents differ: C[13C](=O)Nc1ccc(O)cc1 vs CC(=O)Nc1ccc(O)cc1"
+  },
+  {
+   "id": "x372",
+   "family": "isotope_parent",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "CC(=O)Nc1ccc(O)c[13cH]1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(=O)Nc1ccc(O)cc1"
+   },
+   "rationale": "Labelled drawing (ring_ortho_b) has the unlabelled parent (radiometal-representation rule 2).",
+   "problem": "parents differ: CC(=O)Nc1ccc(O)c[13cH]1 vs CC(=O)Nc1ccc(O)cc1"
+  },
+  {
+   "id": "x374",
+   "family": "isotope_parent",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "CC(=O)N[13c]1ccc(O)cc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(=O)Nc1ccc(O)cc1"
+   },
+   "rationale": "Labelled drawing (ring_para) has the unlabelled parent (radiometal-representation rule 2).",
+   "problem": "parents differ: CC(=O)N[13c]1ccc(O)cc1 vs CC(=O)Nc1ccc(O)cc1"
+  },
+  {
+   "id": "x375",
+   "family": "isotope_parent",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "CC(=O)[15NH]c1ccc(O)cc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(=O)Nc1ccc(O)cc1"
+   },
+   "rationale": "Labelled drawing (amide_n15) has the unlabelled parent (radiometal-representation rule 2).",
+   "problem": "parents differ: CC(=O)[15NH]c1ccc(O)cc1 vs CC(=O)Nc1ccc(O)cc1"
+  },
+  {
+   "id": "x376",
+   "family": "isotope_parent",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "[2H]C([2H])([2H])C(=O)Nc1ccc(O)cc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(=O)Nc1ccc(O)cc1"
+   },
+   "rationale": "Labelled drawing (d3) has the unlabelled parent (radiometal-representation rule 2).",
+   "problem": "parents differ: [2H]C([2H])([2H])C(=O)Nc1ccc(O)cc1 vs CC(=O)Nc1ccc(O)cc1"
+  },
+  {
+   "id": "x377",
+   "family": "isotope_parent",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "CC(=O)Nc1ccc(O[2H])cc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(=O)Nc1ccc(O)cc1"
+   },
+   "rationale": "Labelled drawing (oh_d) has the unlabelled parent (radiometal-representation rule 2).",
+   "problem": "parents differ: [2H]Oc1ccc(NC(C)=O)cc1 vs CC(=O)Nc1ccc(O)cc1"
+  },
+  {
+   "id": "x379",
+   "family": "isotope_position",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "CC(=O)Nc1c[13cH]c(O)cc1",
+   "expected": {
+    "kind": "different_form_same_parent",
+    "ref": "CC(=O)Nc1[13cH]cc(O)cc1"
+   },
+   "rationale": "Ortho versus meta is a different position (decision #9).",
+   "problem": "parents differ"
+  },
+  {
+   "id": "x380",
+   "family": "isotope_position",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "[13CH3]C(=O)Nc1ccc(O)cc1",
+   "expected": {
+    "kind": "different_form_same_parent",
+    "ref": "CC(=O)N[13c]1ccc(O)cc1"
+   },
+   "rationale": "Methyl versus ring carbon is a different position (decision #9).",
+   "problem": "parents differ"
+  },
+  {
+   "id": "x382",
+   "family": "isotope_position",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "[2H]CN(C[2H])C(=O)C",
+   "expected": {
+    "kind": "same_form",
+    "ref": "[2H]C([2H])N(C)C(=O)C"
+   },
+   "rationale": "KNOWN COLLISION of decision #9: one D on each of two equivalent methyls equals two D on one. Listed so the collision is visible.",
+   "problem": "parents differ"
+  },
+  {
+   "id": "x383",
+   "family": "isotope_with_salt",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "[13CH3]C(=O)Nc1ccc(O)cc1.Cl",
+   "expected": {
+    "kind": "components",
+    "ref": "CC(=O)Nc1ccc(O)cc1",
+    "counterions": {
+     "CHLORIDE": 1
+    },
+    "isotopes": {
+     "C13": 1
+    },
+    "form_type": "LABELLED"
+   },
+   "rationale": "Labelled salt is LABELLED with counterions allowed (radiometal doc, open item 7).",
+   "problem": "parent differs from the reference; counterions {} != {'CHLORIDE': 1}; isotopes {} != {('C', 13): 1}; form type BASE != LABELLED"
+  },
+  {
+   "id": "x385",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "Oc1ccccn1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "O=c1cccc[nH]1"
+   },
+   "rationale": "2-hydroxypyridine and 2-pyridone are tautomers of one compound; tautomers are not normalised (DECISIONS.md).",
+   "problem": "parents differ: Oc1ccccn1 vs O=c1cccc[nH]1"
+  },
+  {
+   "id": "x388",
+   "family": "limit_covalent_metal",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "CC(=O)O[Lu]",
+   "expected": {
+    "kind": "components",
+    "ref": "CC(=O)O",
+    "metal": [
+     "Lu",
+     null
+    ],
+    "form_type": "LABELLED"
+   },
+   "rationale": "A covalently drawn Lu is rejected, not modelled (coordination is out of scope); ideally it would be read as a Lu complex.",
+   "problem": "parent differs from the reference; metal None != ('Lu', None); form type BASE != LABELLED"
+  },
+  {
+   "id": "x391",
+   "family": "ionic_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CC[NH3+].CC(=O)[O-]",
+   "expected": {
+    "kind": "components",
+    "ref": "CCN",
+    "counterions": {
+     "ACETATE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "ethylamine acetate drawn as ions; same parent and approved counterion as the neutral drawing (brief rule 15).",
+   "problem": "parent differs from the reference; counterions {} != {'ACETATE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x393",
+   "family": "ionic_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "NCC(=O)[O-].[Na+]",
+   "expected": {
+    "kind": "components",
+    "ref": "NCC(=O)O",
+    "counterions": {
+     "SODIUM": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "glycine sodium salt drawn as ions; same parent and approved counterion as the neutral drawing (brief rule 15).",
+   "problem": "parent differs from the reference; counterions {} != {'SODIUM': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x394",
+   "family": "ionic_salt",
+   "basis": "independent",
+   "split": "eval",
+   "smiles": "CC[NH3+].[O-]C=O",
+   "expected": {
+    "kind": "components",
+    "ref": "CCN",
+    "counterions": {
+     "FORMATE": 1
+    },
+    "form_type": "SALT"
+   },
+   "rationale": "ethylamine formate drawn as ions; same parent and approved counterion as the neutral drawing (brief rule 15).",
+   "problem": "parent differs from the reference; counterions {} != {'FORMATE': 1}; form type BASE != SALT"
+  },
+  {
+   "id": "x395",
+   "family": "zwitterion",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "[NH3+]CC(=O)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "NCC(=O)O"
+   },
+   "rationale": "glycine: zwitterion and neutral drawing are one parent (Uncharger; DECISIONS.md still lists zwitterion handling as an open question).",
+   "problem": "parents differ: [NH3+]CC(=O)[O-] vs NCC(=O)O"
+  },
+  {
+   "id": "x396",
+   "family": "zwitterion",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "C[C@H]([NH3+])C(=O)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "C[C@H](N)C(=O)O"
+   },
+   "rationale": "alanine: zwitterion and neutral drawing are one parent (Uncharger; DECISIONS.md still lists zwitterion handling as an open question).",
+   "problem": "parents differ: C[C@H]([NH3+])C(=O)[O-] vs C[C@H](N)C(=O)O"
+  },
+  {
+   "id": "x397",
+   "family": "zwitterion",
+   "basis": "consistency",
+   "split": "eval",
+   "smiles": "[NH3+]CCC(=O)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "NCCC(=O)O"
+   },
+   "rationale": "betaine-free amino acid: zwitterion and neutral drawing are one parent (Uncharger; DECISIONS.md still lists zwitterion handling as an open question).",
+   "problem": "parents differ: [NH3+]CCC(=O)[O-] vs NCCC(=O)O"
+  },
+  {
+   "id": "x398",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "Oc1ccncc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "O=c1cc[nH]cc1"
+   },
+   "rationale": "4-hydroxypyridine and 4-pyridone are tautomers; not normalised.",
+   "problem": "parents differ: Oc1ccncc1 vs O=c1cc[nH]cc1"
+  },
+  {
+   "id": "x401",
+   "family": "limit_resonance",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "C[S+](C)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CS(C)=O"
+   },
+   "rationale": "Charge-separated and double-bond sulfoxide drawings are one compound; the Uncharger does not convert one into the other.",
+   "problem": "parents differ: C[S+](C)[O-] vs CS(C)=O"
+  }
+ ]
+}
