@@ -1,0 +1,47 @@
+--- a/services/compound-registrar/app/config.py
++++ b/services/compound-registrar/app/config.py
+@@ -16,8 +16,9 @@
+ 
+     service_name: str = "compound-registrar"
+     service_version: str = "0.1.0"
+-    # Which chemistry engine to use. Only "mock" exists until Ansh's RDKit engine is added.
+-    chemistry_engine: Literal["mock"] = "mock"
++    # Which chemistry engine, with the similarity index that goes with it: "mock" replays the contract
++    # fixtures; "rdkit" is the RDKit engine with the Morgan/Tanimoto index.
++    chemistry_engine: Literal["mock", "rdkit"] = "mock"
+     # Where the mock engine reads the contract fixtures; None = search above the code.
+     mock_fixtures_dir: Path | None = None
+     log_level: str = "INFO"
+--- a/services/compound-registrar/app/main.py
++++ b/services/compound-registrar/app/main.py
+@@ -23,6 +23,10 @@
+     """Pick the chemistry engine named in settings."""
+     if settings.chemistry_engine == "mock":
+         return MockChemistryEngine(settings.mock_fixtures_dir)
++    if settings.chemistry_engine == "rdkit":
++        from app.chemistry.rdkit_engine.engine import RdkitChemistryEngine  # only when selected: mock mode needs no RDKit
++
++        return RdkitChemistryEngine()
+     raise ValueError(f"Unknown chemistry engine: {settings.chemistry_engine}")
+ 
+ 
+@@ -30,6 +34,10 @@
+     """Pick the similarity index that goes with the chemistry engine."""
+     if settings.chemistry_engine == "mock":
+         return MockSimilarityIndex()
++    if settings.chemistry_engine == "rdkit":
++        from app.chemistry.rdkit_engine.similarity import RdkitSimilarityIndex
++
++        return RdkitSimilarityIndex()
+     raise ValueError(f"No similarity index for engine: {settings.chemistry_engine}")
+ 
+ 
+@@ -70,7 +78,7 @@
+     # The index lives in memory, so refill it from the database on every start.
+     with app.state.session_factory() as session:
+         index.rebuild(repo.all_parent_keys(session))
+-    logger.info("similarity index built", extra={"fields": {"parents": len(index), "index": index.version}})
++    logger.info("similarity index built", extra={"fields": {"parents": len(index), "index": index.version, "engine": engine.version}})
+ 
+     app.state.registration_service = RegistrationService(
+         engine, app.state.session_factory, settings.form_id_namespace, index
