@@ -1,0 +1,13 @@
+# Used automatically (BuildKit) when building with services/onerayze-assistant/Dockerfile.
+# The build context is the repository root, so ignore EVERYTHING and let back in
+# only what the image needs. This keeps .env secrets, .venv, the audit file, .git
+# and the other teams' services out of the image.
+*
+!services/onerayze-assistant/requirements.txt
+!services/onerayze-assistant/requirements-search.txt
+!services/onerayze-assistant/app/
+!services/onerayze-assistant/scripts/
+!data/onerayze/corpus/
+
+**/__pycache__
+**/*.pyc
