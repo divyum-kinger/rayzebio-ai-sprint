@@ -4,13 +4,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Path, Query, Request
 from fastapi.responses import JSONResponse
 
-from app.api.deps import get_ingest_service, get_store, require_known_role, require_qa
+from app.api.deps import get_ingest_service, get_store, require_known_role, require_qa, require_qa_for_history_status
 from app.api.envelope import ErrorCode, success_response
 from app.api.errors import ApiError
 from app.auth.access import Principal
 from app.ingest import IngestService
 from app.schemas import (
     DOC_ID_PATTERN,
+    MAX_DOC_ID_LENGTH,
     Classification,
     DocumentsPage,
     DocumentVersions,
@@ -40,7 +41,7 @@ LIST_PARAMETERS = {"page", "page_size", "sort", "classification", "status", "own
 )
 def list_documents(
     request: Request,
-    principal: Principal = Depends(require_known_role),
+    principal: Principal = Depends(require_qa_for_history_status),
     store: DocumentStore = Depends(get_store),
     page: Annotated[int, Query(ge=1, description="1-based page number.")] = 1,
     page_size: Annotated[int, Query(ge=1, le=100, description="Items per page, 1 to 100.")] = 20,
@@ -54,8 +55,7 @@ def list_documents(
     total_items and total_pages count only readable documents. Asking for a classification
     the caller may not read gives an empty page, not an error.
     """
-    if status != Status.EFFECTIVE and not principal.is_qa:
-        raise ApiError(403, ErrorCode.FORBIDDEN, "Only QA may list superseded and draft versions.")
+    # (The 403 for a status other than EFFECTIVE without QA is raised earlier, in the dependency.)
     unknown = sorted(set(request.query_params) - LIST_PARAMETERS)
     if unknown:
         # Names only, never values.
@@ -90,7 +90,7 @@ def list_documents(
 )
 def list_versions(
     request: Request,
-    doc_id: Annotated[str, Path(pattern=DOC_ID_PATTERN, description="For example SOP-MFG-014.")],
+    doc_id: Annotated[str, Path(pattern=DOC_ID_PATTERN, max_length=MAX_DOC_ID_LENGTH, description="For example SOP-MFG-014.")],
     principal: Principal = Depends(require_known_role),
     store: DocumentStore = Depends(get_store),
 ) -> JSONResponse:

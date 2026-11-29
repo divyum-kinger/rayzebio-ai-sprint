@@ -16,7 +16,10 @@ services:
     image: onerayze-assistant:0.1.0
     env_file: .env                                     # ONERAYZE_JWT_SECRET
     environment:
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}      # optional, passed through from your shell
+      # Optional, passed through from your shell. They only take effect with ONERAYZE_WITH_SEARCH=1,
+      # and both are needed (the search code reads the model name from OPENROUTER_MODEL).
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
     ports:
       - "${ONERAYZE_HOST_PORT:-8002}:8000"             # host 8002 (Team A's registrar uses 8001)
     volumes:

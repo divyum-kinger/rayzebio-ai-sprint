@@ -106,10 +106,11 @@ def test_unhandled_error_is_logged_with_stack_trace(
 
 
 def test_the_service_code_never_calls_print() -> None:
-    # Brief: "Structured JSON logs. No print()."
+    # Brief: "Structured JSON logs. No print()." The helper scripts count too.
+    service_dir = APP_DIR.parent
     offenders = []
-    for path in sorted(APP_DIR.rglob("*.py")):
+    for path in sorted([*APP_DIR.rglob("*.py"), *(service_dir / "scripts").rglob("*.py")]):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
             if re.search(r"(^|[^\w.])print\(", line.split("#")[0]):
-                offenders.append(f"{path.relative_to(APP_DIR)}:{number}")
+                offenders.append(f"{path.relative_to(service_dir)}:{number}")
     assert offenders == []

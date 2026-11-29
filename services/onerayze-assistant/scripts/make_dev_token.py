@@ -10,6 +10,7 @@ services that read only a single `role` (Team A's Compound Registrar does).
 """
 
 import argparse
+import sys
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -36,7 +37,8 @@ def main() -> None:
         "iat": now,
         "exp": now + timedelta(minutes=args.minutes),
     }
-    print(jwt.encode(claims, settings.jwt_secret.get_secret_value(), algorithm=settings.jwt_algorithm))
+    token = jwt.encode(claims, settings.jwt_secret.get_secret_value(), algorithm=settings.jwt_algorithm)
+    sys.stdout.write(token + "\n")  # the token is this script's output (not a log line)
 
 
 if __name__ == "__main__":

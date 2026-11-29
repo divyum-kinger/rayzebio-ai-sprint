@@ -1,7 +1,7 @@
 """The logic behind POST /documents, kept out of the route so it can be tested on its own.
 
 Order of work, chosen so a failure never leaves a half-done change:
-  1. check everything that can fail (duplicate, older version, content with no section),
+  1. check everything that can fail (duplicate, older version, headings, content with no section),
   2. write the audit entry (if this fails, nothing has changed yet),
   3. only then change the registry and the search index (this cannot fail).
 
@@ -10,6 +10,7 @@ version SUPERSEDED. There is no separate retire endpoint in the brief.
 """
 
 import hashlib
+import re
 import threading
 
 from app.api.envelope import ErrorCode
@@ -17,8 +18,11 @@ from app.api.errors import ApiError
 from app.audit import AuditLog
 from app.auth.access import Principal
 from app.retrieval import chunk_document, retriever
-from app.schemas import IngestRequest
+from app.schemas import SECTION_PATTERN, IngestRequest
 from app.store import FIELDS, DocumentStore, version_key
+
+# The one-line fields end up in the front matter of the text we hand to the search code.
+HEADING_HELP = "every numbered heading must look like '## 1. Title' or '### 1.2 Title'"
 
 
 def build_markdown(body: IngestRequest) -> str:
@@ -35,6 +39,17 @@ def build_markdown(body: IngestRequest) -> str:
         "---\n\n"
         f"{body.content}\n"
     )
+
+
+def check_headings(chunks: list[dict]) -> None:
+    """Refuse a section the contract could never cite.
+
+    A section number like "2FA" or an empty title would pass ingest but later make every
+    /ask that matches the section fail its response check (contract: Citation).
+    """
+    for chunk in chunks:
+        if re.fullmatch(SECTION_PATTERN, chunk["section"]) is None or chunk["section_title"].strip() == "":
+            raise ApiError(422, ErrorCode.VALIDATION_ERROR, f"Request is invalid: content: {HEADING_HELP}.")
 
 
 class IngestService:
@@ -55,15 +70,6 @@ class IngestService:
                 # An older version must not replace a newer effective one.
                 raise ApiError(409, ErrorCode.CONFLICT, f"A newer version of {body.doc_id} is already effective.")
 
-            markdown = build_markdown(body)
-            chunks = chunk_document(markdown)
-            if not chunks:
-                raise ApiError(
-                    422,
-                    ErrorCode.VALIDATION_ERROR,
-                    "Request is invalid: content: needs at least one numbered section with text.",
-                )
-
             document = {
                 "doc_id": body.doc_id,
                 "title": body.title,
@@ -74,6 +80,25 @@ class IngestService:
                 "owner_department": body.owner_department,
             }
             assert tuple(document) == FIELDS  # keeps this dict in step with the registry's fields
+
+            chunks = chunk_document(build_markdown(body))
+            if not chunks:
+                raise ApiError(
+                    422,
+                    ErrorCode.VALIDATION_ERROR,
+                    "Request is invalid: content: needs at least one numbered section with text.",
+                )
+            check_headings(chunks)
+            # The search index must hold exactly what the registry holds. The chunks came from
+            # re-reading text, so their facts are set from the validated request, never from the
+            # text itself: nothing written inside a field can change a document's identity,
+            # version, status or classification in the index.
+            for chunk in chunks:
+                chunk["doc_id"] = document["doc_id"]
+                chunk["title"] = document["title"]
+                chunk["version"] = document["version"]
+                chunk["status"] = document["status"]
+                chunk["classification"] = document["classification"]
 
             # One entry covers the whole change: the new version and the one it supersedes.
             audit_id = self._audit_log.append(
@@ -89,13 +114,14 @@ class IngestService:
                 reason=body.reason,
             )
 
-            # From here on nothing can fail.
+            # From here on nothing can fail. The new version goes in BEFORE the old one is marked
+            # SUPERSEDED, so a request that arrives in between sees both, never neither.
+            self._store.add(document)
+            retriever.CHUNKS.extend(chunks)
             superseded = None
             if current is not None:
                 superseded = self._store.supersede(body.doc_id, current["version"])
                 for chunk in retriever.CHUNKS:
                     if chunk["doc_id"] == body.doc_id and chunk["version"] == current["version"]:
                         chunk["status"] = "SUPERSEDED"
-            self._store.add(document)
-            retriever.CHUNKS.extend(chunks)
             return {"document": document, "superseded": superseded, "audit_id": audit_id}

@@ -204,11 +204,19 @@ def test_audit_numbering_continues_after_a_restart(client: TestClient, audit_pat
     assert restarted.append(who="u", action="A", what="w", old_value=None, new_value=None, reason="r") == "AUD-000002"
 
 
-def test_the_audit_log_can_only_append() -> None:
-    # Brief: "Audit entries are never updated or deleted." The class offers no way to do either.
+def test_the_audit_log_can_only_append_or_check_it_can_write(tmp_path: Path) -> None:
+    # Brief: "Audit entries are never updated or deleted." The class offers no way to do either:
+    # a guard that fails if someone adds an update or delete method.
     public = {name for name in dir(AuditLog) if not name.startswith("_") and callable(getattr(AuditLog, name))}
+    assert public == {"append", "check_writable"}
 
-    assert public == {"append"}
+    # And what the two methods do to the file: existing lines are never changed.
+    log = AuditLog(tmp_path / "audit.log")
+    log.append(who="u", action="A", what="first", old_value=None, new_value=None, reason="r")
+    first = (tmp_path / "audit.log").read_bytes()
+    log.check_writable()
+    log.append(who="u", action="A", what="second", old_value=None, new_value=None, reason="r")
+    assert (tmp_path / "audit.log").read_bytes().startswith(first)
 
 
 def test_a_failed_audit_write_leaves_nothing_changed(app, monkeypatch) -> None:

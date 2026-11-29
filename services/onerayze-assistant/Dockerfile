@@ -12,7 +12,8 @@
 #
 # By default the image holds the light BM25 baseline search (no LLM, mode BASELINE).
 # For the hybrid search + LLM answer, build with --build-arg WITH_SEARCH=1 (adds
-# sentence-transformers and torch, which are large) and pass OPENROUTER_API_KEY at runtime.
+# sentence-transformers and torch, which are large) and pass OPENROUTER_API_KEY and
+# OPENROUTER_MODEL at runtime. If the LLM search fails, /ask falls back to the baseline.
 
 FROM python:3.11.9-slim-bookworm
 

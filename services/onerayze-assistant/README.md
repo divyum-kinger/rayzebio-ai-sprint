@@ -34,7 +34,11 @@ copy .env.example .env                 # Linux/macOS: cp .env.example .env   (th
 uvicorn app.main:app --port 8000
 ```
 
-Open <http://localhost:8000/docs>. The service refuses to start without `ONERAYZE_JWT_SECRET`.
+Open <http://localhost:8000/docs>. The service refuses to start without `ONERAYZE_JWT_SECRET`, with the placeholder from `.env.example`, with one shorter than 32 characters, or when the audit file cannot be written. Make a secret with:
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(64))"
+```
 
 With Docker (one command, from `services/onerayze-assistant/`, after creating `.env`):
 
@@ -52,7 +56,8 @@ docker run --rm -p 8002:8000 -e ONERAYZE_JWT_SECRET=<dev secret> -v onerayze-dat
 ### Answer modes
 
 - **Baseline (default):** BM25 keyword search returns the top matching sections with citations. No LLM. `mode` is `BASELINE`, `meta.model_version` ends in `+baseline`.
-- **Final:** hybrid search (BM25 plus embeddings) and an LLM that writes the answer from the found sections only. It switches on when `OPENROUTER_API_KEY` is set and needs `pip install -r requirements-search.txt` (or `--build-arg WITH_SEARCH=1` for the image). `mode` is `LLM`, `model_version` ends in `+llm`. Synthetic data only, and the baseline always stays available.
+- **Final:** hybrid search (BM25 plus embeddings) and an LLM that writes the answer from the found sections only. It switches on when `OPENROUTER_API_KEY` is set. It also needs `OPENROUTER_MODEL` (the model name; the search code reads it, and without it every question comes back "not found") and `pip install -r requirements-search.txt` (or `ONERAYZE_WITH_SEARCH=1` with compose, `--build-arg WITH_SEARCH=1` for the image). `mode` is `LLM`, `model_version` ends in `+llm`. Synthetic data only.
+- **The baseline always stays available.** If the hybrid + LLM search raises an error (a missing package, no network), `/ask` answers from the BM25 baseline instead of failing, and logs one ERROR line with the kind of error (never its text, which could hold the question). `meta.model_version` still says `+llm` in that case; the `mode` field of the answer says `BASELINE`.
 
 ## Get a token and try it
 
@@ -118,6 +123,7 @@ No network and no LLM are used: the tests set their own secret and audit file, a
 | `test_rbac_matrix.py` | Every endpoint by {no token, unknown role, EMPLOYEE, MANUFACTURING, CLINICAL, QA}, from the permission matrix |
 | `test_permission_cases.py` | The 13 required cases of the permission matrix, including the PM's two multi-role tests |
 | `test_contract.py` | Fixtures, models and routes match `contracts/onerayze.schema.json` |
+| `test_hardening.py` | Regression tests for the problems an independent review found: front matter injection through line separators, headings that cannot be cited, oversized or oddly spelled versions, 403 before 422, LLM-search fallback, audit file edge cases, secret checks |
 | `test_acceptance.py` | All 60 test-set questions through the API: 0 restricted leaks, 0 superseded or draft citations in default mode, p95 latency |
 | `test_e2e.py` | One story on the real corpus: ask, QA ingests v4.0, ask again, look at the history and the audit entry |
 | `test_search.py`, `test_answer.py`, `test_final.py` | Divyum's search tests |
@@ -128,10 +134,11 @@ Environment variables or a git-ignored `.env` file (see `.env.example`).
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ONERAYZE_JWT_SECRET` (or `JWT_SECRET`) | none, required | HS256 dev secret. Never in the image or the repo |
-| `ONERAYZE_AUDIT_LOG_PATH` | `audit.log` (`/data/audit.log` in Docker) | The append-only audit file |
+| `ONERAYZE_JWT_SECRET` (or `JWT_SECRET`) | none, required | HS256 dev secret, at least 32 characters, not the `.env.example` placeholder. Never in the image or the repo |
+| `ONERAYZE_AUDIT_LOG_PATH` | `audit.log` (`/data/audit.log` in Docker) | The append-only audit file. Checked for write access at start-up |
 | `ONERAYZE_LOG_LEVEL` | `INFO` | JSON log level |
 | `OPENROUTER_API_KEY` | none | Turns on the LLM answer (see above) |
+| `OPENROUTER_MODEL` | none | Model name for OpenRouter. Required together with the key |
 
 ## How it works
 
@@ -167,15 +174,18 @@ These are Team C's decisions where the brief and the contract are silent. Tell u
 
 - Ingesting a version **older** than the current EFFECTIVE one gives `409`, so an old version can never replace a newer one.
 - `GET /documents` refuses an unknown query parameter with `422` (names only, never values).
-- `title` and `owner_department` must be one line, so they cannot add front matter lines to the indexed file.
-- Content with a numbered heading but no text under any heading gives `422` (nothing to search).
+- `title` and `owner_department` must be one visible line: no control character and no line or paragraph separator (not only CR and LF: the search code also splits text on U+2028 and others). Otherwise a value could add front matter lines to the indexed file and change a document's classification in the search index. As a second guard, the index facts (id, version, status, classification) are set from the validated request, never from re-read text.
+- `version` must be written one way: digits without leading zeros, at most 6 per part (`3.0`, never `03.0`). `doc_id` is at most 64 characters.
+- Every numbered heading in ingested content must look like `## 1. Title` or `### 1.2 Title`, and content needs at least one section with text. Anything else gives `422`, because a section like `## 2FA setup` could never be cited and would make `/ask` fail later.
 - One audit entry covers an ingest and the version it supersedes (old value, new value).
-- Check order is 401, then 403 for a token with no known role, then 422. The `403` for `include_history` without QA is decided after the body is validated, so an invalid body from such a caller gets `422`.
+- Check order is 401, then 403, then 422, with two exceptions. The `403` for `include_history` without QA is decided after the body is validated, so an invalid body from such a caller gets `422`. And text that is not JSON at all gets `422` first, because FastAPI reads the body before it runs the auth checks. Valid JSON with wrong fields follows the normal order.
+- On `GET /documents` the `403` for `status=SUPERSEDED|DRAFT` without QA comes before any `422` about other parameters.
 
 ## Known limitations
 
 - **In memory, one instance.** The registry and the search index are rebuilt from `data/onerayze/corpus/` at start-up. A document ingested through the API is lost when the service restarts (its audit entry stays in the audit file). The ingest lock works inside one process only.
-- **The audit file is append-only because of the code.** Protecting it from other programs (read-only copies, backups, a write-once store) is the host's job.
+- **The audit file is append-only because of the code.** Protecting it from other programs (read-only copies, backups, a write-once store) is the host's job. If a crash leaves a half-written last line, it is left as it is and the next entry starts on a new line. If the final flush to disk fails after a line was written, that entry stays in the file and its number is not reused (so an entry can exist for an ingest that returned an error).
+- **A request that arrives during an ingest can briefly see both versions.** The new version is added before the old one is marked SUPERSEDED, so there is never a moment with neither; readers are not locked out in between.
 - **Markdown only.** Real SOPs are usually PDF or Word; ingest does not read them.
 - **Search quality is Divyum's baseline.** See `docs/onerayze/baseline-results.md` and `final-results.md`. The tests check that the service never leaks and never cites a superseded or draft version in default mode; they do not claim a recall number.
 - **JWT claims are an assumption** (`sub`, `roles` or `role`, `exp`, HS256). The shared secret name across teams is still to be agreed (`ONERAYZE_JWT_SECRET` or `JWT_SECRET` both work).

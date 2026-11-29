@@ -13,16 +13,26 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StringConstraints
 
 # --- patterns copied from the contract ---------------------------------------------------
 DOC_ID_PATTERN = r"^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$"  # SOP-MFG-014, POL-HR-001
-VERSION_PATTERN = r"^[0-9]+\.[0-9]+$"  # "3.0"
+# Our rule, stricter than the contract: one canonical spelling, at most 6 digits per part.
+# "3.0" and "03.0" must not be two different versions, and a 5000-digit "version" must not
+# be able to break sorting for everyone. All 48 corpus versions (1.0 to 4.0) fit.
+VERSION_PATTERN = r"^(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$"  # "3.0"
 SECTION_PATTERN = r"^[0-9]+(\.[0-9]+)*$"  # "4" or "4.2"
 DATE_PATTERN = r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"  # 2026-07-01
 CONTENT_PATTERN = r"(^|\n)#{2,3} [0-9]+(\.[0-9]+)*\.? "  # at least one numbered heading
-ONE_LINE_PATTERN = r"^[^\r\n]+$"  # Our rule, stricter than the contract: stops a title from adding front matter lines.
+# Our rule, stricter than the contract. A title or owner is written into the front matter of
+# the indexed file, so it must never be able to add a line there. Python's splitlines() (used
+# by the search code) splits on more than CR and LF: also \v \f \x1c-\x1e \x85 and U+2028/9.
+# So: no control character (\p{Cc}), no line separator (\p{Zl}) or paragraph separator (\p{Zp}),
+# and at least one visible character.
+_PLAIN = r"[^\p{Cc}\p{Zl}\p{Zp}]"
+ONE_LINE_PATTERN = rf"^{_PLAIN}*[^\p{{Cc}}\p{{Zl}}\p{{Zp}}\s]{_PLAIN}*$"
+MAX_DOC_ID_LENGTH = 64
 
 # The contract requires exactly this text for NOT_FOUND.
 NOT_FOUND_ANSWER = "Not found in documents you can access."
 
-DocId = Annotated[str, StringConstraints(pattern=DOC_ID_PATTERN)]
+DocId = Annotated[str, StringConstraints(pattern=DOC_ID_PATTERN, max_length=MAX_DOC_ID_LENGTH)]
 DocVersion = Annotated[str, StringConstraints(pattern=VERSION_PATTERN)]
 SectionNumber = Annotated[str, StringConstraints(pattern=SECTION_PATTERN)]
 IsoDate = Annotated[str, StringConstraints(pattern=DATE_PATTERN)]

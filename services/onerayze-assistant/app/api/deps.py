@@ -57,6 +57,21 @@ def require_known_role(principal: Annotated[Principal, Depends(get_principal)]) 
     return principal
 
 
+def require_qa_for_history_status(
+    request: Request, principal: Annotated[Principal, Depends(require_known_role)]
+) -> Principal:
+    """403 when a non-QA caller asks to list SUPERSEDED or DRAFT versions (GET /documents?status=...).
+
+    This is a dependency, not a check in the route, so it runs BEFORE the query parameters are
+    validated: a forbidden request gets 403 even if it also has a bad page number (check order
+    401, 403, 422). It reads every `status` value, so a repeated parameter cannot hide one.
+    """
+    asked = set(request.query_params.getlist("status"))
+    if not principal.is_qa and asked & {"SUPERSEDED", "DRAFT"}:
+        raise ApiError(403, ErrorCode.FORBIDDEN, "Only QA may list superseded and draft versions.")
+    return principal
+
+
 def require_qa(principal: Annotated[Principal, Depends(require_known_role)]) -> Principal:
     """403 unless QA is among the caller's roles."""
     if not principal.is_qa:

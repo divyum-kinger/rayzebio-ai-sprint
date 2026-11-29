@@ -11,6 +11,8 @@ from app.retrieval.retriever import CORPUS_DIR
 from app.store import DocumentStore
 
 API_PREFIX = "/api/v1/ai/onerayze-assistant"
+PLACEHOLDER_SECRET_PREFIX = "replace-me"  # how .env.example starts its example value
+MIN_SECRET_LENGTH = 32  # shorter HS256 secrets are easy to guess (PyJWT warns below this too)
 
 
 def create_app(
@@ -24,14 +26,21 @@ def create_app(
     """
     settings = settings or get_settings()
     setup_logging(settings.log_level)
-    if settings.jwt_secret is None or not settings.jwt_secret.get_secret_value():
+    secret = "" if settings.jwt_secret is None else settings.jwt_secret.get_secret_value()
+    if not secret:
         # Fail fast: never run with authentication silently broken or a made-up secret.
         raise RuntimeError(
             "JWT secret not configured. Set ONERAYZE_JWT_SECRET (the dev secret from the platform's .env.example)."
         )
+    if secret.startswith(PLACEHOLDER_SECRET_PREFIX):
+        # The value in .env.example is public in the repository: anyone could sign a token with it.
+        raise RuntimeError("ONERAYZE_JWT_SECRET is still the placeholder from .env.example. Set a real dev secret.")
+    if len(secret) < MIN_SECRET_LENGTH:
+        raise RuntimeError(f"ONERAYZE_JWT_SECRET is shorter than {MIN_SECRET_LENGTH} characters. Use a longer one.")
     # Same corpus folder the search reads, so the registry and the search always agree.
     store = store or DocumentStore.from_corpus(CORPUS_DIR)
     audit_log = audit_log or AuditLog(settings.audit_log_path)
+    audit_log.check_writable()  # fail now, not on the first ingest, if the audit file cannot be written
 
     app = FastAPI(
         title="OneRayze Assistant",

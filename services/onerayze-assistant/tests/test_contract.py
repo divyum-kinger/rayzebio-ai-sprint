@@ -103,10 +103,20 @@ def test_the_routes_equal_the_contract_endpoints(app, contract_schema) -> None:
 
 
 def test_the_success_status_codes_equal_the_contract(client: TestClient, contract_schema) -> None:
-    expected = {(e["method"], e["path"]): e["success_http"] for e in contract_schema["x-endpoints"]}
+    # Call every endpoint with a valid request and compare the real status with the contract's success_http.
+    valid_requests = {
+        "health": {"method": "GET", "url": f"{BASE}/health", "headers": {}},
+        "ask": {"method": "POST", "url": f"{BASE}/ask", "json": load_fixture("01_ask.request.json"), "headers": auth("EMPLOYEE")},
+        "list_documents": {"method": "GET", "url": f"{BASE}/documents", "headers": auth("EMPLOYEE")},
+        "list_document_versions": {"method": "GET", "url": f"{BASE}/documents/POL-HR-001/versions", "headers": auth("EMPLOYEE")},
+        "ingest_document": {"method": "POST", "url": f"{BASE}/documents", "json": load_fixture("07_document_ingest.request.json"), "headers": auth("QA")},
+    }
+    endpoints = {e["id"]: e for e in contract_schema["x-endpoints"]}
 
-    assert expected[("POST", f"{BASE}/documents")] == 201
-    assert all(code == 200 for key, code in expected.items() if key != ("POST", f"{BASE}/documents"))
+    assert set(valid_requests) == set(endpoints)  # no endpoint is left untested
+    for endpoint_id, request in valid_requests.items():
+        response = client.request(**request)
+        assert response.status_code == endpoints[endpoint_id]["success_http"], endpoint_id
 
 
 def test_the_not_found_text_equals_the_contract(contract_schema) -> None:
