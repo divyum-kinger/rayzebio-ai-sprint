@@ -1,5 +1,7 @@
 """POST /ask: answers with citations, the fixed "not found", and nothing from unreadable documents."""
 
+import importlib
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -235,3 +237,65 @@ def test_a_search_result_that_breaks_the_contract_is_a_500_not_a_leak(client: Te
 
     assert response.status_code == 500
     assert "SECRET" not in response.text and "Traceback" not in response.text
+
+
+# --- meta.model_version follows the mode the answer really used --------------------------
+def model_version(response) -> str:
+    return response.json()["meta"]["model_version"]
+
+
+def test_model_version_says_baseline_for_a_baseline_answer(client: TestClient) -> None:
+    response = ask(client, GOWNING, "MANUFACTURING")
+
+    assert response.json()["data"]["mode"] == "BASELINE"
+    assert model_version(response) == "onerayze-assistant-0.1.0+baseline"
+
+
+def test_model_version_says_llm_when_the_answer_was_written_by_the_llm(client: TestClient, monkeypatch) -> None:
+    # No OPENROUTER_API_KEY is set here (the test setup removes it): the answer's own mode decides.
+    monkeypatch.setattr("app.api.routes.ask.ask", lambda question, roles, include_history: fake_llm_result())
+
+    response = ask(client, GOWNING, "MANUFACTURING")
+
+    assert response.json()["data"]["mode"] == "LLM"
+    assert model_version(response) == "onerayze-assistant-0.1.0+llm"
+
+
+def test_model_version_says_baseline_when_the_llm_search_failed_and_the_baseline_answered(
+    client: TestClient, monkeypatch
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "not-a-real-key")  # the LLM is configured...
+
+    def missing_package(*args, **kwargs):
+        raise ImportError("sentence-transformers is not installed")
+
+    # (the dotted name "app.retrieval.ask" is the function, so the module is fetched with importlib)
+    monkeypatch.setattr(importlib.import_module("app.retrieval.ask"), "hybrid_search", missing_package)
+
+    response = ask(client, GOWNING, "MANUFACTURING")
+
+    assert response.json()["data"]["mode"] == "BASELINE"  # ...but the baseline answered
+    assert model_version(response) == "onerayze-assistant-0.1.0+baseline"
+    # A response with no answer of its own still reports what is configured.
+    assert model_version(client.get(f"{BASE}/health")) == "onerayze-assistant-0.1.0+llm"
+
+
+def test_model_version_says_baseline_for_a_not_found_even_when_the_llm_is_configured(client: TestClient, monkeypatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "not-a-real-key")
+    # No sections found: the real code returns "not found" without calling the LLM (no network).
+    monkeypatch.setattr(importlib.import_module("app.retrieval.ask"), "hybrid_search", lambda *args, **kwargs: [])
+
+    response = ask(client, NONSENSE, "QA")
+
+    assert response.json()["data"]["status"] == "NOT_FOUND"
+    assert response.json()["data"]["mode"] == "BASELINE"  # the contract: NOT_FOUND never uses the LLM
+    assert model_version(response) == "onerayze-assistant-0.1.0+baseline"
+
+
+def test_a_request_that_never_reaches_the_answer_reports_the_configured_version(client: TestClient, monkeypatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "not-a-real-key")
+
+    unauthorised = client.post(f"{BASE}/ask", json=GOWNING)  # 401: no answer was produced
+
+    assert unauthorised.status_code == 401
+    assert model_version(unauthorised) == "onerayze-assistant-0.1.0+llm"

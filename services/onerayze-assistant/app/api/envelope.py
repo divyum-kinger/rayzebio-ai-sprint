@@ -28,9 +28,15 @@ def build_meta(request: Request) -> dict[str, Any]:
     """meta block: request ID, model version and time spent so far."""
     start = getattr(request.state, "start_time", None)
     latency_ms = 0.0 if start is None else (time.perf_counter() - start) * 1000
+    settings = request.app.state.settings
+    # /ask records the mode its answer really used ("BASELINE" or "LLM"), so a fallback to the
+    # baseline, or a "not found" that never called the LLM, is reported as "+baseline".
+    # Everything else reports the configured version.
+    answer_mode = getattr(request.state, "answer_mode", None)
+    model_version = settings.model_version if answer_mode is None else settings.version_for_mode(answer_mode)
     return {
         "request_id": getattr(request.state, "request_id", None) or "unknown",
-        "model_version": request.app.state.settings.model_version,
+        "model_version": model_version,
         "latency_ms": round(latency_ms, 2),
     }
 

@@ -19,6 +19,8 @@ Base path `/api/v1/ai/onerayze-assistant`. Swagger UI is at `/docs`, the OpenAPI
 | `GET /documents/{doc_id}/versions` | any known role | Versions of one document, newest first. Non-QA callers see only EFFECTIVE versions they may read |
 | `POST /documents` | QA only | Ingest a document version (201). A newer EFFECTIVE version marks the previous one SUPERSEDED. Writes one audit entry |
 
+Documents ingested through the API are held in memory and are lost on restart; the audit log keeps their entries.
+
 Errors: `401` missing, bad or expired token; `403` wrong role; `404` unknown document (identical for a document the caller may not read); `409` version already exists; `422` invalid request. An error never contains a stack trace.
 
 ## Run it
@@ -57,7 +59,7 @@ docker run --rm -p 8002:8000 -e ONERAYZE_JWT_SECRET=<dev secret> -v onerayze-dat
 
 - **Baseline (default):** BM25 keyword search returns the top matching sections with citations. No LLM. `mode` is `BASELINE`, `meta.model_version` ends in `+baseline`.
 - **Final:** hybrid search (BM25 plus embeddings) and an LLM that writes the answer from the found sections only. It switches on when `OPENROUTER_API_KEY` is set. It also needs `OPENROUTER_MODEL` (the model name; the search code reads it, and without it every question comes back "not found") and `pip install -r requirements-search.txt` (or `ONERAYZE_WITH_SEARCH=1` with compose, `--build-arg WITH_SEARCH=1` for the image). `mode` is `LLM`, `model_version` ends in `+llm`. Synthetic data only.
-- **The baseline always stays available.** If the hybrid + LLM search raises an error (a missing package, no network), `/ask` answers from the BM25 baseline instead of failing, and logs one ERROR line with the kind of error (never its text, which could hold the question). `meta.model_version` still says `+llm` in that case; the `mode` field of the answer says `BASELINE`.
+- **The baseline always stays available.** If the hybrid + LLM search raises an error (a missing package, no network), `/ask` answers from the BM25 baseline instead of failing, and logs one ERROR line with the kind of error (never its text, which could hold the question). `meta.model_version` follows the mode that answer really used, so it says `+baseline` in that case, and also for a "not found" (which never calls the LLM). It says `+llm` only when the LLM wrote the answer. Responses with no answer of their own (health, documents, errors) report the configured version.
 
 ## Get a token and try it
 

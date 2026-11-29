@@ -49,4 +49,6 @@ def ask_question(
         # Only the kind of error is logged: never its text, which could hold the question.
         logger.error("Search failed (%s); answering from the BM25 baseline", type(error).__name__)
         result = ask_baseline(body.question, roles, body.include_history)
-    return success_response(request, AskResult.model_validate(result))
+    answer = AskResult.model_validate(result)
+    request.state.answer_mode = answer.mode  # meta.model_version then follows the mode really used
+    return success_response(request, answer)
