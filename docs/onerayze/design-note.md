@@ -29,7 +29,7 @@ The OneRayze backend calls our API with the user's JWT.
 
 ## 5. Approach
 1. **Store:** each document is one Markdown file in `data/onerayze/` with its metadata at the top (doc_id, version, status, effective_date, classification, owner_department). Loaded into memory at start-up.
-2. **Chunk:** one chunk per numbered section, so every chunk already carries its citation (`SOP-MFG-014 v3.0 §5.2`).
+2. **Chunk:** one chunk per numbered section, so every chunk already carries its citation (`SOP-MFG-014 v3.0 §5.2`). The `Revision History` section is not indexed: it lists old values (e.g. "48 hours") that the document no longer uses, and searching it could cite an outdated answer from an EFFECTIVE document.
 3. **Filter, then search:** drop every chunk the caller may not see (classification not in the union of the caller's roles, and anything not EFFECTIVE unless QA asked for history). Search the rest with keyword (BM25) plus embedding scores added together. Hidden chunks are never searched, so they can't leak.
 4. **Answer:** if the best score is too low, say "not found". Otherwise:
    - **Baseline:** return the top sections with their citations. No LLM.
