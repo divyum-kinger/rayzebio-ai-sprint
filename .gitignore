@@ -11,6 +11,7 @@ dist/
 .venv/
 venv/
 env/
+.venv*/
 
 # Environment files (secrets). The committed template .env.example stays tracked.
 # --- Secrets: never commit real env files (.env.example IS committed) ---

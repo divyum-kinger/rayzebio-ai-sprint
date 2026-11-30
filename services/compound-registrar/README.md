@@ -2,7 +2,7 @@
 
 Team A service for the RayzeBio AI/ML sprint. Validates submitted structures, decides whether a molecule is new or already registered, and finds similar registered compounds. Base path: `/api/v1/ai/compound-registrar`.
 
-> Status: all six endpoints are live. Chemistry and similarity currently use **mock** implementations that only know the contract-fixture structures, until the RDKit engine is plugged in (see `docs/compound-registrar/chemistry-engine-interface.md`).
+> Status: all six endpoints are live with the **RDKit** chemistry engine and Morgan/Tanimoto similarity index (`app/chemistry/rdkit_engine/`, Ansh). RDKit is the default, locally and in Docker (verified in CI: image build, RDKit smoke test, restart). `REGISTRAR_CHEMISTRY_ENGINE=mock` selects a fixture-only stand-in, which the original tests use. Evaluation results: `docs/compound-registrar/evaluation-report.md`.
 
 ## Run with Docker (one command)
 
@@ -125,7 +125,7 @@ Tests set their own throwaway secret, so they need no `.env`.
 | `REGISTRAR_JWT_SECRET` (or `JWT_SECRET`) | none, required | HMAC secret used to verify JWTs |
 | `REGISTRAR_JWT_ALGORITHM` | `HS256` | Only this algorithm is accepted |
 | `REGISTRAR_JWT_REQUIRE_EXP` | `true` | Reject tokens without an expiry |
-| `REGISTRAR_CHEMISTRY_ENGINE` | `mock` | Chemistry engine (`rdkit` once Ansh's engine is added) |
+| `REGISTRAR_CHEMISTRY_ENGINE` | `rdkit` | `rdkit` = RDKit engine + Morgan/Tanimoto index; `mock` = fixture-only stand-in used by the original tests |
 | `REGISTRAR_DATABASE_URL` | `sqlite:///./registrar.db` (Docker: `/data/registrar.db`) | Registry database |
 | `REGISTRAR_FORM_ID_NAMESPACE` | proposed UUID | UUIDv5 namespace for form IDs; must match the contract fixtures (pending Ansh) |
 | `REGISTRAR_MOCK_FIXTURES_DIR` | auto-detected | Where the mock engine reads `contracts/fixtures/compound-registrar` |
@@ -139,7 +139,9 @@ Tokens need `sub`, `role` and `exp` claims. A missing or invalid token gets 401.
 
 - A request with **no token and a body that is not valid JSON** gets 422, not 401. FastAPI parses JSON before running auth dependencies. All other cases follow 401 → 403 → 422.
 - `405 Method Not Allowed` uses error code `VALIDATION_ERROR`, because the contract has no dedicated code.
-- The mock chemistry engine only knows the structures in `contracts/fixtures/compound-registrar/`, and the mock similarity index compares SMILES text, not fingerprints.
+- In `mock` mode only the structures in `contracts/fixtures/compound-registrar/` get real answers, and similarity compares SMILES text. Use `rdkit` for anything else.
+- Chemistry limits of the RDKit engine (tautomers, isotope-created stereo, covalently drawn metals, some charge-separated forms) are listed in `docs/compound-registrar/known-limitations-and-next-steps.md`.
+- A `registrar-data` volume created under the mock engine should not be reused with RDKit; the database does not record which engine wrote it.
 - **Administrative override is an acknowledgement, not a forced registration.** Parents and form identities are unique by design (never two IDs for one molecule), so an override cannot create a second record for an identical structure. A `REGISTRAR_ADMIN` overriding a `DUPLICATE` gets the same IDs back with `override` echoed, and one `OVERRIDE` audit entry is written with the reason. An override on any other decision is refused with 422 and stores nothing. Pending confirmation by the team lead.
 - `form_id_namespace` is a placeholder until it is aligned with the namespace used for the contract fixtures.
 - The index is in memory and rebuilt from the database at startup; it is not shared between processes.

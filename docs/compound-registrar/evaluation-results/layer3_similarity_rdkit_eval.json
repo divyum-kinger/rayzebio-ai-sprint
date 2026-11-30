@@ -1,0 +1,362 @@
+{
+ "quality": {
+  "index": "morgan-r2-2048-chiral-tanimoto",
+  "split": "eval",
+  "queries": 282,
+  "exact": {
+   "cases": 178,
+   "rank1_score_1": 176,
+   "queries_with_other_hit_at_1": 6,
+   "in_top_tie_group": 178,
+   "tie_group_larger_than_one": 6,
+   "rank_counts": {
+    "1": 176,
+    "2": 2
+   },
+   "mrr": 0.9943820224719101,
+   "not_rank1_examples": [
+    {
+     "id": "c172",
+     "group": "salt",
+     "smiles": "C(N1CCN(CCN(CC1)CC(O)=O)CC(=O)O)C(O)=O.Cl",
+     "exact_rank": 2,
+     "top": [
+      [
+       "RZ-000018",
+       1.0
+      ],
+      [
+       "RZ-000020",
+       1.0
+      ],
+      [
+       "RZ-000021",
+       0.2609
+      ]
+     ]
+    },
+    {
+     "id": "c383",
+     "group": "salt",
+     "smiles": "C1N([C@H](c2ccccc2)c2ccc(cc2)Cl)CCN(C1)CCOCC(=O)O.Cl",
+     "exact_rank": 2,
+     "top": [
+      [
+       "RZ-000168",
+       1.0
+      ],
+      [
+       "RZ-000169",
+       1.0
+      ],
+      [
+       "RZ-000069",
+       0.3269
+      ]
+     ]
+    }
+   ]
+  },
+  "stereo": {
+   "cases": 40,
+   "relative_in_top10_and_not_1": 40,
+   "relative_rank1": 39
+  },
+  "near": {
+   "cases": 34,
+   "source_in_top10": 34,
+   "source_rank1": 33,
+   "mrr": 0.9852941176470589,
+   "unresolved_source": 11
+  },
+  "new": {
+   "cases": 19,
+   "no_hit_at_1": 19
+  },
+  "other_hit_at_1_examples": [
+   {
+    "id": "c172",
+    "group": "salt",
+    "smiles": "C(N1CCN(CCN(CC1)CC(O)=O)CC(=O)O)C(O)=O.Cl",
+    "top": [
+     [
+      "RZ-000018",
+      1.0
+     ],
+     [
+      "RZ-000020",
+      1.0
+     ],
+     [
+      "RZ-000021",
+      0.2609
+     ]
+    ]
+   },
+   {
+    "id": "c212",
+    "group": "labelled",
+    "smiles": "C(N1CCN(CCN(CCN(CC(=O)[O-])CC1)CC(=O)[O-])CC([O-])=O)C(O)=O.[225Ac+3]",
+    "top": [
+     [
+      "RZ-000018",
+      1.0
+     ],
+     [
+      "RZ-000020",
+      1.0
+     ],
+     [
+      "RZ-000021",
+      0.2609
+     ]
+    ]
+   },
+   {
+    "id": "c291",
+    "group": "salt",
+    "smiles": "OC=O.OC=O.C1CN(CCN(CCN(CC(O)=O)CCN1CC(O)=O)CC(O)=O)CC(O)=O",
+    "top": [
+     [
+      "RZ-000018",
+      1.0
+     ],
+     [
+      "RZ-000020",
+      1.0
+     ],
+     [
+      "RZ-000021",
+      0.2609
+     ]
+    ]
+   },
+   {
+    "id": "c361",
+    "group": "labelled",
+    "smiles": "C(N1CCN(CCN(CCN(CC1)CC(=O)[O-])CC(O)=O)CC([O-])=O)C(=O)[O-].[177Lu+3]",
+    "top": [
+     [
+      "RZ-000018",
+      1.0
+     ],
+     [
+      "RZ-000020",
+      1.0
+     ],
+     [
+      "RZ-000021",
+      0.2609
+     ]
+    ]
+   },
+   {
+    "id": "c383",
+    "group": "salt",
+    "smiles": "C1N([C@H](c2ccccc2)c2ccc(cc2)Cl)CCN(C1)CCOCC(=O)O.Cl",
+    "top": [
+     [
+      "RZ-000168",
+      1.0
+     ],
+     [
+      "RZ-000169",
+      1.0
+     ],
+     [
+      "RZ-000069",
+      0.3269
+     ]
+    ]
+   },
+   {
+    "id": "c385",
+    "group": "salt",
+    "smiles": "c1c(ccc(C(c2ccccc2)N2CCN(CCOCC(O)=O)CC2)c1)Cl.OC(=O)C(F)(F)F",
+    "top": [
+     [
+      "RZ-000168",
+      1.0
+     ],
+     [
+      "RZ-000169",
+      1.0
+     ],
+     [
+      "RZ-000069",
+      0.3269
+     ]
+    ]
+   }
+  ],
+  "ordering_violations": [],
+  "direct_computation_mismatches": [],
+  "failures": [
+   {
+    "id": "c172",
+    "group": "salt",
+    "smiles": "C(N1CCN(CCN(CC1)CC(O)=O)CC(=O)O)C(O)=O.Cl",
+    "top": [
+     [
+      "RZ-000018",
+      1.0
+     ],
+     [
+      "RZ-000020",
+      1.0
+     ],
+     [
+      "RZ-000021",
+      0.2609
+     ]
+    ],
+    "kind": "exact",
+    "ok": false,
+    "ties_at_one": 1,
+    "exact_rank": 2,
+    "in_top_tie_group": true,
+    "tie_group_size": 2
+   },
+   {
+    "id": "c383",
+    "group": "salt",
+    "smiles": "C1N([C@H](c2ccccc2)c2ccc(cc2)Cl)CCN(C1)CCOCC(=O)O.Cl",
+    "top": [
+     [
+      "RZ-000168",
+      1.0
+     ],
+     [
+      "RZ-000169",
+      1.0
+     ],
+     [
+      "RZ-000069",
+      0.3269
+     ]
+    ],
+    "kind": "exact",
+    "ok": false,
+    "ties_at_one": 1,
+    "exact_rank": 2,
+    "in_top_tie_group": true,
+    "tie_group_size": 2
+   }
+  ]
+ },
+ "collisions": [
+  {
+   "set": "seed registry",
+   "structures": 207,
+   "collision_groups": 3,
+   "structures_in_collisions": 6,
+   "stereo_only_groups": 2,
+   "constitutional_groups": 1,
+   "stereo_only_examples": [
+    [
+     "COc1ccc2nc(S(=O)Cc3ncc(C)c(OC)c3C)[nH]c2c1",
+     "COc1ccc2nc([S@@](=O)Cc3ncc(C)c(OC)c3C)[nH]c2c1"
+    ],
+    [
+     "O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1",
+     "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
+    ]
+   ],
+   "constitutional_examples": [
+    [
+     "O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CC1"
+    ]
+   ]
+  },
+  {
+   "set": "padded registry (10,000)",
+   "structures": 10000,
+   "collision_groups": 145,
+   "structures_in_collisions": 318,
+   "stereo_only_groups": 3,
+   "constitutional_groups": 142,
+   "stereo_only_examples": [
+    [
+     "COc1ccc2nc(S(=O)Cc3ncc(C)c(OC)c3C)[nH]c2c1",
+     "COc1ccc2nc([S@@](=O)Cc3ncc(C)c(OC)c3C)[nH]c2c1"
+    ],
+    [
+     "O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1",
+     "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
+    ],
+    [
+     "CCOc1c(C)cnc(C[S@](=O)c2nc3ccc(OC)cc3[nH]2)c1C",
+     "CCOc1c(C)cnc(CS(=O)c2nc3ccc(OC)cc3[nH]2)c1C"
+    ]
+   ],
+   "constitutional_examples": [
+    [
+     "O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CC1"
+    ],
+    [
+     "O=C1[C@H](CC[C@H](O)c2ccc(Cl)cc2)[C@@H](c2ccc(O)cc2)N1c1ccc(F)cc1",
+     "O=C1[C@H](CC[C@H](O)c2ccc(F)cc2)[C@@H](c2ccc(O)cc2)N1c1ccc(Cl)cc1"
+    ],
+    [
+     "COc1ccc(CCC(=O)NCCCCCC(=O)NCCCC[C@H](NC(=O)N[C@@H](CCC(=O)O)C(=O)O)C(=O)O)cc1CN(CCN(CC(=O)O)Cc1cc(CCC(=O)O)...",
+     "COc1ccc(CCC(=O)O)cc1CN(CCN(CC(=O)O)Cc1cc(CCC(=O)NCCCCCC(=O)NCCCC[C@H](NC(=O)N[C@@H](CCC(=O)O)C(=O)O)C(=O)O)..."
+    ],
+    [
+     "CCCOC(=O)C1=C(COCCN)N(C)C(C)=C(C(=O)OCC)C1c1ccccc1Cl",
+     "CCCOC(=O)C1=C(C)N(C)C(COCCN)=C(C(=O)OCC)C1c1ccccc1Cl"
+    ],
+    [
+     "CCOc1ccc([C@@H]2[C@@H](CC[C@H](O)c3ccc(F)cc3)C(=O)N2c2ccc(Cl)cc2)cc1",
+     "CCOc1ccc([C@@H]2[C@@H](CC[C@H](O)c3ccc(Cl)cc3)C(=O)N2c2ccc(F)cc2)cc1"
+    ],
+    [
+     "CCCCCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(F)cc4)cc23)c1F",
+     "CCCCCCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(F)cc4)cc23)c1F",
+     "CCCCCCCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(F)cc4)cc23)c1F"
+    ]
+   ]
+  }
+ ],
+ "performance": {
+  "index": "morgan-r2-2048-chiral-tanimoto",
+  "registry_size": 10000,
+  "padded_sha256": "b09171087d6081bd88d4420ee67312c286abd162328fd16d90d43e17d1a9d773",
+  "build_s": 5.936558199999126,
+  "member_queries": {
+   "n": 200,
+   "p50_ms": 10.049800001070253,
+   "p95_ms": 13.619700001072488,
+   "p99_ms": 27.938900000663125,
+   "max_ms": 36.22200000063458
+  },
+  "novel_queries": {
+   "n": 142,
+   "p50_ms": 9.689049999906274,
+   "p95_ms": 12.793599998985883,
+   "p99_ms": 14.3618999991304,
+   "max_ms": 25.316900000689202
+  },
+  "end_to_end_member_queries": {
+   "n": 200,
+   "p50_ms": 20.137600001362443,
+   "p95_ms": 30.488899999909336,
+   "p99_ms": 40.5306999982713,
+   "max_ms": 55.86629999925208
+  },
+  "end_to_end_novel_queries": {
+   "n": 142,
+   "p50_ms": 19.552450000446697,
+   "p95_ms": 26.6405999991548,
+   "p99_ms": 40.78230000050098,
+   "max_ms": 72.50510000085342
+  },
+  "hardware": {
+   "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+   "python": "3.11.9",
+   "platform": "Windows-10-10.0.26300-SP0",
+   "rdkit": "2025.09.2"
+  }
+ }
+}

@@ -16,8 +16,9 @@ class Settings(BaseSettings):
 
     service_name: str = "compound-registrar"
     service_version: str = "0.1.0"
-    # Which chemistry engine to use. Only "mock" exists until Ansh's RDKit engine is added.
-    chemistry_engine: Literal["mock"] = "mock"
+    # Which chemistry engine, with the similarity index that goes with it: "mock" replays the contract
+    # fixtures; "rdkit" is the RDKit engine with the Morgan/Tanimoto index.
+    chemistry_engine: Literal["mock", "rdkit"] = "rdkit"
     # Where the mock engine reads the contract fixtures; None = search above the code.
     mock_fixtures_dir: Path | None = None
     log_level: str = "INFO"
