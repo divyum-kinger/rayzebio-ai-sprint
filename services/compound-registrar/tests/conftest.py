@@ -11,6 +11,8 @@ from typing import Any
 # builds the app at import time and refuses to start without a secret).
 TEST_JWT_SECRET = "test-only-secret-not-used-anywhere-else-0123456789"
 os.environ["REGISTRAR_JWT_SECRET"] = TEST_JWT_SECRET
+# The original tests describe the fixture-only mock engine; select it explicitly now that rdkit is the default.
+os.environ["REGISTRAR_CHEMISTRY_ENGINE"] = "mock"
 # The import-time app (app.main.app) gets a throwaway database, never ./registrar.db.
 import tempfile  # noqa: E402
 

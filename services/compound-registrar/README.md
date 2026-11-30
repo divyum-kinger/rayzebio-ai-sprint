@@ -2,7 +2,7 @@
 
 Team A service for the RayzeBio AI/ML sprint. Validates submitted structures, decides whether a molecule is new or already registered, and finds similar registered compounds. Base path: `/api/v1/ai/compound-registrar`.
 
-> Status: all six endpoints are live with the **RDKit** chemistry engine and Morgan/Tanimoto similarity index (`app/chemistry/rdkit_engine/`, Ansh). The Docker image runs RDKit. For a local run, set `REGISTRAR_CHEMISTRY_ENGINE=rdkit` (the default is still `mock`, a fixture-only stand-in, until the RDKit image has passed CI). Evaluation results: `docs/compound-registrar/evaluation-report.md`.
+> Status: all six endpoints are live with the **RDKit** chemistry engine and Morgan/Tanimoto similarity index (`app/chemistry/rdkit_engine/`, Ansh). RDKit is the default, locally and in Docker (verified in CI: image build, RDKit smoke test, restart). `REGISTRAR_CHEMISTRY_ENGINE=mock` selects a fixture-only stand-in, which the original tests use. Evaluation results: `docs/compound-registrar/evaluation-report.md`.
 
 ## Run with Docker (one command)
 
@@ -125,7 +125,7 @@ Tests set their own throwaway secret, so they need no `.env`.
 | `REGISTRAR_JWT_SECRET` (or `JWT_SECRET`) | none, required | HMAC secret used to verify JWTs |
 | `REGISTRAR_JWT_ALGORITHM` | `HS256` | Only this algorithm is accepted |
 | `REGISTRAR_JWT_REQUIRE_EXP` | `true` | Reject tokens without an expiry |
-| `REGISTRAR_CHEMISTRY_ENGINE` | `mock` (Docker: `rdkit`) | `rdkit` = RDKit engine + Morgan/Tanimoto index; `mock` = fixture-only stand-in used by the original tests |
+| `REGISTRAR_CHEMISTRY_ENGINE` | `rdkit` | `rdkit` = RDKit engine + Morgan/Tanimoto index; `mock` = fixture-only stand-in used by the original tests |
 | `REGISTRAR_DATABASE_URL` | `sqlite:///./registrar.db` (Docker: `/data/registrar.db`) | Registry database |
 | `REGISTRAR_FORM_ID_NAMESPACE` | proposed UUID | UUIDv5 namespace for form IDs; must match the contract fixtures (pending Ansh) |
 | `REGISTRAR_MOCK_FIXTURES_DIR` | auto-detected | Where the mock engine reads `contracts/fixtures/compound-registrar` |

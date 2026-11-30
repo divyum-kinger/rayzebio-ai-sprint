@@ -40,7 +40,7 @@ from tests.test_container import DOCKERFILE, SERVICE, copy_instructions
 
 CONFIG_ALLOWS_RDKIT = "rdkit" in get_args(Settings.model_fields["chemistry_engine"].annotation)
 DOCKERFILE_SELECTS_RDKIT = bool(re.search(r"^ENV\s+.*REGISTRAR_CHEMISTRY_ENGINE[= ]rdkit", DOCKERFILE.read_text(encoding="utf-8"), flags=re.M))
-DEFAULT_ENGINE = "mock"  # flips to "rdkit" together with the default switch (after integration and Docker verification)
+DEFAULT_ENGINE = "rdkit"  # flipped with the default switch, after the CI docker job passed with the RDKit image
 
 needs_wiring = pytest.mark.xfail(
     not CONFIG_ALLOWS_RDKIT,

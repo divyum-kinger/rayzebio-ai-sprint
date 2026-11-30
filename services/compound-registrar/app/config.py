@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     service_version: str = "0.1.0"
     # Which chemistry engine, with the similarity index that goes with it: "mock" replays the contract
     # fixtures; "rdkit" is the RDKit engine with the Morgan/Tanimoto index.
-    chemistry_engine: Literal["mock", "rdkit"] = "mock"
+    chemistry_engine: Literal["mock", "rdkit"] = "rdkit"
     # Where the mock engine reads the contract fixtures; None = search above the code.
     mock_fixtures_dir: Path | None = None
     log_level: str = "INFO"
