@@ -127,7 +127,7 @@ Tests set their own throwaway secret, so they need no `.env`.
 | `REGISTRAR_JWT_REQUIRE_EXP` | `true` | Reject tokens without an expiry |
 | `REGISTRAR_CHEMISTRY_ENGINE` | `rdkit` | `rdkit` = RDKit engine + Morgan/Tanimoto index; `mock` = fixture-only stand-in used by the original tests |
 | `REGISTRAR_DATABASE_URL` | `sqlite:///./registrar.db` (Docker: `/data/registrar.db`) | Registry database |
-| `REGISTRAR_FORM_ID_NAMESPACE` | proposed UUID | UUIDv5 namespace for form IDs; must match the contract fixtures (pending Ansh) |
+| `REGISTRAR_FORM_ID_NAMESPACE` | `3c444816-1746-5870-80a1-48342cb3818c` | UUIDv5 namespace for form IDs; reproduces every form ID in the contract fixtures |
 | `REGISTRAR_MOCK_FIXTURES_DIR` | auto-detected | Where the mock engine reads `contracts/fixtures/compound-registrar` |
 | `REGISTRAR_LOG_LEVEL` | `INFO` | Log level (logs are JSON on stdout) |
 
@@ -143,7 +143,7 @@ Tokens need `sub`, `role` and `exp` claims. A missing or invalid token gets 401.
 - Chemistry limits of the RDKit engine (tautomers, isotope-created stereo, covalently drawn metals, some charge-separated forms) are listed in `docs/compound-registrar/known-limitations-and-next-steps.md`.
 - A `registrar-data` volume created under the mock engine should not be reused with RDKit; the database does not record which engine wrote it.
 - **Administrative override is an acknowledgement, not a forced registration.** Parents and form identities are unique by design (never two IDs for one molecule), so an override cannot create a second record for an identical structure. A `REGISTRAR_ADMIN` overriding a `DUPLICATE` gets the same IDs back with `override` echoed, and one `OVERRIDE` audit entry is written with the reason. An override on any other decision is refused with 422 and stores nothing. Pending confirmation by the team lead.
-- `form_id_namespace` is a placeholder until it is aligned with the namespace used for the contract fixtures.
+- Changing `REGISTRAR_FORM_ID_NAMESPACE` changes every new form ID; a registry created with another namespace holds different IDs and should not be reused.
 - The index is in memory and rebuilt from the database at startup; it is not shared between processes.
 - SQLite allows one writer at a time; fine for the sprint, not for production load.
 - Dependencies are pinned for Python 3.11; other Python versions are untested.

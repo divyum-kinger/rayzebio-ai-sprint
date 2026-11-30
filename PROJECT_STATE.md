@@ -33,14 +33,13 @@ Stage numbers used below: 1 parsing and standardisation, 2 stereochemistry, isot
 
 ## Pending (in order)
 1. Rohan reviews the Team A RDKit pull request (new files plus two shared edits: `requirements.txt` gets `rdkit==2025.09.2`, root `.gitignore` gets `.venv*/`).
-2. Rohan decides on the Stage 4 diffs: apply 01 to 03, let the CI docker job verify RDKit in the image, then 04 (default `rdkit`, `conftest.py` selects `mock`).
-3. Form-ID UUID name serialisation (below).
+2. Done 2026-11-30 in PR #14 (awaiting review): Stage 4 diffs 01 to 03 applied, CI docker job verified RDKit in the image, then 04 (default `rdkit`).
+3. Done 2026-11-30: form-ID namespace set to `3c444816-1746-5870-80a1-48342cb3818c` (decision 18); `tests/test_form_ids.py` matches all fixture form IDs.
 4. Chemist review of the labels listed under "Known limitations".
 5. Optional follow-ups, none requested: pin numpy and Pillow; a CI guard that fails if `import rdkit` fails; CI lint (shared duty); a CI check for `data/**`.
 6. Demo preparation for Mon 30 Nov.
 
 ## Unresolved / needs coordination
-- **Form-ID UUID name serialisation** must match the contract fixtures; coordinate with Rohan. The fixture namespace found earlier is `3c444816-1746-5870-80a1-48342cb3818c`; the name string is unknown and must not be guessed. The service namespace in `config.py` is a placeholder, and no test compares generated IDs with fixture IDs. The database is append-only, so settle this before any real data exists.
 - Audit scope (duplicates and rejected submissions are not audited) and the meaning of an admin override are open questions for Rohan and the lead (raised in the PR #7 review).
 - Other open chemistry questions are listed in `docs/compound-registrar/decisions.md`.
 
