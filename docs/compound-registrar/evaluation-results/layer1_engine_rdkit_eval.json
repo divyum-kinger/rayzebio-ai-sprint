@@ -1,0 +1,390 @@
+{
+ "engine": "rdkit-2025.09.2",
+ "split": "eval",
+ "counts": {
+  "labelled_cases": 309,
+  "seed_parents": 207
+ },
+ "rejection": {
+  "cases": 27,
+  "correct_code_and_reason": 27,
+  "false_rejections": 0,
+  "accepted_cases": 282
+ },
+ "aspect_ok": {
+  "parent": 282,
+  "counterions": 282,
+  "metal": 282,
+  "isotopes": 282,
+  "form_type": 282
+ },
+ "component_ok": 122,
+ "component_cases": 122,
+ "isotope": {
+  "cases": 20,
+  "parent_equals_unlabelled": 20
+ },
+ "pairs_vs_oracle": {
+  "items": 489,
+  "engine_same_pairs": 267,
+  "reference_same_pairs": 267,
+  "agreeing_pairs": 267,
+  "wrongly_merged_pairs": 0,
+  "wrongly_split_pairs": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "pairs_vs_inchikey": {
+  "items": 489,
+  "engine_same_pairs": 267,
+  "reference_same_pairs": 271,
+  "agreeing_pairs": 267,
+  "wrongly_merged_pairs": 0,
+  "wrongly_split_pairs": 4,
+  "precision": 1.0,
+  "recall": 0.985239852398524
+ },
+ "inchikey_review": [
+  {
+   "inchikey": "XUFQPHANEAPEMJ-UHFFFAOYSA-N",
+   "engine_parents": [
+    "NC(N)=Nc1nc(CSCC/C(N)=N/S(N)(=O)=O)cs1",
+    "NC(N)=Nc1nc(CSCC/C(N)=N\\S(N)(=O)=O)cs1"
+   ],
+   "note": "engine keeps these apart but InChI treats them as one structure (review: tautomer or flat/specified stereo?)"
+  }
+ ],
+ "stereo": [
+  {
+   "id": "c009",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c011",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c021",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c030",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c031",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c054",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c076",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c077",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c083",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c088",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c091",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c097",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c098",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c100",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c107",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c140",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c157",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c174",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c179",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c184",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c207",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c227",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c240",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c247",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c263",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c268",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c273",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c284",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c296",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c333",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c334",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c335",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c345",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c358",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c370",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c384",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c386",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c388",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c391",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c399",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  }
+ ],
+ "invariance": {
+  "checked": 2445,
+  "failed": 0
+ },
+ "fixed_point": {
+  "checked": 489,
+  "failed": 0
+ },
+ "by_group": {
+  "duplicate": {
+   "cases": 56,
+   "fully_correct": 56
+  },
+  "invalid": {
+   "cases": 27,
+   "fully_correct": 27
+  },
+  "isotope": {
+   "cases": 20,
+   "fully_correct": 20
+  },
+  "labelled": {
+   "cases": 22,
+   "fully_correct": 22
+  },
+  "labelled-duplicate": {
+   "cases": 9,
+   "fully_correct": 9
+  },
+  "near-miss": {
+   "cases": 45,
+   "fully_correct": 45
+  },
+  "new": {
+   "cases": 19,
+   "fully_correct": 19
+  },
+  "salt": {
+   "cases": 52,
+   "fully_correct": 52
+  },
+  "salt-duplicate": {
+   "cases": 19,
+   "fully_correct": 19
+  },
+  "stereo": {
+   "cases": 40,
+   "fully_correct": 40
+  }
+ },
+ "failures": []
+}

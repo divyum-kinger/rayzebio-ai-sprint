@@ -6,3 +6,5 @@ SQLAlchemy==2.0.40
 PyJWT==2.10.1
 # transitive pin: newer anyio deprecates APIs this Starlette version uses
 anyio==4.9.0
+# chemistry engine (Team A); pulls in numpy and Pillow, which are not pinned here yet
+rdkit==2025.09.2

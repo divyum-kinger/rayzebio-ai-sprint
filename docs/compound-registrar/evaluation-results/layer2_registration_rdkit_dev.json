@@ -1,0 +1,235 @@
+{
+ "engine": "rdkit-2025.09.2",
+ "split": "dev",
+ "cases_in_split": 91,
+ "seed_size": 207,
+ "free": {
+  "metrics": {
+   "cases": 91,
+   "accuracy": 1.0,
+   "duplicate_tp": 26,
+   "duplicate_fp": 0,
+   "duplicate_fn": 0,
+   "duplicate_precision": 1.0,
+   "duplicate_recall": 1.0,
+   "stereo_cases": 10,
+   "stereo_wrongly_merged": 0,
+   "invalid_cases": 13,
+   "invalid_rejected_with_reason": 13,
+   "idempotency_checked": 78,
+   "idempotency_failures": 0
+  },
+  "duplicate_precision_ci": [
+   0.8712669561953784,
+   1.0
+  ],
+  "duplicate_recall_ci": [
+   0.8712669561953784,
+   1.0
+  ],
+  "by_group": {
+   "duplicate": {
+    "cases": 14,
+    "correct": 14
+   },
+   "invalid": {
+    "cases": 13,
+    "correct": 13
+   },
+   "isotope": {
+    "cases": 5,
+    "correct": 5
+   },
+   "labelled": {
+    "cases": 8,
+    "correct": 8
+   },
+   "labelled-duplicate": {
+    "cases": 6,
+    "correct": 6
+   },
+   "near-miss": {
+    "cases": 15,
+    "correct": 15
+   },
+   "new": {
+    "cases": 6,
+    "correct": 6
+   },
+   "salt": {
+    "cases": 8,
+    "correct": 8
+   },
+   "salt-duplicate": {
+    "cases": 6,
+    "correct": 6
+   },
+   "stereo": {
+    "cases": 10,
+    "correct": 10
+   }
+  },
+  "duplicates_predicted_by_expected_group": {},
+  "stereo_wrongly_merged_by_kind": {
+   "R/S": {
+    "cases": 10,
+    "wrongly_merged": 0
+   }
+  },
+  "confusion": {},
+  "failures": []
+ },
+ "teacher": {
+  "metrics": {
+   "cases": 91,
+   "accuracy": 1.0,
+   "duplicate_tp": 26,
+   "duplicate_fp": 0,
+   "duplicate_fn": 0,
+   "duplicate_precision": 1.0,
+   "duplicate_recall": 1.0,
+   "stereo_cases": 10,
+   "stereo_wrongly_merged": 0,
+   "invalid_cases": 13,
+   "invalid_rejected_with_reason": 13,
+   "idempotency_checked": 0,
+   "idempotency_failures": 0
+  },
+  "duplicate_precision_ci": [
+   0.8712669561953784,
+   1.0
+  ],
+  "duplicate_recall_ci": [
+   0.8712669561953784,
+   1.0
+  ],
+  "by_group": {
+   "duplicate": {
+    "cases": 14,
+    "correct": 14
+   },
+   "invalid": {
+    "cases": 13,
+    "correct": 13
+   },
+   "isotope": {
+    "cases": 5,
+    "correct": 5
+   },
+   "labelled": {
+    "cases": 8,
+    "correct": 8
+   },
+   "labelled-duplicate": {
+    "cases": 6,
+    "correct": 6
+   },
+   "near-miss": {
+    "cases": 15,
+    "correct": 15
+   },
+   "new": {
+    "cases": 6,
+    "correct": 6
+   },
+   "salt": {
+    "cases": 8,
+    "correct": 8
+   },
+   "salt-duplicate": {
+    "cases": 6,
+    "correct": 6
+   },
+   "stereo": {
+    "cases": 10,
+    "correct": 10
+   }
+  },
+  "duplicates_predicted_by_expected_group": {},
+  "stereo_wrongly_merged_by_kind": {
+   "R/S": {
+    "cases": 10,
+    "wrongly_merged": 0
+   }
+  },
+  "confusion": {},
+  "failures": []
+ },
+ "backend": {
+  "metrics": {
+   "cases": 91,
+   "accuracy": 1.0,
+   "duplicate_tp": 26,
+   "duplicate_fp": 0,
+   "duplicate_fn": 0,
+   "duplicate_precision": 1.0,
+   "duplicate_recall": 1.0,
+   "stereo_cases": 10,
+   "stereo_wrongly_merged": 0,
+   "invalid_cases": 13,
+   "invalid_rejected_with_reason": 13,
+   "idempotency_checked": 0,
+   "idempotency_failures": 0
+  },
+  "duplicate_precision_ci": [
+   0.8712669561953784,
+   1.0
+  ],
+  "duplicate_recall_ci": [
+   0.8712669561953784,
+   1.0
+  ],
+  "by_group": {
+   "duplicate": {
+    "cases": 14,
+    "correct": 14
+   },
+   "invalid": {
+    "cases": 13,
+    "correct": 13
+   },
+   "isotope": {
+    "cases": 5,
+    "correct": 5
+   },
+   "labelled": {
+    "cases": 8,
+    "correct": 8
+   },
+   "labelled-duplicate": {
+    "cases": 6,
+    "correct": 6
+   },
+   "near-miss": {
+    "cases": 15,
+    "correct": 15
+   },
+   "new": {
+    "cases": 6,
+    "correct": 6
+   },
+   "salt": {
+    "cases": 8,
+    "correct": 8
+   },
+   "salt-duplicate": {
+    "cases": 6,
+    "correct": 6
+   },
+   "stereo": {
+    "cases": 10,
+    "correct": 10
+   }
+  },
+  "duplicates_predicted_by_expected_group": {},
+  "stereo_wrongly_merged_by_kind": {
+   "R/S": {
+    "cases": 10,
+    "wrongly_merged": 0
+   }
+  },
+  "confusion": {},
+  "failures": []
+ },
+ "oracle_fallback_used": 412
+}

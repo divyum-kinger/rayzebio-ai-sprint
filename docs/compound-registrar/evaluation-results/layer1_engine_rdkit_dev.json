@@ -1,0 +1,171 @@
+{
+ "engine": "rdkit-2025.09.2",
+ "split": "dev",
+ "counts": {
+  "labelled_cases": 91,
+  "seed_parents": 207
+ },
+ "rejection": {
+  "cases": 13,
+  "correct_code_and_reason": 13,
+  "false_rejections": 0,
+  "accepted_cases": 78
+ },
+ "aspect_ok": {
+  "parent": 78,
+  "counterions": 78,
+  "metal": 78,
+  "isotopes": 78,
+  "form_type": 78
+ },
+ "component_ok": 33,
+ "component_cases": 33,
+ "isotope": {
+  "cases": 5,
+  "parent_equals_unlabelled": 5
+ },
+ "pairs_vs_oracle": {
+  "items": 285,
+  "engine_same_pairs": 46,
+  "reference_same_pairs": 46,
+  "agreeing_pairs": 46,
+  "wrongly_merged_pairs": 0,
+  "wrongly_split_pairs": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "pairs_vs_inchikey": {
+  "items": 285,
+  "engine_same_pairs": 46,
+  "reference_same_pairs": 46,
+  "agreeing_pairs": 46,
+  "wrongly_merged_pairs": 0,
+  "wrongly_split_pairs": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "inchikey_review": [],
+ "stereo": [
+  {
+   "id": "c016",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c017",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c050",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c065",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c103",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c256",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c275",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c283",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c285",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c374",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  }
+ ],
+ "invariance": {
+  "checked": 1425,
+  "failed": 0
+ },
+ "fixed_point": {
+  "checked": 285,
+  "failed": 0
+ },
+ "by_group": {
+  "duplicate": {
+   "cases": 14,
+   "fully_correct": 14
+  },
+  "invalid": {
+   "cases": 13,
+   "fully_correct": 13
+  },
+  "isotope": {
+   "cases": 5,
+   "fully_correct": 5
+  },
+  "labelled": {
+   "cases": 8,
+   "fully_correct": 8
+  },
+  "labelled-duplicate": {
+   "cases": 6,
+   "fully_correct": 6
+  },
+  "near-miss": {
+   "cases": 15,
+   "fully_correct": 15
+  },
+  "new": {
+   "cases": 6,
+   "fully_correct": 6
+  },
+  "salt": {
+   "cases": 8,
+   "fully_correct": 8
+  },
+  "salt-duplicate": {
+   "cases": 6,
+   "fully_correct": 6
+  },
+  "stereo": {
+   "cases": 10,
+   "fully_correct": 10
+  }
+ },
+ "failures": []
+}

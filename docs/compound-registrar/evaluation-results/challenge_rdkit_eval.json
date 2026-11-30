@@ -1,0 +1,213 @@
+{
+ "engine": "rdkit-2025.09.2",
+ "split": "eval",
+ "items": 301,
+ "by_basis": {
+  "consistency": {
+   "items": 15,
+   "passed": 15
+  },
+  "independent": {
+   "items": 280,
+   "passed": 280
+  },
+  "limitation": {
+   "items": 6,
+   "passed": 1
+  }
+ },
+ "by_family": [
+  {
+   "basis": "consistency",
+   "family": "isotope_parent",
+   "items": 7,
+   "passed": 7
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_position",
+   "items": 4,
+   "passed": 4
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_with_salt",
+   "items": 1,
+   "passed": 1
+  },
+  {
+   "basis": "consistency",
+   "family": "zwitterion",
+   "items": 3,
+   "passed": 3
+  },
+  {
+   "basis": "independent",
+   "family": "approved_salt",
+   "items": 18,
+   "passed": 18
+  },
+  {
+   "basis": "independent",
+   "family": "cis_trans_ring",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "explicit_h",
+   "items": 15,
+   "passed": 15
+  },
+  {
+   "basis": "independent",
+   "family": "ionic_salt",
+   "items": 3,
+   "passed": 3
+  },
+  {
+   "basis": "independent",
+   "family": "kekule",
+   "items": 30,
+   "passed": 30
+  },
+  {
+   "basis": "independent",
+   "family": "meso",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "redraw",
+   "items": 91,
+   "passed": 91
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_double_bond",
+   "items": 6,
+   "passed": 6
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_enantiomer",
+   "items": 30,
+   "passed": 30
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_one_centre",
+   "items": 29,
+   "passed": 29
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_partly_specified",
+   "items": 31,
+   "passed": 31
+  },
+  {
+   "basis": "independent",
+   "family": "unapproved_fragment",
+   "items": 23,
+   "passed": 23
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_covalent_metal",
+   "items": 1,
+   "passed": 0
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_isotope_stereo",
+   "items": 1,
+   "passed": 0
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_resonance",
+   "items": 2,
+   "passed": 1
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_tautomer",
+   "items": 2,
+   "passed": 0
+  }
+ ],
+ "failures": [
+  {
+   "id": "x385",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "Oc1ccccn1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "O=c1cccc[nH]1"
+   },
+   "rationale": "2-hydroxypyridine and 2-pyridone are tautomers of one compound; tautomers are not normalised (DECISIONS.md).",
+   "problem": "parents differ: Oc1ccccn1 vs O=c1cccc[nH]1"
+  },
+  {
+   "id": "x387",
+   "family": "limit_isotope_stereo",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "[2H][C@H](F)Cl",
+   "expected": {
+    "kind": "different_parent_same_stereo_key",
+    "ref": "[2H][C@@H](F)Cl"
+   },
+   "rationale": "The two CHD(F)Cl enantiomers differ only by isotope; the parent drops isotopes and their stereo (decision #9 limit).",
+   "problem": "parents are identical (merged)"
+  },
+  {
+   "id": "x388",
+   "family": "limit_covalent_metal",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "CC(=O)O[Lu]",
+   "expected": {
+    "kind": "components",
+    "ref": "CC(=O)O",
+    "metal": [
+     "Lu",
+     null
+    ],
+    "form_type": "LABELLED"
+   },
+   "rationale": "A covalently drawn Lu is rejected, not modelled (coordination is out of scope); ideally it would be read as a Lu complex.",
+   "problem": "rejected (INVALID_STRUCTURE): Lu is bonded to other atoms in this fragment; coordination is not modelled, so a metal must be written as a se"
+  },
+  {
+   "id": "x398",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "Oc1ccncc1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "O=c1cc[nH]cc1"
+   },
+   "rationale": "4-hydroxypyridine and 4-pyridone are tautomers; not normalised.",
+   "problem": "parents differ: Oc1ccncc1 vs O=c1cc[nH]cc1"
+  },
+  {
+   "id": "x401",
+   "family": "limit_resonance",
+   "basis": "limitation",
+   "split": "eval",
+   "smiles": "C[S+](C)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CS(C)=O"
+   },
+   "rationale": "Charge-separated and double-bond sulfoxide drawings are one compound; the Uncharger does not convert one into the other.",
+   "problem": "parents differ: C[S+](C)[O-] vs CS(C)=O"
+  }
+ ]
+}

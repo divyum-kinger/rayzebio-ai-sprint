@@ -1,0 +1,22 @@
+--- a/services/compound-registrar/app/config.py
++++ b/services/compound-registrar/app/config.py
+@@ -18,7 +18,7 @@
+     service_version: str = "0.1.0"
+     # Which chemistry engine, with the similarity index that goes with it: "mock" replays the contract
+     # fixtures; "rdkit" is the RDKit engine with the Morgan/Tanimoto index.
+-    chemistry_engine: Literal["mock", "rdkit"] = "mock"
++    chemistry_engine: Literal["mock", "rdkit"] = "rdkit"
+     # Where the mock engine reads the contract fixtures; None = search above the code.
+     mock_fixtures_dir: Path | None = None
+     log_level: str = "INFO"
+--- a/services/compound-registrar/tests/conftest.py
++++ b/services/compound-registrar/tests/conftest.py
+@@ -11,6 +11,8 @@
+ # builds the app at import time and refuses to start without a secret).
+ TEST_JWT_SECRET = "test-only-secret-not-used-anywhere-else-0123456789"
+ os.environ["REGISTRAR_JWT_SECRET"] = TEST_JWT_SECRET
++# The original tests describe the fixture-only mock engine; select it explicitly now that rdkit is the default.
++os.environ["REGISTRAR_CHEMISTRY_ENGINE"] = "mock"
+ # The import-time app (app.main.app) gets a throwaway database, never ./registrar.db.
+ import tempfile  # noqa: E402
+ 

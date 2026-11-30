@@ -1,0 +1,460 @@
+{
+ "engine": "rdkit-2025.09.2",
+ "split": "all",
+ "counts": {
+  "labelled_cases": 400,
+  "seed_parents": 207
+ },
+ "rejection": {
+  "cases": 40,
+  "correct_code_and_reason": 40,
+  "false_rejections": 0,
+  "accepted_cases": 360
+ },
+ "aspect_ok": {
+  "parent": 360,
+  "counterions": 360,
+  "metal": 360,
+  "isotopes": 360,
+  "form_type": 360
+ },
+ "component_ok": 155,
+ "component_cases": 155,
+ "isotope": {
+  "cases": 25,
+  "parent_equals_unlabelled": 25
+ },
+ "pairs_vs_oracle": {
+  "items": 567,
+  "engine_same_pairs": 428,
+  "reference_same_pairs": 428,
+  "agreeing_pairs": 428,
+  "wrongly_merged_pairs": 0,
+  "wrongly_split_pairs": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "pairs_vs_inchikey": {
+  "items": 567,
+  "engine_same_pairs": 428,
+  "reference_same_pairs": 432,
+  "agreeing_pairs": 428,
+  "wrongly_merged_pairs": 0,
+  "wrongly_split_pairs": 4,
+  "precision": 1.0,
+  "recall": 0.9907407407407407
+ },
+ "inchikey_review": [
+  {
+   "inchikey": "XUFQPHANEAPEMJ-UHFFFAOYSA-N",
+   "engine_parents": [
+    "NC(N)=Nc1nc(CSCC/C(N)=N/S(N)(=O)=O)cs1",
+    "NC(N)=Nc1nc(CSCC/C(N)=N\\S(N)(=O)=O)cs1"
+   ],
+   "note": "engine keeps these apart but InChI treats them as one structure (review: tautomer or flat/specified stereo?)"
+  }
+ ],
+ "stereo": [
+  {
+   "id": "c009",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c011",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c016",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c017",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c021",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c030",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c031",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c050",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c054",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c065",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c076",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c077",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c083",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c088",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c091",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c097",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c098",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c100",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c103",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c107",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c140",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c157",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c174",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c179",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c184",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c207",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c227",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c240",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c247",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c256",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c263",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c268",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c273",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c275",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c283",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c284",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c285",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c296",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c333",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c334",
+   "relatives": 2,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c335",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c345",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c358",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c370",
+   "relatives": 1,
+   "kind": "E/Z",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c374",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c384",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c386",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c388",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c391",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  },
+  {
+   "id": "c399",
+   "relatives": 1,
+   "kind": "R/S",
+   "merged": false,
+   "key_ok": true
+  }
+ ],
+ "invariance": {
+  "checked": 2835,
+  "failed": 0
+ },
+ "fixed_point": {
+  "checked": 567,
+  "failed": 0
+ },
+ "by_group": {
+  "duplicate": {
+   "cases": 70,
+   "fully_correct": 70
+  },
+  "invalid": {
+   "cases": 40,
+   "fully_correct": 40
+  },
+  "isotope": {
+   "cases": 25,
+   "fully_correct": 25
+  },
+  "labelled": {
+   "cases": 30,
+   "fully_correct": 30
+  },
+  "labelled-duplicate": {
+   "cases": 15,
+   "fully_correct": 15
+  },
+  "near-miss": {
+   "cases": 60,
+   "fully_correct": 60
+  },
+  "new": {
+   "cases": 25,
+   "fully_correct": 25
+  },
+  "salt": {
+   "cases": 60,
+   "fully_correct": 60
+  },
+  "salt-duplicate": {
+   "cases": 25,
+   "fully_correct": 25
+  },
+  "stereo": {
+   "cases": 50,
+   "fully_correct": 50
+  }
+ },
+ "failures": []
+}

@@ -1,0 +1,85 @@
+{
+ "quality": {
+  "index": "morgan-r2-2048-chiral-tanimoto",
+  "split": "dev",
+  "queries": 78,
+  "exact": {
+   "cases": 47,
+   "rank1_score_1": 47,
+   "queries_with_other_hit_at_1": 1,
+   "in_top_tie_group": 47,
+   "tie_group_larger_than_one": 1,
+   "rank_counts": {
+    "1": 47
+   },
+   "mrr": 1.0,
+   "not_rank1_examples": []
+  },
+  "stereo": {
+   "cases": 10,
+   "relative_in_top10_and_not_1": 10,
+   "relative_rank1": 10
+  },
+  "near": {
+   "cases": 12,
+   "source_in_top10": 12,
+   "source_rank1": 10,
+   "mrr": 0.9166666666666666,
+   "unresolved_source": 3
+  },
+  "new": {
+   "cases": 6,
+   "no_hit_at_1": 6
+  },
+  "other_hit_at_1_examples": [
+   {
+    "id": "c074",
+    "group": "labelled",
+    "smiles": "[O-]C(CN1CCN(CCN(CCN(CC1)CC(=O)O)CC([O-])=O)CC(=O)[O-])=O.[Lu+3]",
+    "top": [
+     [
+      "RZ-000018",
+      1.0
+     ],
+     [
+      "RZ-000020",
+      1.0
+     ],
+     [
+      "RZ-000021",
+      0.2609
+     ]
+    ]
+   }
+  ],
+  "ordering_violations": [],
+  "direct_computation_mismatches": [],
+  "failures": []
+ },
+ "collisions": [
+  {
+   "set": "seed registry",
+   "structures": 207,
+   "collision_groups": 3,
+   "structures_in_collisions": 6,
+   "stereo_only_groups": 2,
+   "constitutional_groups": 1,
+   "stereo_only_examples": [
+    [
+     "COc1ccc2nc(S(=O)Cc3ncc(C)c(OC)c3C)[nH]c2c1",
+     "COc1ccc2nc([S@@](=O)Cc3ncc(C)c(OC)c3C)[nH]c2c1"
+    ],
+    [
+     "O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1",
+     "O=C(O)COCCN1CCN([C@H](c2ccccc2)c2ccc(Cl)cc2)CC1"
+    ]
+   ],
+   "constitutional_examples": [
+    [
+     "O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CCN(CC(=O)O)CC1",
+     "O=C(O)CN1CCN(CC(=O)O)CCN(CC(=O)O)CC1"
+    ]
+   ]
+  }
+ ]
+}

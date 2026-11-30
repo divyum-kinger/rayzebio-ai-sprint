@@ -1,0 +1,171 @@
+{
+ "engine": "rdkit-2025.09.2",
+ "split": "dev",
+ "items": 101,
+ "by_basis": {
+  "consistency": {
+   "items": 4,
+   "passed": 4
+  },
+  "independent": {
+   "items": 93,
+   "passed": 93
+  },
+  "limitation": {
+   "items": 4,
+   "passed": 0
+  }
+ },
+ "by_family": [
+  {
+   "basis": "consistency",
+   "family": "isotope_parent",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_position",
+   "items": 1,
+   "passed": 1
+  },
+  {
+   "basis": "consistency",
+   "family": "isotope_with_metal",
+   "items": 1,
+   "passed": 1
+  },
+  {
+   "basis": "independent",
+   "family": "approved_salt",
+   "items": 6,
+   "passed": 6
+  },
+  {
+   "basis": "independent",
+   "family": "explicit_h",
+   "items": 5,
+   "passed": 5
+  },
+  {
+   "basis": "independent",
+   "family": "ionic_salt",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "kekule",
+   "items": 10,
+   "passed": 10
+  },
+  {
+   "basis": "independent",
+   "family": "meso",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "redraw",
+   "items": 29,
+   "passed": 29
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_double_bond",
+   "items": 2,
+   "passed": 2
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_enantiomer",
+   "items": 10,
+   "passed": 10
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_one_centre",
+   "items": 11,
+   "passed": 11
+  },
+  {
+   "basis": "independent",
+   "family": "stereo_partly_specified",
+   "items": 9,
+   "passed": 9
+  },
+  {
+   "basis": "independent",
+   "family": "unapproved_fragment",
+   "items": 7,
+   "passed": 7
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_resonance",
+   "items": 1,
+   "passed": 0
+  },
+  {
+   "basis": "limitation",
+   "family": "limit_tautomer",
+   "items": 3,
+   "passed": 0
+  }
+ ],
+ "failures": [
+  {
+   "id": "x386",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "OC(C)=C",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(C)=O"
+   },
+   "rationale": "Enol and keto forms of acetone are tautomers; not normalised.",
+   "problem": "parents differ: C=C(C)O vs CC(C)=O"
+  },
+  {
+   "id": "x399",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "CC(O)=N",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CC(N)=O"
+   },
+   "rationale": "Imidic acid and amide tautomers; not normalised.",
+   "problem": "parents differ: CC(=N)O vs CC(N)=O"
+  },
+  {
+   "id": "x400",
+   "family": "limit_tautomer",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "Nc1nc2[nH]cnc2c(O)n1",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "Nc1nc2[nH]cnc2c(=O)[nH]1"
+   },
+   "rationale": "Guanine enol and keto tautomers; not normalised.",
+   "problem": "parents differ: Nc1nc(O)c2nc[nH]c2n1 vs Nc1nc2[nH]cnc2c(=O)[nH]1"
+  },
+  {
+   "id": "x402",
+   "family": "limit_resonance",
+   "basis": "limitation",
+   "split": "dev",
+   "smiles": "C[P+](C)(C)[O-]",
+   "expected": {
+    "kind": "same_parent",
+    "ref": "CP(C)(C)=O"
+   },
+   "rationale": "Phosphine oxide: charge-separated and double-bond drawings.",
+   "problem": "parents differ: C[P+](C)(C)[O-] vs CP(C)(C)=O"
+  }
+ ]
+}
