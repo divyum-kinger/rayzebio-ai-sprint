@@ -36,6 +36,8 @@ RUN useradd --create-home --uid 10001 registrar \
 USER registrar
 
 ENV REGISTRAR_DATABASE_URL=sqlite:////data/registrar.db
+# The image runs the RDKit engine and index. Set REGISTRAR_CHEMISTRY_ENGINE=mock to run the fixture-only mock instead.
+ENV REGISTRAR_CHEMISTRY_ENGINE=rdkit
 VOLUME ["/data"]
 EXPOSE 8000
 

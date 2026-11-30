@@ -23,6 +23,10 @@ def build_engine(settings: Settings) -> ChemistryEngine:
     """Pick the chemistry engine named in settings."""
     if settings.chemistry_engine == "mock":
         return MockChemistryEngine(settings.mock_fixtures_dir)
+    if settings.chemistry_engine == "rdkit":
+        from app.chemistry.rdkit_engine.engine import RdkitChemistryEngine  # only when selected: mock mode needs no RDKit
+
+        return RdkitChemistryEngine()
     raise ValueError(f"Unknown chemistry engine: {settings.chemistry_engine}")
 
 
@@ -30,6 +34,10 @@ def build_similarity_index(settings: Settings) -> SimilarityIndex:
     """Pick the similarity index that goes with the chemistry engine."""
     if settings.chemistry_engine == "mock":
         return MockSimilarityIndex()
+    if settings.chemistry_engine == "rdkit":
+        from app.chemistry.rdkit_engine.similarity import RdkitSimilarityIndex
+
+        return RdkitSimilarityIndex()
     raise ValueError(f"No similarity index for engine: {settings.chemistry_engine}")
 
 
@@ -70,7 +78,7 @@ def create_app(
     # The index lives in memory, so refill it from the database on every start.
     with app.state.session_factory() as session:
         index.rebuild(repo.all_parent_keys(session))
-    logger.info("similarity index built", extra={"fields": {"parents": len(index), "index": index.version}})
+    logger.info("similarity index built", extra={"fields": {"parents": len(index), "index": index.version, "engine": engine.version}})
 
     app.state.registration_service = RegistrationService(
         engine, app.state.session_factory, settings.form_id_namespace, index
