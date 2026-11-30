@@ -36,9 +36,10 @@ class Settings(BaseSettings):
 
     # --- Persistence -----------------------------------------------------------------
     database_url: str = "sqlite:///./registrar.db"
-    # UUIDv5 namespace for form IDs. PROPOSED value: must be replaced by the namespace
-    # used for the contract fixtures once Ansh confirms it, before any real data exists.
-    form_id_namespace: UUID = UUID("6f1c2a5e-8d3b-5f4a-9c7e-2b1d0a9e8f7c")
+    # UUIDv5 namespace for form IDs: the one the contract fixtures were built with
+    # (form_id = uuid5(namespace, "<registration_id>|<components JSON>"), see db/ids.py).
+    # tests/test_form_ids.py regenerates every fixture form ID with it.
+    form_id_namespace: UUID = UUID("3c444816-1746-5870-80a1-48342cb3818c")
 
 
 @lru_cache
