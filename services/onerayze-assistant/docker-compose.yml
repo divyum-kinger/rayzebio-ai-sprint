@@ -1,0 +1,30 @@
+# Run the OneRayze assistant on its own with one command, from services/onerayze-assistant/:
+#
+#   docker compose up --build
+#
+# Needs services/onerayze-assistant/.env with ONERAYZE_JWT_SECRET (git-ignored; see .env.example).
+# The shared repo-root docker-compose.yml (owned by Team B) should use the same service block;
+# see "Running with the other services" in the README.
+
+services:
+  onerayze-assistant:
+    build:
+      context: ../..                                   # repository root
+      dockerfile: services/onerayze-assistant/Dockerfile
+      args:
+        WITH_SEARCH: ${ONERAYZE_WITH_SEARCH:-0}        # 1 = also install the hybrid search + LLM packages
+    image: onerayze-assistant:0.1.0
+    env_file: .env                                     # ONERAYZE_JWT_SECRET
+    environment:
+      # Optional, passed through from your shell. They only take effect with ONERAYZE_WITH_SEARCH=1,
+      # and both are needed (the search code reads the model name from OPENROUTER_MODEL).
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+    ports:
+      - "${ONERAYZE_HOST_PORT:-8002}:8000"             # host 8002 (Team A's registrar uses 8001)
+    volumes:
+      - onerayze-data:/data                            # the audit file survives container restarts
+    restart: unless-stopped
+
+volumes:
+  onerayze-data:
